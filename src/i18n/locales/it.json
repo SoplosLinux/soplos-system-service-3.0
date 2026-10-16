@@ -1,0 +1,540 @@
+{
+  "app": {
+    "name": "System Service"
+  },
+  "groups": {
+    "manage": "Gestione",
+    "performance": "Prestazioni",
+    "activity": "Attività"
+  },
+  "tabs": {
+    "overview": "Panoramica",
+    "services": "Servizi",
+    "timers": "Timer",
+    "logs": "Registri",
+    "optimization": "Ottimizzazione",
+    "boot": "Analisi dell'avvio",
+    "history": "Cronologia",
+    "diagnosis": "Diagnosi"
+  },
+  "sidebar": {
+    "language": "Lingua",
+    "switchToLight": "Passa al tema chiaro",
+    "switchToDark": "Passa al tema scuro",
+    "aboutTooltip": "Informazioni su Soplos System Service (F1)"
+  },
+  "about": {
+    "version": "Versione {version}",
+    "tagline": "Gestore dei servizi systemd per Soplos Linux",
+    "copyright": "Copyright © 2026 Sergi Perich",
+    "license": "Distribuito sotto licenza GNU General Public License v3.0 o successiva"
+  },
+  "common": {
+    "close": "Chiudi",
+    "cancel": "Annulla",
+    "clear": "Cancella"
+  },
+  "overview": {
+    "attention": "Richiedono attenzione",
+    "allGood": "Tutto in ordine: nessun servizio è fallito",
+    "active": "Attivi",
+    "inactive": "Inattivi",
+    "failed": "Falliti",
+    "enabledAtBoot": "Abilitati all'avvio",
+    "boot": "Avvio",
+    "slowest": "Servizi più lenti all'avvio",
+    "loading": "Lettura del sistema…",
+    "error": "Impossibile leggere il sistema",
+    "bootUnavailable": "Tempo di avvio non disponibile: systemd-analyze non ha restituito dati",
+    "parts": {
+      "firmware": "Firmware",
+      "loader": "Loader",
+      "kernel": "Kernel",
+      "initrd": "Initrd",
+      "userspace": "Spazio utente"
+    },
+    "healthLabel": "Salute",
+    "healthNote": "100 = nessun servizio è fallito",
+    "timersTitle": "Timer",
+    "nextRuns": "Prossime esecuzioni",
+    "timersNone": "Nessun timer",
+    "runsOften": "Viene eseguito {interval}: risveglia di continuo il sistema",
+    "topMemory": "Più memoria",
+    "noMemory": "Nessun dato di memoria",
+    "journalTitle": "Errori di sistema · 24 h",
+    "journalNone": "Nessun errore nelle ultime 24 ore",
+    "system": "Sistema",
+    "distro": "Distribuzione",
+    "kernel": "Kernel",
+    "session": "Sessione",
+    "uptime": "Acceso da",
+    "cpu": "CPU",
+    "threads": "{count} thread",
+    "cpuUsage": "Uso CPU",
+    "memory": "Memoria",
+    "swap": "Swap",
+    "activityTitle": "Attività recente",
+    "noActivity": "Non hai ancora fatto modifiche",
+    "bootStats": "Media {avg} · migliore {best} · ultimi {count}"
+  },
+  "shell": {
+    "reload": "Ricarica",
+    "notes": "Note"
+  },
+  "services": {
+    "filters": {
+      "all": "Tutti",
+      "active": "Attivi",
+      "failed": "Falliti",
+      "inactive": "Inattivi"
+    },
+    "search": "Cerca servizi…",
+    "shown": "{shown} di {total}",
+    "cols": {
+      "service": "Servizio",
+      "state": "Stato",
+      "boot": "Avvio",
+      "ram": "RAM"
+    },
+    "empty": "Nessun servizio corrisponde",
+    "loading": "Lettura del sistema…",
+    "error": "Impossibile leggere i servizi",
+    "detailsError": "Impossibile leggere i dettagli",
+    "pick": "Scegli un servizio per vederne i dettagli",
+    "since": "Attivo da",
+    "pid": "PID",
+    "memory": "Memoria",
+    "package": "Pacchetto",
+    "file": "File",
+    "requires": "Richiede",
+    "wantedBy": "Richiesto da",
+    "status": "Stato",
+    "states": {
+      "active": "Attivo",
+      "inactive": "Inattivo",
+      "failed": "Fallito",
+      "activating": "Avvio",
+      "deactivating": "Arresto",
+      "reloading": "Ricaricamento",
+      "maintenance": "Manutenzione"
+    },
+    "boots": {
+      "enabled": "Abilitato",
+      "disabled": "Disabilitato",
+      "static": "Statico",
+      "masked": "Mascherato",
+      "indirect": "Indiretto",
+      "generated": "Generato",
+      "alias": "Alias",
+      "transient": "Transitorio"
+    },
+    "actions": {
+      "start": "Avvia",
+      "stop": "Arresta",
+      "restart": "Riavvia",
+      "enable": "Abilita all'avvio",
+      "disable": "Disabilita all'avvio",
+      "enable-now": "Abilita e avvia",
+      "disable-now": "Arresta e disabilita",
+      "package-reinstall": "Reinstalla il pacchetto",
+      "package-install": "Installa il pacchetto",
+      "dpkg-configure": "Completare la configurazione dei pacchetti",
+      "apt-fix-broken": "Riparare le dipendenze rotte",
+      "remove-link": "Rimuovi collegamento rotto",
+      "remove-autostart": "Elimina servizio orfano"
+    },
+    "confirmTitle": "Conferma",
+    "confirm": {
+      "stop": "Arrestare {unit}? Resterà fermo finché non lo avvii di nuovo.",
+      "restart": "Riavviare {unit}? Sarà brevemente non disponibile.",
+      "disable": "Disabilitare {unit}? Non partirà più con il sistema, ma resta attivo finché non lo arresti.",
+      "remove-autostart": "Eliminare {unit}? Il suo programma non esiste più: la voce in ~/.config/autostart viene cancellata e il servizio scompare. Non si può annullare."
+    },
+    "done": {
+      "start": "{unit} avviato",
+      "stop": "{unit} arrestato",
+      "restart": "{unit} riavviato",
+      "enable": "{unit} partirà all'avvio",
+      "disable": "{unit} non partirà all'avvio",
+      "enable-now": "{unit} abilitato e avviato",
+      "disable-now": "{unit} arrestato e disabilitato",
+      "remove-autostart": "{unit} eliminato"
+    },
+    "failedTo": "Impossibile: {action} {unit}",
+    "cancelled": "Annullato",
+    "protected": "Protetto",
+    "protectedHint": "Il sistema ha bisogno di questo servizio: non può essere arrestato, riavviato o disabilitato",
+    "stat": {
+      "total": "Servizi totali",
+      "protected": "Protetti"
+    },
+    "scope": {
+      "all": "Tutti",
+      "system": "Sistema",
+      "user": "Utente"
+    },
+    "userTag": "utente"
+  },
+  "timers": {
+    "cols": {
+      "timer": "Timer",
+      "unit": "Avvia",
+      "next": "Prossima esecuzione",
+      "last": "Ultima",
+      "freq": "Frequenza"
+    },
+    "search": "Cerca timer…",
+    "shown": "{shown} di {total}",
+    "empty": "Nessun timer corrisponde",
+    "loading": "Lettura del sistema…",
+    "error": "Impossibile leggere i timer",
+    "never": "mai",
+    "every": "ogni {interval}",
+    "daily": "giornaliero",
+    "weekly": "settimanale",
+    "monthly": "mensile",
+    "afterBoot": "dopo l'avvio",
+    "frequentHint": "Viene eseguito molto spesso: risveglia di continuo il sistema",
+    "confirmDisable": "Disabilitare {unit}? Il suo compito smette di essere eseguito ora e non ripartirà da solo."
+  },
+  "notes": {
+    "whatTitle": "Che cos'è",
+    "stepsTitle": "Come si usa",
+    "knowTitle": "Da sapere",
+    "services": {
+      "what": "Un servizio è un programma che il sistema mantiene in esecuzione in background: rete, stampa, audio, Bluetooth… Qui vedi tutti i servizi di questo computer, quali sono attivi e quali sono falliti.",
+      "s1": "Cerca un servizio per nome o descrizione, oppure filtra per stato: Attivi, Falliti o Inattivi.",
+      "s2": "Fai clic su uno per vederne i dettagli a destra: da quando è in esecuzione, quanta memoria usa, da quale pacchetto proviene e il suo stato completo.",
+      "s3": "Usa i pulsanti della riga o del dettaglio per avviarlo, arrestarlo o riavviarlo subito, e l'interruttore per decidere se parte con il sistema. Verrà chiesta la password.",
+      "know": "Arrestare un servizio dura solo fino al riavvio del computer; è l'interruttore di avvio a cambiarlo in modo permanente. I servizi contrassegnati come Protetto sono essenziali e non si possono arrestare né disabilitare."
+    },
+    "timers": {
+      "what": "Un timer è un'attività pianificata: dice al sistema di eseguire un servizio a una certa ora o a intervalli (aggiornamenti, pulizia dei registri, backup…). Qui vedi quando ognuno è stato eseguito l'ultima volta e quando lo sarà.",
+      "s1": "Ordina per qualsiasi colonna facendo clic sulla sua intestazione; di default vengono prima quelli che si eseguono prima.",
+      "s2": "La colonna Frequenza indica ogni quanto si ripete; quelli molto frequenti sono segnati in arancione.",
+      "s3": "L'interruttore attiva o disattiva subito il timer. Verrà chiesta la password.",
+      "know": "Un timer si limita ad avviare il servizio; non lo elimina. Un timer che si esegue ogni pochi minuti tiene sveglio il sistema e consuma più batteria."
+    },
+    "logs": {
+      "what": "Il registro è il diario di un servizio: tutto ciò che scrive mentre funziona, con l'ora e la gravità. È ciò che si legge quando un servizio si comporta male.",
+      "s1": "Lascia vuota la prima casella per vedere tutto il sistema, oppure scrivi il nome di un servizio (o sceglilo), oppure premi «Registri →» nel dettaglio di un servizio.",
+      "s2": "Scegli la gravità dei messaggi (Errore mostra solo problemi; Info quasi tutto) e il periodo.",
+      "s3": "Usa la casella di testo per cercare nei messaggi, ed Esporta per salvare ciò che vedi in un file.",
+      "know": "I messaggi sono letti dal journal di sistema. Se non sei nei gruppi adm o systemd-journal potresti non vedere tutto. «Segui in diretta» si aggiorna ogni pochi secondi."
+    },
+    "optimization": {
+      "what": "L'analisi esamina l'hardware e la configurazione di questo computer e trova servizi in esecuzione che qui non hanno nulla su cui lavorare (ad esempio il servizio di stampa se non c'è una stampante).",
+      "s1": "Leggi ogni rilevamento: dice cosa ha trovato l'analisi su questo computer e quanta memoria e tempo di avvio restituirebbe.",
+      "s2": "Spunta quelli che vuoi (i sicuri sono già spuntati) e premi Applica. Una sola password per tutto il lotto.",
+      "s3": "Ogni servizio viene arrestato subito e disabilitato, così non torna dopo un riavvio.",
+      "know": "I rilevamenti nascono da ciò che esiste ora su questo computer. Se in seguito colleghi una stampante o un adattatore, riabilita il servizio da Servizi. Per quelli Da verificare, controlla prima di non usarli. I candidati sono diversi dai rilevamenti verificati: l'analisi mostra solo che nient'altro nel sistema dipende da loro, non che siano inutili."
+    },
+    "boot": {
+      "what": "L'analisi dell'avvio mostra quanto è durato l'ultimo avvio, come si è ripartito quel tempo (firmware, kernel, avvio del sistema) e quali unità lo hanno rallentato.",
+      "s1": "Le prime cifre sono le fasi dell'avvio: più grande è una parte, più pesa. I colori vanno dal verde (piccola) al rosso (metà o più).",
+      "s2": "Unità più lente elenca ciò che ha impiegato di più ad avviarsi. Un tempo lungo non significa sempre che abbia ritardato l'avvio: altre unità partivano contemporaneamente.",
+      "s3": "La catena critica mostra le unità che l'avvio ha davvero dovuto attendere, in ordine. Solo quelle possono accorciarlo se vengono accelerate o disabilitate.",
+      "know": "Queste cifre appartengono all'avvio in corso e non cambiano fino al riavvio. I timer frequenti non influiscono sull'avvio, ma svegliano continuamente il sistema."
+    }
+  },
+  "descriptions": {
+    "overview": "Lo stato dei servizi systemd a colpo d'occhio",
+    "services": "Controlla, abilita e ispeziona i servizi del sistema",
+    "timers": "Le attività pianificate del sistema: quando e con quale frequenza vengono eseguite",
+    "logs": "Consulta i registri del sistema e di ogni servizio",
+    "optimization": "Suggerimenti per disattivare ciò che questo computer non usa",
+    "boot": "Quanto impiega il sistema ad avviarsi e cosa lo rallenta",
+    "history": "Le modifiche fatte da questa applicazione",
+    "diagnosis": "Raggruppa gli errori del sistema, spiega ciascuno e ripara quelli riparabili"
+  },
+  "logs": {
+    "unit": "Tutto il sistema, o un servizio (cups.service)",
+    "text": "Filtra testo…",
+    "live": "Segui in diretta",
+    "export": "Esporta",
+    "exported": "Registro esportato",
+    "exportFailed": "Impossibile esportare il registro",
+    "loading": "Lettura del journal…",
+    "empty": "Nessuna voce con questi filtri",
+    "error": "Impossibile leggere il journal",
+    "levels": {
+      "emerg": "Emerg",
+      "error": "Errore",
+      "warn": "Avviso+",
+      "info": "Info",
+      "debug": "Debug"
+    },
+    "range": {
+      "boot": "Questa sessione",
+      "day": "24 h",
+      "week": "7 g"
+    },
+    "lines": "{count, plural, one {# riga} other {# righe}}",
+    "errors": "{count, plural, one {# errore} other {# errori}}",
+    "warnings": "{count, plural, one {# avviso} other {# avvisi}}"
+  },
+  "optimization": {
+    "found": "Rilevamenti",
+    "ramFreed": "RAM che libereresti",
+    "bootGained": "Avvio più rapido",
+    "scanning": "Analisi di questo computer…",
+    "allGood": "Tutto in ordine",
+    "empty": "L'analisi non ha trovato nulla che questo computer non usi.",
+    "checked": "Controllato su questo computer",
+    "error": "Impossibile completare l'analisi",
+    "filterAll": "Tutti",
+    "ram": "RAM",
+    "boot": "Avvio",
+    "categories": {
+      "hardware": "Hardware assente",
+      "unused": "Non usato qui",
+      "boot": "Rallenta l'avvio",
+      "maintenance": "Manutenzione"
+    },
+    "risks": {
+      "safe": "Sicuro",
+      "review": "Da verificare"
+    },
+    "riskHint": {
+      "safe": "L'analisi ha mostrato che nulla su questo computer lo usa",
+      "review": "Verifica di non usarlo prima di applicare"
+    },
+    "action": {
+      "disable-now": "Arresta e disabilita",
+      "enable-now": "Abilita e avvia"
+    },
+    "effect": {
+      "disable-now": "Si arresta ora e non ripartirà. Puoi riabilitarlo da Servizi.",
+      "enable-now": "Parte ora e a ogni avvio."
+    },
+    "selectedN": "{count, plural, one {# selezionato} other {# selezionati}}",
+    "onePassword": "Una sola password per tutto il lotto",
+    "applySelection": "Applica selezione",
+    "apply": "Applica",
+    "applying": "Applicazione…",
+    "confirmTitle": "Applicare la selezione?",
+    "confirmBody": "Ora verrà cambiato questo:",
+    "done": "{ok} modifiche su {total} applicate",
+    "items": {
+      "printing": {
+        "title": "Servizio di stampa (CUPS)",
+        "text": "Nessuna stampante è configurata o collegata, quindi il servizio di stampa non ha nulla da gestire."
+      },
+      "bluetooth": {
+        "title": "Bluetooth",
+        "text": "Non è stato trovato nessun adattatore Bluetooth."
+      },
+      "wifi": {
+        "title": "Wi-Fi (wpa_supplicant)",
+        "text": "Non è stato trovato nessun adattatore Wi-Fi. Le reti cablate con autenticazione 802.1X hanno invece bisogno di questo servizio."
+      },
+      "modem": {
+        "title": "Banda larga mobile (ModemManager)",
+        "text": "Non è stato trovato nessun modem a banda larga mobile. Questo servizio può anche interferire con schede USB seriali come Arduino."
+      },
+      "thunderbolt": {
+        "title": "Gestore Thunderbolt",
+        "text": "Non è stato trovato nessun controller Thunderbolt."
+      },
+      "hybrid_gpu": {
+        "title": "Cambio di scheda grafica",
+        "text": "C'è una sola scheda grafica, quindi non c'è nulla tra cui scegliere."
+      },
+      "battery": {
+        "title": "Ottimizzazione batteria del portatile",
+        "text": "Non è stata trovata nessuna batteria: è un computer fisso, gli strumenti di energia dei portatili non servono."
+      },
+      "thermald": {
+        "title": "Gestione termica Intel",
+        "text": "Questo processore non è un Intel ({vendor}) e questo servizio funziona solo con processori Intel."
+      },
+      "vm_tools_physical": {
+        "title": "Strumenti per macchine virtuali",
+        "text": "Questo è un computer fisico, non una macchina virtuale, quindi i suoi strumenti guest non servono."
+      },
+      "vm_tools_other": {
+        "title": "Strumenti di altre macchine virtuali",
+        "text": "Questa è una macchina virtuale {platform}: gli strumenti guest di altre piattaforme qui non servono."
+      },
+      "smart_in_vm": {
+        "title": "Monitoraggio salute dei dischi (SMART)",
+        "text": "Questa è una macchina virtuale: i suoi dischi sono virtuali e non hanno dati SMART da monitorare."
+      },
+      "lvm": {
+        "title": "Monitoraggio LVM",
+        "text": "Su questo computer non è in uso nessun volume LVM."
+      },
+      "mdraid": {
+        "title": "Monitoraggio RAID (mdadm)",
+        "text": "Non è stato trovato nessun RAID software."
+      },
+      "nfs": {
+        "title": "Condivisione file di rete (NFS)",
+        "text": "Su questo computer non c'è nessuna condivisione NFS montata o esportata."
+      },
+      "snap": {
+        "title": "Servizio pacchetti Snap",
+        "text": "Non è installato nessun pacchetto snap, quindi il servizio non ha nulla da eseguire."
+      },
+      "wait_online": {
+        "title": "Attesa della rete all'avvio",
+        "text": "L'avvio attende {seconds} s che la rete sia pronta. La rete si connette comunque; solo ciò che ne ha bisogno appena parte potrebbe risentirne."
+      },
+      "fstrim": {
+        "title": "TRIM periodico dell'SSD",
+        "text": "È stata trovata un'unità a stato solido ({device}) e il TRIM periodico non è abilitato. Abilitarlo mantiene l'unità veloce e longeva."
+      }
+    },
+    "candidates": "Candidati",
+    "coverage": "Sono stati analizzati {total} servizi: {system} fanno parte del sistema, {needed} servono a qualcosa in esecuzione, {cheap} costano quasi nulla e {idle} non sono né in esecuzione né abilitati.",
+    "sections": {
+      "safe": "Verificato: nulla su questo computer lo usa",
+      "candidates": "Candidati: nient'altro nel sistema dipende da loro"
+    },
+    "noDependents": "Nessun servizio dipende da esso",
+    "onDemand": "Parte su richiesta",
+    "package": "Pacchetto: {name}",
+    "cpuUsed": "CPU usata: {time}",
+    "candidateHint": "Non c'è prova che sia superfluo, solo che nessuna unità in esecuzione dipende da esso. Verifica di non usarlo prima di applicare."
+  },
+  "boot": {
+    "total": "Totale",
+    "slowest": "Unità più lente all'avvio",
+    "chain": "Catena critica",
+    "chainHint": "Ciò che ha davvero deciso quanto è durato l'avvio, nell'ordine in cui è avvenuto. L'avvio ha atteso ogni passo prima di proseguire.",
+    "frequent": "Timer frequenti",
+    "frequentNone": "Nessun timer viene eseguito troppo spesso.",
+    "frequentNote": "I timer con intervallo breve svegliano il sistema e consumano più batteria.",
+    "unavailable": "Tempo di avvio non disponibile: systemd-analyze non ha restituito dati.",
+    "loading": "Lettura dell'avvio…",
+    "error": "Impossibile leggere l'avvio",
+    "history": "Ultimi avvii",
+    "average": "Media",
+    "best": "Migliore",
+    "worst": "Peggiore",
+    "thisBoot": "Questo avvio",
+    "onlyCurrent": "Solo questo avvio ha dati: il journal non conserva i precedenti.",
+    "count": "{count, plural, one {# avvio} other {# avvii}}"
+  },
+  "history": {
+    "search": "Cerca nella cronologia…",
+    "shown": "{shown} di {total}",
+    "cols": {
+      "date": "Data",
+      "action": "Azione",
+      "unit": "Unità",
+      "result": "Risultato"
+    },
+    "today": "oggi",
+    "yesterday": "ieri",
+    "optimization": "Ottimizzazione ({count})",
+    "undo": "Annulla",
+    "undone": "annullato",
+    "results": {
+      "ok": "riuscito",
+      "partial": "parziale",
+      "failed": "fallito",
+      "cancelled": "annullato"
+    },
+    "empty": "Non hai ancora cambiato nulla da questa applicazione.",
+    "loading": "Lettura della cronologia…",
+    "error": "Impossibile leggere la cronologia",
+    "note": "Ogni modifica fatta da questa applicazione viene registrata e può essere annullata.",
+    "confirmTitle": "Annullare questa modifica?",
+    "confirmBody": "Verrà applicato l'opposto di ciò che è stato fatto:",
+    "undoDone": "Modifica annullata",
+    "undoFailed": "Impossibile annullare"
+  },
+  "diagnosis": {
+    "range": {
+      "boot": "Questa sessione",
+      "day": "24 h",
+      "week": "7 g"
+    },
+    "summary": "{attention, plural, one {# richiede attenzione} other {# richiedono attenzione}} · {repairable, plural, one {# si può riparare} other {# si possono riparare}}",
+    "kinds": {
+      "repairable": "Riparabile",
+      "failing": "In errore ora"
+    },
+    "times": "{count, plural, one {# volta} other {# volte}}",
+    "thisBoot": "Avviene in questo avvio",
+    "earlier": "Solo in avvii precedenti",
+    "scanning": "Analisi del sistema…",
+    "error": "Impossibile analizzare il sistema",
+    "system": {
+      "dpkg": "Pacchetti non configurati del tutto",
+      "apt": "Dipendenze dei pacchetti rotte",
+      "logcheck-database": "Elenco Debian dei messaggi normali",
+      "links": "Collegamenti systemd rotti",
+      "display-manager": "Gestore di accesso senza collegamento"
+    },
+    "reason": {
+      "owner": "Pacchetto: {package}.",
+      "package_damaged": "Il pacchetto {package} è danneggiato: {count, plural, one {# file manca o differisce} other {# file mancano o differiscono}} dal pacchetto originale (ad esempio {example}).",
+      "package_damaged_unavailable": "Il pacchetto {package} è danneggiato ({count, plural, one {# file} other {# file}}, ad esempio {example}), ma la versione installata non è più nei tuoi repository, quindi non si può reinstallare.",
+      "unit_state": "L'unità è nello stato «{state}» (risultato: {result}, codice di uscita: {status}).",
+      "active_now": "In questo momento è in esecuzione.",
+      "unit_not_loaded": "L'unità non esiste più in questo sistema.",
+      "exec_missing": "Il programma avviato dall'unità, {path}, non esiste.",
+      "restarts": "Si è riavviata {count, plural, one {# volta} other {# volte}} dall'avvio.",
+      "repeats": "Registra errori in {boots} avvii diversi.",
+      "required_by": "Altre unità dipendono da essa ({units}); per questo non si propone di disabilitarla.",
+      "path_unowned": "{path} non esiste e non appartiene ad alcun pacchetto.",
+      "phase": "Il primo errore arriva {seconds} s dopo l'avvio, nella fase: {phase}.",
+      "logcheck_ordinary": "Debian logcheck elenca questo messaggio come normale.",
+      "logcheck_missing": "Senza l'elenco di Debian non si può sapere quali messaggi sono normali. Il pacchetto logcheck-database (solo dati, nessun servizio) è nei tuoi repository.",
+      "dpkg_audit": "Alcuni pacchetti sono installati o configurati a metà: {packages}.",
+      "apt_broken": "apt rileva dipendenze rotte: {detail}",
+      "broken_links": "{count, plural, one {# collegamento in /etc/systemd/system non punta a nulla} other {# collegamenti in /etc/systemd/system non puntano a nulla}} (ad esempio {example}), quindi non fanno nulla.",
+      "autostart_flatpak_missing": "La voce di avvio automatico {file} avvia il Flatpak {app}, che non è più installato, quindi fallisce all'accesso.",
+      "autostart_program_missing": "La voce di avvio automatico {file} avvia {program}, che non esiste su questo computer, quindi fallisce all'accesso.",
+      "dm_link_missing": "Manca /etc/systemd/system/display-manager.service: è il collegamento con cui il sistema avvia il gestore di accesso. Senza di esso l'avvio grafico finisce in una console di testo. Il gestore installato è {unit}.",
+      "dm_link_ambiguous": "Manca /etc/systemd/system/display-manager.service e sono installati più gestori di accesso ({units}): non si può sapere quale debba avviarsi."
+    },
+    "phase": {
+      "kernel": "avvio del kernel",
+      "initrd": "immagine di avvio",
+      "userspace": "servizi di sistema"
+    },
+    "fix": {
+      "reinstall": "Reinstalla {target}",
+      "restart": "Riavvia {target}",
+      "disable": "Non avviare più {target} con il sistema",
+      "configure": "Completare la configurazione dei pacchetti",
+      "fix-broken": "Riparare le dipendenze rotte",
+      "install": "Installa {target}",
+      "remove-links": "Rimuovi i collegamenti rotti ({target})",
+      "enable": "Abilita {target}",
+      "remove-autostart": "Elimina {target}"
+    },
+    "step": {
+      "package-reinstall": "Il pacchetto {unit} viene reinstallato con apt (servono i repository). Non si può annullare dalla Cronologia.",
+      "package-install": "Il pacchetto {unit} viene installato con apt.",
+      "restart": "{unit} viene riavviata.",
+      "disable": "{unit} non si avvierà più con il sistema. Puoi riabilitarla dalla Cronologia.",
+      "dpkg-configure": "Viene eseguito «dpkg --configure -a».",
+      "apt-fix-broken": "Viene eseguito «apt-get -f install».",
+      "enable": "{unit} viene abilitata per avviarsi con il sistema.",
+      "remove-link": "Il collegamento rotto {unit} viene eliminato. Non si può annullare, ma non puntava a nulla.",
+      "remove-autostart": "{unit} viene eliminato da ~/.config/autostart. Il suo programma non esiste più, quindi non c'è nulla da ripristinare."
+    },
+    "change": "Cosa cambierà",
+    "confirmTitle": "Applicare questa riparazione?",
+    "confirmBody": "Verrà fatto quanto segue:",
+    "done": "Riparazione applicata",
+    "failed": "Impossibile applicare la riparazione",
+    "noRepair": "Nessuna riparazione disponibile: non è stato misurato nulla che si possa sistemare da qui.",
+    "context": "Registrato subito prima",
+    "logs": "Registri",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "healthy": {
+      "title": "Il sistema funziona correttamente",
+      "text": "Non ci sono servizi falliti (di sistema o utente), collegamenti systemd rotti, pacchetti installati a metà o dipendenze rotte."
+    },
+    "quiet": {
+      "title": "Messaggi del registro senza effetto misurato: {count}",
+      "text": "Compaiono nel registro, ma dietro non c'è alcuna unità fallita né pacchetto danneggiato. Vengono contati, non mostrati."
+    }
+  }
+}

@@ -1,0 +1,540 @@
+{
+  "app": {
+    "name": "System Service"
+  },
+  "groups": {
+    "manage": "Manage",
+    "performance": "Performance",
+    "activity": "Activity"
+  },
+  "tabs": {
+    "overview": "Overview",
+    "services": "Services",
+    "timers": "Timers",
+    "logs": "Logs",
+    "optimization": "Optimization",
+    "boot": "Boot analysis",
+    "history": "History",
+    "diagnosis": "Diagnosis"
+  },
+  "sidebar": {
+    "language": "Language",
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme",
+    "aboutTooltip": "About Soplos System Service (F1)"
+  },
+  "about": {
+    "version": "Version {version}",
+    "tagline": "Systemd service manager for Soplos Linux",
+    "copyright": "Copyright © 2026 Sergi Perich",
+    "license": "Licensed under the GNU General Public License v3.0 or later"
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "clear": "Clear"
+  },
+  "overview": {
+    "attention": "Needs attention",
+    "allGood": "All in order: no service has failed",
+    "active": "Active",
+    "inactive": "Inactive",
+    "failed": "Failed",
+    "enabledAtBoot": "Enabled at boot",
+    "boot": "Boot",
+    "slowest": "Slowest services at boot",
+    "loading": "Reading the system…",
+    "error": "The system could not be read",
+    "bootUnavailable": "Boot time is not available: systemd-analyze returned no data",
+    "parts": {
+      "firmware": "Firmware",
+      "loader": "Loader",
+      "kernel": "Kernel",
+      "initrd": "Initrd",
+      "userspace": "Userspace"
+    },
+    "healthLabel": "Health",
+    "healthNote": "100 = no service has failed",
+    "timersTitle": "Timers",
+    "nextRuns": "Next runs",
+    "timersNone": "No timers",
+    "runsOften": "Runs {interval}: it keeps waking the system",
+    "topMemory": "Most memory",
+    "noMemory": "No memory data",
+    "journalTitle": "System errors · 24 h",
+    "journalNone": "No errors in the last 24 hours",
+    "system": "System",
+    "distro": "Distribution",
+    "kernel": "Kernel",
+    "session": "Session",
+    "uptime": "Uptime",
+    "cpu": "CPU",
+    "threads": "{count} threads",
+    "cpuUsage": "CPU use",
+    "memory": "Memory",
+    "swap": "Swap",
+    "activityTitle": "Recent activity",
+    "noActivity": "You have not made changes yet",
+    "bootStats": "Average {avg} · best {best} · last {count}"
+  },
+  "shell": {
+    "reload": "Reload",
+    "notes": "Notes"
+  },
+  "services": {
+    "filters": {
+      "all": "All",
+      "active": "Active",
+      "failed": "Failed",
+      "inactive": "Inactive"
+    },
+    "search": "Search services…",
+    "shown": "{shown} of {total}",
+    "cols": {
+      "service": "Service",
+      "state": "State",
+      "boot": "Boot",
+      "ram": "RAM"
+    },
+    "empty": "No services match",
+    "loading": "Reading the system…",
+    "error": "The services could not be read",
+    "detailsError": "The details could not be read",
+    "pick": "Pick a service to see its details",
+    "since": "Active since",
+    "pid": "PID",
+    "memory": "Memory",
+    "package": "Package",
+    "file": "File",
+    "requires": "Requires",
+    "wantedBy": "Wanted by",
+    "status": "Status",
+    "states": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "failed": "Failed",
+      "activating": "Starting",
+      "deactivating": "Stopping",
+      "reloading": "Reloading",
+      "maintenance": "Maintenance"
+    },
+    "boots": {
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "static": "Static",
+      "masked": "Masked",
+      "indirect": "Indirect",
+      "generated": "Generated",
+      "alias": "Alias",
+      "transient": "Transient"
+    },
+    "actions": {
+      "start": "Start",
+      "stop": "Stop",
+      "restart": "Restart",
+      "enable": "Enable at boot",
+      "disable": "Disable at boot",
+      "enable-now": "Enable and start",
+      "disable-now": "Stop and disable",
+      "package-reinstall": "Reinstall the package",
+      "package-install": "Install the package",
+      "dpkg-configure": "Finish configuring the packages",
+      "apt-fix-broken": "Repair broken dependencies",
+      "remove-link": "Remove broken link",
+      "remove-autostart": "Remove orphaned service"
+    },
+    "confirmTitle": "Confirm",
+    "confirm": {
+      "stop": "Stop {unit}? It stays stopped until you start it again.",
+      "restart": "Restart {unit}? It will be briefly unavailable.",
+      "disable": "Disable {unit}? It will no longer start with the system, but keeps running until you stop it.",
+      "remove-autostart": "Remove {unit}? Its program no longer exists: the entry in ~/.config/autostart is deleted and the service disappears. It cannot be undone."
+    },
+    "done": {
+      "start": "{unit} started",
+      "stop": "{unit} stopped",
+      "restart": "{unit} restarted",
+      "enable": "{unit} will start at boot",
+      "disable": "{unit} will not start at boot",
+      "enable-now": "{unit} enabled and started",
+      "disable-now": "{unit} stopped and disabled",
+      "remove-autostart": "{unit} removed"
+    },
+    "failedTo": "Could not {action} {unit}",
+    "cancelled": "Cancelled",
+    "protected": "Protected",
+    "protectedHint": "The system needs this service: it cannot be stopped, restarted or disabled",
+    "stat": {
+      "total": "Total services",
+      "protected": "Protected"
+    },
+    "scope": {
+      "all": "All",
+      "system": "System",
+      "user": "User"
+    },
+    "userTag": "user"
+  },
+  "timers": {
+    "cols": {
+      "timer": "Timer",
+      "unit": "Runs",
+      "next": "Next run",
+      "last": "Last run",
+      "freq": "Frequency"
+    },
+    "search": "Search timers…",
+    "shown": "{shown} of {total}",
+    "empty": "No timers match",
+    "loading": "Reading the system…",
+    "error": "The timers could not be read",
+    "never": "never",
+    "every": "every {interval}",
+    "daily": "daily",
+    "weekly": "weekly",
+    "monthly": "monthly",
+    "afterBoot": "after boot",
+    "frequentHint": "Runs very often: it keeps waking the system",
+    "confirmDisable": "Disable {unit}? Its task stops running now and will not run again automatically."
+  },
+  "notes": {
+    "whatTitle": "What it is",
+    "stepsTitle": "How to use it",
+    "knowTitle": "Good to know",
+    "services": {
+      "what": "A service is a program the system keeps running in the background: network, printing, sound, Bluetooth… Here you see every service on this computer, which ones are running and which ones have failed.",
+      "s1": "Search a service by name or description, or filter by state: Active, Failed or Inactive.",
+      "s2": "Click one to see its details on the right: since when it runs, how much memory it uses, which package it comes from and its full status.",
+      "s3": "Use the buttons on the row or in the detail to start, stop or restart it now, and the switch to decide whether it starts with the system. You will be asked for your password.",
+      "know": "Stopping a service only lasts until you restart the computer; the boot switch is what changes it permanently. Services marked Protected are essential and cannot be stopped or disabled."
+    },
+    "timers": {
+      "what": "A timer is a scheduled task: it tells the system to run a service at a certain time or every so often (updates, log cleanup, backups…). Here you see when each one last ran and when it will run next.",
+      "s1": "Sort by any column by clicking its header; by default the ones that run soonest come first.",
+      "s2": "The Frequency column says how often it repeats; the ones that run very often are marked in orange.",
+      "s3": "The switch turns the timer on or off right away. You will be asked for your password.",
+      "know": "A timer only launches the service; it does not delete it. A timer that runs every few minutes keeps the system awake and uses more battery."
+    },
+    "logs": {
+      "what": "The log is the diary of a service: everything it writes while it runs, with the time and how serious it is. It is what you read when a service misbehaves.",
+      "s1": "Leave the first box empty to see the whole system, or type a service name (or pick one), or press “Logs →” in the detail of a service.",
+      "s2": "Choose how serious the messages must be (Error shows only problems; Info shows nearly everything) and the period.",
+      "s3": "Use the text box to search inside the messages, and Export to save what you see to a file.",
+      "know": "Messages are read from the system journal. If you are not in the adm or systemd-journal groups you may not see everything. “Follow live” refreshes every few seconds."
+    },
+    "optimization": {
+      "what": "The scan looks at this computer's hardware and setup and finds services that run but have nothing to work with here (for example, the printing service when there is no printer).",
+      "s1": "Read each finding: it says what the scan found on this computer and how much memory and boot time it would give back.",
+      "s2": "Tick the ones you want (the safe ones come ticked) and press Apply. One password covers the whole batch.",
+      "s3": "Each service is stopped right away and disabled, so it does not come back after a reboot.",
+      "know": "Findings come from what exists on this computer right now. If you later plug in a printer or an adapter, enable the service again from Services. Those marked Review need you to check you do not use them. Candidates are different from checked findings: the scan only shows that nothing else on the system depends on them, not that they are useless."
+    },
+    "boot": {
+      "what": "The boot analysis shows how long the last startup took, how that time was split (firmware, kernel, system start) and which units made it slower.",
+      "s1": "The first figures are the phases of the boot: the bigger the part, the more it weighs. Colours go from green (small) to red (half or more).",
+      "s2": "Slowest units lists what took longest to start. A long time does not always mean it delayed the boot: other units were starting at the same time.",
+      "s3": "The critical chain shows the units the boot really had to wait for, in order. Only those can shorten it if they are sped up or disabled.",
+      "know": "These figures belong to the boot that is running now and do not change until you restart. Frequent timers do not affect the boot, but they keep waking the system."
+    }
+  },
+  "descriptions": {
+    "overview": "The state of the systemd services at a glance",
+    "services": "Control, enable and inspect the system's services",
+    "timers": "The system's scheduled tasks: when they run and how often",
+    "logs": "Read the system and per-service logs",
+    "optimization": "Suggestions to turn off what this computer does not need",
+    "boot": "How long the system takes to boot and what slows it down",
+    "history": "The changes made from this application",
+    "diagnosis": "Groups the system's errors, explains each one and repairs the ones that can be repaired"
+  },
+  "logs": {
+    "unit": "Whole system, or a service (cups.service)",
+    "text": "Filter text…",
+    "live": "Follow live",
+    "export": "Export",
+    "exported": "Log exported",
+    "exportFailed": "The log could not be exported",
+    "loading": "Reading the journal…",
+    "empty": "No entries with these filters",
+    "error": "The journal could not be read",
+    "levels": {
+      "emerg": "Emerg",
+      "error": "Error",
+      "warn": "Warning+",
+      "info": "Info",
+      "debug": "Debug"
+    },
+    "range": {
+      "boot": "This session",
+      "day": "24 h",
+      "week": "7 d"
+    },
+    "lines": "{count, plural, one {# line} other {# lines}}",
+    "errors": "{count, plural, one {# error} other {# errors}}",
+    "warnings": "{count, plural, one {# warning} other {# warnings}}"
+  },
+  "optimization": {
+    "found": "Findings",
+    "ramFreed": "RAM you would free",
+    "bootGained": "Faster boot",
+    "scanning": "Scanning this computer…",
+    "allGood": "Everything in order",
+    "empty": "The scan found nothing this computer does not need.",
+    "checked": "Checked on this computer",
+    "error": "The scan could not be completed",
+    "filterAll": "All",
+    "ram": "RAM",
+    "boot": "Boot",
+    "categories": {
+      "hardware": "Hardware not present",
+      "unused": "Not used here",
+      "boot": "Slows the boot",
+      "maintenance": "Maintenance"
+    },
+    "risks": {
+      "safe": "Safe",
+      "review": "Review"
+    },
+    "riskHint": {
+      "safe": "The scan showed nothing on this computer uses it",
+      "review": "Check you do not use it before applying"
+    },
+    "action": {
+      "disable-now": "Stop and disable",
+      "enable-now": "Enable and start"
+    },
+    "effect": {
+      "disable-now": "It stops now and will not start again. You can enable it again from Services.",
+      "enable-now": "It starts now and will start on every boot."
+    },
+    "selectedN": "{count, plural, one {# selected} other {# selected}}",
+    "onePassword": "One password for the whole batch",
+    "applySelection": "Apply selection",
+    "apply": "Apply",
+    "applying": "Applying…",
+    "confirmTitle": "Apply the selection?",
+    "confirmBody": "Right now, these will be changed:",
+    "done": "{ok} of {total} changes applied",
+    "items": {
+      "printing": {
+        "title": "Printing service (CUPS)",
+        "text": "No printer is set up or connected, so the printing service has nothing to manage."
+      },
+      "bluetooth": {
+        "title": "Bluetooth",
+        "text": "No Bluetooth adapter was found."
+      },
+      "wifi": {
+        "title": "Wi-Fi (wpa_supplicant)",
+        "text": "No Wi-Fi adapter was found. Wired networks that use 802.1X authentication do need this service."
+      },
+      "modem": {
+        "title": "Mobile broadband (ModemManager)",
+        "text": "No mobile-broadband modem was found. This service can also interfere with USB serial boards such as Arduino."
+      },
+      "thunderbolt": {
+        "title": "Thunderbolt manager",
+        "text": "No Thunderbolt controller was found."
+      },
+      "hybrid_gpu": {
+        "title": "Graphics switching",
+        "text": "There is only one graphics card, so there is nothing to switch between."
+      },
+      "battery": {
+        "title": "Laptop battery tuning",
+        "text": "No battery was found: this is a desktop computer, so laptop power tools do nothing."
+      },
+      "thermald": {
+        "title": "Intel thermal daemon",
+        "text": "This processor is not an Intel one ({vendor}), and this service only works with Intel processors."
+      },
+      "vm_tools_physical": {
+        "title": "Virtual machine tools",
+        "text": "This is a physical computer, not a virtual machine, so its guest tools do nothing."
+      },
+      "vm_tools_other": {
+        "title": "Tools of other virtual machines",
+        "text": "This is a {platform} virtual machine: the guest tools of other platforms do nothing here."
+      },
+      "smart_in_vm": {
+        "title": "Disk health monitoring (SMART)",
+        "text": "This is a virtual machine: its disks are virtual and have no SMART data to monitor."
+      },
+      "lvm": {
+        "title": "LVM monitoring",
+        "text": "No LVM volumes are in use on this computer."
+      },
+      "mdraid": {
+        "title": "RAID monitoring (mdadm)",
+        "text": "No software RAID arrays were found."
+      },
+      "nfs": {
+        "title": "Network file sharing (NFS)",
+        "text": "No NFS shares are mounted or exported on this computer."
+      },
+      "snap": {
+        "title": "Snap package service",
+        "text": "No snap packages are installed, so the service has nothing to run."
+      },
+      "wait_online": {
+        "title": "Wait for network at boot",
+        "text": "It makes the boot wait {seconds} s until the network is ready. The network still connects by itself; only something that needs it the instant it starts could be affected."
+      },
+      "fstrim": {
+        "title": "Periodic SSD trim",
+        "text": "A solid-state drive ({device}) was found and the periodic trim is not enabled. Enabling it keeps the drive fast and long-lived."
+      }
+    },
+    "candidates": "Candidates",
+    "coverage": "{total} services were analysed: {system} are part of the system, {needed} are needed by something running, {cheap} cost almost nothing and {idle} are neither running nor enabled.",
+    "sections": {
+      "safe": "Checked: nothing on this computer uses it",
+      "candidates": "Candidates: nothing else on the system depends on them"
+    },
+    "noDependents": "No service depends on it",
+    "onDemand": "Starts on demand",
+    "package": "Package: {name}",
+    "cpuUsed": "CPU used: {time}",
+    "candidateHint": "There is no proof it is unnecessary, only that no running unit depends on it. Check you do not use it before applying."
+  },
+  "boot": {
+    "total": "Total",
+    "slowest": "Slowest units at boot",
+    "chain": "Critical chain",
+    "chainHint": "What really decided how long the boot took, in the order it happened. The boot waited for each step before moving on.",
+    "frequent": "Frequent timers",
+    "frequentNone": "No timer runs too often.",
+    "frequentNote": "Timers with a short interval wake the system and use more battery.",
+    "unavailable": "Boot time is not available: systemd-analyze returned no data.",
+    "loading": "Reading the boot…",
+    "error": "The boot could not be read",
+    "history": "Latest boots",
+    "average": "Average",
+    "best": "Best",
+    "worst": "Worst",
+    "thisBoot": "This boot",
+    "onlyCurrent": "Only this boot has data: the journal does not keep the earlier ones.",
+    "count": "{count, plural, one {# boot} other {# boots}}"
+  },
+  "history": {
+    "search": "Search the history…",
+    "shown": "{shown} of {total}",
+    "cols": {
+      "date": "Date",
+      "action": "Action",
+      "unit": "Unit",
+      "result": "Result"
+    },
+    "today": "today",
+    "yesterday": "yesterday",
+    "optimization": "Optimization ({count})",
+    "undo": "Undo",
+    "undone": "undone",
+    "results": {
+      "ok": "done",
+      "partial": "partial",
+      "failed": "failed",
+      "cancelled": "cancelled"
+    },
+    "empty": "You have not changed anything from this application yet.",
+    "loading": "Reading the history…",
+    "error": "The history could not be read",
+    "note": "Every change made from this application is recorded and can be undone.",
+    "confirmTitle": "Undo this change?",
+    "confirmBody": "The opposite of what was done will be applied:",
+    "undoDone": "Change undone",
+    "undoFailed": "It could not be undone"
+  },
+  "diagnosis": {
+    "range": {
+      "boot": "This session",
+      "day": "24 h",
+      "week": "7 d"
+    },
+    "summary": "{attention, plural, one {# needs attention} other {# need attention}} · {repairable, plural, one {# can be repaired} other {# can be repaired}}",
+    "kinds": {
+      "repairable": "Repairable",
+      "failing": "Failing now"
+    },
+    "times": "{count, plural, one {# time} other {# times}}",
+    "thisBoot": "Happens in this boot",
+    "earlier": "Only in earlier boots",
+    "scanning": "Analysing the system…",
+    "error": "The system could not be analysed",
+    "system": {
+      "dpkg": "Packages left half-configured",
+      "apt": "Broken package dependencies",
+      "logcheck-database": "Debian's list of normal messages",
+      "links": "Broken systemd links",
+      "display-manager": "Display manager without its link"
+    },
+    "reason": {
+      "owner": "Package: {package}.",
+      "package_damaged": "The package {package} is damaged: {count, plural, one {# file is missing or differs} other {# files are missing or differ}} from the original package (for example {example}).",
+      "package_damaged_unavailable": "The package {package} is damaged ({count, plural, one {# file} other {# files}}, for example {example}), but the installed version is no longer in your repositories, so it cannot be reinstalled.",
+      "unit_state": "The unit is in state “{state}” (result: {result}, exit code: {status}).",
+      "active_now": "It is running right now.",
+      "unit_not_loaded": "The unit no longer exists on this system.",
+      "exec_missing": "The program the unit starts, {path}, does not exist.",
+      "restarts": "It has restarted {count, plural, one {# time} other {# times}} since it started.",
+      "repeats": "It logs errors in {boots} different boots.",
+      "required_by": "Other units depend on it ({units}), so disabling it is not offered.",
+      "path_unowned": "{path} does not exist and belongs to no package.",
+      "phase": "The first error comes {seconds} s into the boot, in the phase: {phase}.",
+      "logcheck_ordinary": "Debian logcheck lists this message as normal.",
+      "logcheck_missing": "Without Debian's list there is no way to tell which messages are normal. The package logcheck-database (data only, no services) is in your repositories.",
+      "dpkg_audit": "Some packages are half-installed or half-configured: {packages}.",
+      "apt_broken": "apt reports broken dependencies: {detail}",
+      "broken_links": "{count, plural, one {# link in /etc/systemd/system points to nothing} other {# links in /etc/systemd/system point to nothing}} (for example {example}), so they do nothing.",
+      "autostart_flatpak_missing": "The autostart entry {file} starts the Flatpak {app}, which is no longer installed, so it fails at login.",
+      "autostart_program_missing": "The autostart entry {file} starts {program}, which does not exist on this computer, so it fails at login.",
+      "dm_link_missing": "/etc/systemd/system/display-manager.service is missing: it is the link the system uses to start the display manager. Without it the graphical boot ends in a text console. The installed display manager is {unit}.",
+      "dm_link_ambiguous": "/etc/systemd/system/display-manager.service is missing and several display managers are installed ({units}): there is no way to tell which one should start."
+    },
+    "phase": {
+      "kernel": "kernel start",
+      "initrd": "boot image",
+      "userspace": "system services"
+    },
+    "fix": {
+      "reinstall": "Reinstall {target}",
+      "restart": "Restart {target}",
+      "disable": "Stop {target} from starting at boot",
+      "configure": "Finish configuring the packages",
+      "fix-broken": "Repair the broken dependencies",
+      "install": "Install {target}",
+      "remove-links": "Remove the broken links ({target})",
+      "enable": "Enable {target}",
+      "remove-autostart": "Remove {target}"
+    },
+    "step": {
+      "package-reinstall": "The package {unit} is reinstalled with apt (needs the repositories). It cannot be undone from History.",
+      "package-install": "The package {unit} is installed with apt.",
+      "restart": "{unit} is restarted.",
+      "disable": "{unit} will stop starting at boot. You can enable it again from History.",
+      "dpkg-configure": "“dpkg --configure -a” is run.",
+      "apt-fix-broken": "“apt-get -f install” is run.",
+      "enable": "{unit} is enabled so that it starts with the system.",
+      "remove-link": "The broken link {unit} is deleted. It cannot be undone, but it pointed to nothing.",
+      "remove-autostart": "{unit} is deleted from ~/.config/autostart. Its program no longer exists, so there is nothing to restore."
+    },
+    "change": "What will change",
+    "confirmTitle": "Apply this repair?",
+    "confirmBody": "This will be done:",
+    "done": "Repair applied",
+    "failed": "The repair could not be applied",
+    "noRepair": "No repair available: nothing was measured that can be fixed from here.",
+    "context": "Logged right before",
+    "logs": "Logs",
+    "copy": "Copy",
+    "copied": "Copied",
+    "healthy": {
+      "title": "The system is working correctly",
+      "text": "There are no failed services (system or user), broken systemd links, half-installed packages or broken dependencies."
+    },
+    "quiet": {
+      "title": "Log messages with no measured effect: {count}",
+      "text": "They appear in the log, but no failed unit or damaged package lies behind them. They are counted, not shown."
+    }
+  }
+}

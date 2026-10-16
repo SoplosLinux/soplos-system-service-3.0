@@ -1,0 +1,540 @@
+{
+  "app": {
+    "name": "System Service"
+  },
+  "groups": {
+    "manage": "Verwaltung",
+    "performance": "Leistung",
+    "activity": "Aktivität"
+  },
+  "tabs": {
+    "overview": "Übersicht",
+    "services": "Dienste",
+    "timers": "Timer",
+    "logs": "Protokolle",
+    "optimization": "Optimierung",
+    "boot": "Startanalyse",
+    "history": "Verlauf",
+    "diagnosis": "Diagnose"
+  },
+  "sidebar": {
+    "language": "Sprache",
+    "switchToLight": "Zum hellen Design wechseln",
+    "switchToDark": "Zum dunklen Design wechseln",
+    "aboutTooltip": "Über Soplos System Service (F1)"
+  },
+  "about": {
+    "version": "Version {version}",
+    "tagline": "Systemd-Dienstverwaltung für Soplos Linux",
+    "copyright": "Copyright © 2026 Sergi Perich",
+    "license": "Lizenziert unter der GNU General Public License v3.0 oder später"
+  },
+  "common": {
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "clear": "Löschen"
+  },
+  "overview": {
+    "attention": "Erfordert Aufmerksamkeit",
+    "allGood": "Alles in Ordnung: Kein Dienst ist fehlgeschlagen",
+    "active": "Aktiv",
+    "inactive": "Inaktiv",
+    "failed": "Fehlgeschlagen",
+    "enabledAtBoot": "Beim Start aktiviert",
+    "boot": "Systemstart",
+    "slowest": "Langsamste Dienste beim Start",
+    "loading": "System wird gelesen…",
+    "error": "Das System konnte nicht gelesen werden",
+    "bootUnavailable": "Startzeit nicht verfügbar: systemd-analyze lieferte keine Daten",
+    "parts": {
+      "firmware": "Firmware",
+      "loader": "Bootloader",
+      "kernel": "Kernel",
+      "initrd": "Initrd",
+      "userspace": "Userspace"
+    },
+    "healthLabel": "Zustand",
+    "healthNote": "100 = kein Dienst ist fehlgeschlagen",
+    "timersTitle": "Timer",
+    "nextRuns": "Nächste Ausführungen",
+    "timersNone": "Keine Timer",
+    "runsOften": "Läuft {interval}: weckt das System ständig auf",
+    "topMemory": "Meisten Speicher",
+    "noMemory": "Keine Speicherdaten",
+    "journalTitle": "Systemfehler · 24 Std.",
+    "journalNone": "Keine Fehler in den letzten 24 Stunden",
+    "system": "System",
+    "distro": "Distribution",
+    "kernel": "Kernel",
+    "session": "Sitzung",
+    "uptime": "Laufzeit",
+    "cpu": "CPU",
+    "threads": "{count} Threads",
+    "cpuUsage": "CPU-Last",
+    "memory": "Speicher",
+    "swap": "Swap",
+    "activityTitle": "Letzte Aktivität",
+    "noActivity": "Du hast noch keine Änderungen vorgenommen",
+    "bootStats": "Durchschnitt {avg} · bester {best} · letzte {count}"
+  },
+  "shell": {
+    "reload": "Neu laden",
+    "notes": "Notizen"
+  },
+  "services": {
+    "filters": {
+      "all": "Alle",
+      "active": "Aktiv",
+      "failed": "Fehlgeschlagen",
+      "inactive": "Inaktiv"
+    },
+    "search": "Dienste suchen…",
+    "shown": "{shown} von {total}",
+    "cols": {
+      "service": "Dienst",
+      "state": "Status",
+      "boot": "Start",
+      "ram": "RAM"
+    },
+    "empty": "Keine Dienste gefunden",
+    "loading": "System wird gelesen…",
+    "error": "Die Dienste konnten nicht gelesen werden",
+    "detailsError": "Die Details konnten nicht gelesen werden",
+    "pick": "Wähle einen Dienst, um Details zu sehen",
+    "since": "Aktiv seit",
+    "pid": "PID",
+    "memory": "Speicher",
+    "package": "Paket",
+    "file": "Datei",
+    "requires": "Benötigt",
+    "wantedBy": "Gewünscht von",
+    "status": "Status",
+    "states": {
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "failed": "Fehlgeschlagen",
+      "activating": "Startet",
+      "deactivating": "Stoppt",
+      "reloading": "Lädt neu",
+      "maintenance": "Wartung"
+    },
+    "boots": {
+      "enabled": "Aktiviert",
+      "disabled": "Deaktiviert",
+      "static": "Statisch",
+      "masked": "Maskiert",
+      "indirect": "Indirekt",
+      "generated": "Generiert",
+      "alias": "Alias",
+      "transient": "Transient"
+    },
+    "actions": {
+      "start": "Starten",
+      "stop": "Stoppen",
+      "restart": "Neu starten",
+      "enable": "Beim Start aktivieren",
+      "disable": "Beim Start deaktivieren",
+      "enable-now": "Aktivieren und starten",
+      "disable-now": "Stoppen und deaktivieren",
+      "package-reinstall": "Paket neu installieren",
+      "package-install": "Paket installieren",
+      "dpkg-configure": "Paketkonfiguration abschließen",
+      "apt-fix-broken": "Defekte Abhängigkeiten reparieren",
+      "remove-link": "Defekten Link entfernen",
+      "remove-autostart": "Verwaisten Dienst entfernen"
+    },
+    "confirmTitle": "Bestätigen",
+    "confirm": {
+      "stop": "{unit} stoppen? Er bleibt gestoppt, bis du ihn wieder startest.",
+      "restart": "{unit} neu starten? Er ist kurz nicht verfügbar.",
+      "disable": "{unit} deaktivieren? Er startet nicht mehr mit dem System, läuft aber weiter, bis du ihn stoppst.",
+      "remove-autostart": "{unit} entfernen? Das Programm existiert nicht mehr: Der Eintrag in ~/.config/autostart wird gelöscht und der Dienst verschwindet. Das lässt sich nicht rückgängig machen."
+    },
+    "done": {
+      "start": "{unit} gestartet",
+      "stop": "{unit} gestoppt",
+      "restart": "{unit} neu gestartet",
+      "enable": "{unit} startet beim Systemstart",
+      "disable": "{unit} startet nicht beim Systemstart",
+      "enable-now": "{unit} aktiviert und gestartet",
+      "disable-now": "{unit} gestoppt und deaktiviert",
+      "remove-autostart": "{unit} entfernt"
+    },
+    "failedTo": "{unit} konnte nicht ausgeführt werden ({action})",
+    "cancelled": "Abgebrochen",
+    "protected": "Geschützt",
+    "protectedHint": "Das System braucht diesen Dienst: Er kann nicht gestoppt, neu gestartet oder deaktiviert werden",
+    "stat": {
+      "total": "Dienste gesamt",
+      "protected": "Geschützt"
+    },
+    "scope": {
+      "all": "Alle",
+      "system": "System",
+      "user": "Benutzer"
+    },
+    "userTag": "Benutzer"
+  },
+  "timers": {
+    "cols": {
+      "timer": "Timer",
+      "unit": "Startet",
+      "next": "Nächste Ausführung",
+      "last": "Zuletzt",
+      "freq": "Häufigkeit"
+    },
+    "search": "Timer suchen…",
+    "shown": "{shown} von {total}",
+    "empty": "Keine Timer gefunden",
+    "loading": "System wird gelesen…",
+    "error": "Die Timer konnten nicht gelesen werden",
+    "never": "nie",
+    "every": "alle {interval}",
+    "daily": "täglich",
+    "weekly": "wöchentlich",
+    "monthly": "monatlich",
+    "afterBoot": "nach dem Start",
+    "frequentHint": "Läuft sehr oft: weckt das System ständig auf",
+    "confirmDisable": "{unit} deaktivieren? Die Aufgabe wird jetzt nicht mehr ausgeführt und läuft nicht mehr automatisch."
+  },
+  "notes": {
+    "whatTitle": "Was es ist",
+    "stepsTitle": "So geht's",
+    "knowTitle": "Gut zu wissen",
+    "services": {
+      "what": "Ein Dienst ist ein Programm, das das System im Hintergrund laufen lässt: Netzwerk, Drucken, Ton, Bluetooth … Hier siehst du alle Dienste dieses Computers, welche laufen und welche fehlgeschlagen sind.",
+      "s1": "Suche einen Dienst nach Name oder Beschreibung oder filtere nach Status: Aktiv, Fehlgeschlagen oder Inaktiv.",
+      "s2": "Klicke einen an, um rechts seine Details zu sehen: seit wann er läuft, wie viel Speicher er braucht, aus welchem Paket er stammt und sein vollständiger Status.",
+      "s3": "Mit den Schaltflächen in der Zeile oder im Detail startest, stoppst oder startest du ihn sofort neu; der Schalter bestimmt, ob er mit dem System startet. Dein Passwort wird abgefragt.",
+      "know": "Das Stoppen eines Dienstes gilt nur bis zum nächsten Neustart; der Startschalter ändert es dauerhaft. Als Geschützt markierte Dienste sind unverzichtbar und können nicht gestoppt oder deaktiviert werden."
+    },
+    "timers": {
+      "what": "Ein Timer ist eine geplante Aufgabe: Er weist das System an, einen Dienst zu einer bestimmten Zeit oder in Abständen auszuführen (Updates, Protokollbereinigung, Sicherungen …). Hier siehst du, wann jeder zuletzt lief und wann er das nächste Mal läuft.",
+      "s1": "Sortiere nach einer beliebigen Spalte per Klick auf die Kopfzeile; standardmäßig stehen die zuerst anstehenden oben.",
+      "s2": "Die Spalte Häufigkeit zeigt, wie oft er sich wiederholt; sehr häufige sind orange markiert.",
+      "s3": "Der Schalter schaltet den Timer sofort ein oder aus. Dein Passwort wird abgefragt.",
+      "know": "Ein Timer startet nur den Dienst; er löscht ihn nicht. Ein Timer, der alle paar Minuten läuft, hält das System wach und verbraucht mehr Akku."
+    },
+    "logs": {
+      "what": "Das Protokoll ist das Tagebuch eines Dienstes: alles, was er beim Laufen schreibt, mit Uhrzeit und Schweregrad. Das liest man, wenn ein Dienst Probleme macht.",
+      "s1": "Lass das erste Feld leer, um das ganze System zu sehen, gib einen Dienstnamen ein (oder wähle einen) oder drücke „Protokolle →“ im Detail eines Dienstes.",
+      "s2": "Wähle, wie schwer die Meldungen sein müssen (Fehler zeigt nur Probleme; Info fast alles) und den Zeitraum.",
+      "s3": "Mit dem Textfeld suchst du in den Meldungen, mit Exportieren speicherst du das Angezeigte in einer Datei.",
+      "know": "Die Meldungen stammen aus dem Systemjournal. Ohne Mitgliedschaft in adm oder systemd-journal siehst du eventuell nicht alles. „Live folgen“ aktualisiert alle paar Sekunden."
+    },
+    "optimization": {
+      "what": "Die Prüfung untersucht Hardware und Einrichtung dieses Computers und findet Dienste, die laufen, aber hier nichts zu tun haben (z. B. den Druckdienst, wenn kein Drucker da ist).",
+      "s1": "Lies jeden Befund: Er sagt, was die Prüfung auf diesem Computer gefunden hat und wie viel Speicher und Startzeit du zurückbekommst.",
+      "s2": "Hake an, was du willst (die sicheren sind vorgewählt), und drücke Anwenden. Ein Passwort gilt für den ganzen Stapel.",
+      "s3": "Jeder Dienst wird sofort gestoppt und deaktiviert, damit er nach einem Neustart nicht zurückkommt.",
+      "know": "Die Befunde stammen aus dem, was jetzt auf diesem Computer vorhanden ist. Schließt du später einen Drucker oder Adapter an, aktiviere den Dienst unter Dienste wieder. Bei „Prüfen“ stelle sicher, dass du ihn nicht nutzt. Kandidaten sind etwas anderes als geprüfte Befunde: Die Prüfung zeigt nur, dass nichts sonst im System von ihnen abhängt, nicht dass sie nutzlos sind."
+    },
+    "boot": {
+      "what": "Die Startanalyse zeigt, wie lange der letzte Start dauerte, wie sich die Zeit verteilte (Firmware, Kernel, Systemstart) und welche Einheiten ihn verlangsamten.",
+      "s1": "Die ersten Werte sind die Phasen des Starts: Je größer ein Teil, desto mehr wiegt er. Die Farben reichen von Grün (klein) bis Rot (die Hälfte oder mehr).",
+      "s2": "Langsamste Einheiten zeigt, was am längsten zum Starten brauchte. Eine lange Zeit heißt nicht immer, dass es den Start verzögerte: Andere Einheiten starteten gleichzeitig.",
+      "s3": "Die kritische Kette zeigt die Einheiten, auf die der Start wirklich warten musste, der Reihe nach. Nur diese können ihn verkürzen, wenn sie beschleunigt oder deaktiviert werden.",
+      "know": "Diese Werte gehören zum laufenden Start und ändern sich erst nach einem Neustart. Häufige Timer beeinflussen den Start nicht, wecken das System aber immer wieder."
+    }
+  },
+  "descriptions": {
+    "overview": "Der Zustand der systemd-Dienste auf einen Blick",
+    "services": "Dienste des Systems steuern, aktivieren und prüfen",
+    "timers": "Die geplanten Aufgaben des Systems: wann und wie oft sie laufen",
+    "logs": "Protokolle des Systems und einzelner Dienste lesen",
+    "optimization": "Vorschläge, was dieser Computer nicht braucht und abgeschaltet werden kann",
+    "boot": "Wie lange der Systemstart dauert und was ihn bremst",
+    "history": "Die Änderungen, die mit dieser Anwendung vorgenommen wurden",
+    "diagnosis": "Fasst die Systemfehler zusammen, erklärt jeden und repariert, was sich reparieren lässt"
+  },
+  "logs": {
+    "unit": "Ganzes System oder ein Dienst (cups.service)",
+    "text": "Text filtern…",
+    "live": "Live folgen",
+    "export": "Exportieren",
+    "exported": "Protokoll exportiert",
+    "exportFailed": "Das Protokoll konnte nicht exportiert werden",
+    "loading": "Journal wird gelesen…",
+    "empty": "Keine Einträge mit diesen Filtern",
+    "error": "Das Journal konnte nicht gelesen werden",
+    "levels": {
+      "emerg": "Notfall",
+      "error": "Fehler",
+      "warn": "Warnung+",
+      "info": "Info",
+      "debug": "Debug"
+    },
+    "range": {
+      "boot": "Diese Sitzung",
+      "day": "24 Std.",
+      "week": "7 T."
+    },
+    "lines": "{count, plural, one {# Zeile} other {# Zeilen}}",
+    "errors": "{count, plural, one {# Fehler} other {# Fehler}}",
+    "warnings": "{count, plural, one {# Warnung} other {# Warnungen}}"
+  },
+  "optimization": {
+    "found": "Befunde",
+    "ramFreed": "Freizugebender RAM",
+    "bootGained": "Schnellerer Start",
+    "scanning": "Dieser Computer wird geprüft…",
+    "allGood": "Alles in Ordnung",
+    "empty": "Die Prüfung hat nichts gefunden, was dieser Computer nicht braucht.",
+    "checked": "Auf diesem Computer geprüft",
+    "error": "Die Prüfung konnte nicht abgeschlossen werden",
+    "filterAll": "Alle",
+    "ram": "RAM",
+    "boot": "Start",
+    "categories": {
+      "hardware": "Hardware nicht vorhanden",
+      "unused": "Hier nicht genutzt",
+      "boot": "Bremst den Start",
+      "maintenance": "Wartung"
+    },
+    "risks": {
+      "safe": "Sicher",
+      "review": "Prüfen"
+    },
+    "riskHint": {
+      "safe": "Die Prüfung hat gezeigt, dass nichts auf diesem Computer es nutzt",
+      "review": "Prüfe vor dem Anwenden, dass du es nicht nutzt"
+    },
+    "action": {
+      "disable-now": "Stoppen und deaktivieren",
+      "enable-now": "Aktivieren und starten"
+    },
+    "effect": {
+      "disable-now": "Wird jetzt gestoppt und startet nicht wieder. Du kannst es unter Dienste wieder aktivieren.",
+      "enable-now": "Startet jetzt und bei jedem Systemstart."
+    },
+    "selectedN": "{count, plural, one {# ausgewählt} other {# ausgewählt}}",
+    "onePassword": "Ein Passwort für den ganzen Stapel",
+    "applySelection": "Auswahl anwenden",
+    "apply": "Anwenden",
+    "applying": "Wird angewendet…",
+    "confirmTitle": "Auswahl anwenden?",
+    "confirmBody": "Jetzt wird Folgendes geändert:",
+    "done": "{ok} von {total} Änderungen angewendet",
+    "items": {
+      "printing": {
+        "title": "Druckdienst (CUPS)",
+        "text": "Es ist kein Drucker eingerichtet oder angeschlossen, der Druckdienst hat also nichts zu verwalten."
+      },
+      "bluetooth": {
+        "title": "Bluetooth",
+        "text": "Es wurde kein Bluetooth-Adapter gefunden."
+      },
+      "wifi": {
+        "title": "WLAN (wpa_supplicant)",
+        "text": "Es wurde kein WLAN-Adapter gefunden. Kabelnetzwerke mit 802.1X-Authentifizierung brauchen diesen Dienst allerdings."
+      },
+      "modem": {
+        "title": "Mobilfunk (ModemManager)",
+        "text": "Es wurde kein Mobilfunkmodem gefunden. Der Dienst kann außerdem USB-Seriell-Platinen wie Arduino stören."
+      },
+      "thunderbolt": {
+        "title": "Thunderbolt-Verwaltung",
+        "text": "Es wurde kein Thunderbolt-Controller gefunden."
+      },
+      "hybrid_gpu": {
+        "title": "Grafikumschaltung",
+        "text": "Es gibt nur eine Grafikkarte, also nichts zum Umschalten."
+      },
+      "battery": {
+        "title": "Laptop-Akkuoptimierung",
+        "text": "Es wurde kein Akku gefunden: Das ist ein Desktop-Rechner, die Laptop-Energiewerkzeuge bewirken nichts."
+      },
+      "thermald": {
+        "title": "Intel-Temperaturregelung",
+        "text": "Dieser Prozessor ist kein Intel ({vendor}); der Dienst funktioniert nur mit Intel-Prozessoren."
+      },
+      "vm_tools_physical": {
+        "title": "Tools für virtuelle Maschinen",
+        "text": "Das ist ein physischer Rechner, keine virtuelle Maschine; die Gast-Tools bewirken nichts."
+      },
+      "vm_tools_other": {
+        "title": "Tools anderer virtueller Maschinen",
+        "text": "Das ist eine virtuelle {platform}-Maschine: Die Gast-Tools anderer Plattformen bewirken hier nichts."
+      },
+      "smart_in_vm": {
+        "title": "Festplattenüberwachung (SMART)",
+        "text": "Das ist eine virtuelle Maschine: Ihre Datenträger sind virtuell und haben keine SMART-Daten."
+      },
+      "lvm": {
+        "title": "LVM-Überwachung",
+        "text": "Auf diesem Computer ist kein LVM-Volume in Gebrauch."
+      },
+      "mdraid": {
+        "title": "RAID-Überwachung (mdadm)",
+        "text": "Es wurden keine Software-RAID-Verbünde gefunden."
+      },
+      "nfs": {
+        "title": "Netzwerk-Dateifreigabe (NFS)",
+        "text": "Auf diesem Computer ist keine NFS-Freigabe eingebunden oder exportiert."
+      },
+      "snap": {
+        "title": "Snap-Paketdienst",
+        "text": "Es sind keine Snap-Pakete installiert, der Dienst hat also nichts auszuführen."
+      },
+      "wait_online": {
+        "title": "Warten auf das Netzwerk beim Start",
+        "text": "Der Start wartet {seconds} s, bis das Netzwerk bereit ist. Das Netzwerk verbindet sich trotzdem; nur etwas, das es sofort beim Start braucht, könnte betroffen sein."
+      },
+      "fstrim": {
+        "title": "Regelmäßiges SSD-Trim",
+        "text": "Es wurde ein Solid-State-Laufwerk ({device}) gefunden, und das regelmäßige Trim ist nicht aktiviert. Aktiviert hält es das Laufwerk schnell und langlebig."
+      }
+    },
+    "candidates": "Kandidaten",
+    "coverage": "{total} Dienste wurden analysiert: {system} gehören zum System, {needed} werden von etwas Laufendem gebraucht, {cheap} kosten fast nichts und {idle} laufen weder noch sind sie aktiviert.",
+    "sections": {
+      "safe": "Geprüft: nichts auf diesem Computer nutzt ihn",
+      "candidates": "Kandidaten: nichts sonst im System hängt von ihnen ab"
+    },
+    "noDependents": "Kein Dienst hängt von ihm ab",
+    "onDemand": "Startet bei Bedarf",
+    "package": "Paket: {name}",
+    "cpuUsed": "CPU-Zeit: {time}",
+    "candidateHint": "Es gibt keinen Beweis, dass er überflüssig ist, nur dass keine laufende Einheit von ihm abhängt. Prüfe vor dem Anwenden, dass du ihn nicht nutzt."
+  },
+  "boot": {
+    "total": "Gesamt",
+    "slowest": "Langsamste Einheiten beim Start",
+    "chain": "Kritische Kette",
+    "chainHint": "Was wirklich bestimmt hat, wie lange der Start dauerte, in der Reihenfolge des Ablaufs. Der Start wartete auf jeden Schritt, bevor er weiterging.",
+    "frequent": "Häufige Timer",
+    "frequentNone": "Kein Timer läuft zu oft.",
+    "frequentNote": "Timer mit kurzem Intervall wecken das System und verbrauchen mehr Akku.",
+    "unavailable": "Startzeit nicht verfügbar: systemd-analyze lieferte keine Daten.",
+    "loading": "Start wird gelesen…",
+    "error": "Der Start konnte nicht gelesen werden",
+    "history": "Letzte Starts",
+    "average": "Durchschnitt",
+    "best": "Bester",
+    "worst": "Schlechtester",
+    "thisBoot": "Dieser Start",
+    "onlyCurrent": "Nur dieser Start hat Daten: Das Journal behält die früheren nicht.",
+    "count": "{count, plural, one {# Start} other {# Starts}}"
+  },
+  "history": {
+    "search": "Verlauf durchsuchen…",
+    "shown": "{shown} von {total}",
+    "cols": {
+      "date": "Datum",
+      "action": "Aktion",
+      "unit": "Einheit",
+      "result": "Ergebnis"
+    },
+    "today": "heute",
+    "yesterday": "gestern",
+    "optimization": "Optimierung ({count})",
+    "undo": "Rückgängig",
+    "undone": "rückgängig gemacht",
+    "results": {
+      "ok": "erfolgreich",
+      "partial": "teilweise",
+      "failed": "fehlgeschlagen",
+      "cancelled": "abgebrochen"
+    },
+    "empty": "Du hast mit dieser Anwendung noch nichts geändert.",
+    "loading": "Verlauf wird gelesen…",
+    "error": "Der Verlauf konnte nicht gelesen werden",
+    "note": "Jede Änderung aus dieser Anwendung wird aufgezeichnet und kann rückgängig gemacht werden.",
+    "confirmTitle": "Diese Änderung rückgängig machen?",
+    "confirmBody": "Das Gegenteil des Getanen wird angewendet:",
+    "undoDone": "Änderung rückgängig gemacht",
+    "undoFailed": "Das Rückgängigmachen ist fehlgeschlagen"
+  },
+  "diagnosis": {
+    "range": {
+      "boot": "Diese Sitzung",
+      "day": "24 Std.",
+      "week": "7 T."
+    },
+    "summary": "{attention, plural, one {# erfordert Aufmerksamkeit} other {# erfordern Aufmerksamkeit}} · {repairable, plural, one {# lässt sich reparieren} other {# lassen sich reparieren}}",
+    "kinds": {
+      "repairable": "Reparierbar",
+      "failing": "Fehlerhaft"
+    },
+    "times": "{count, plural, one {# Mal} other {# Mal}}",
+    "thisBoot": "Tritt in diesem Start auf",
+    "earlier": "Nur in früheren Starts",
+    "scanning": "System wird analysiert…",
+    "error": "Das System konnte nicht analysiert werden",
+    "system": {
+      "dpkg": "Nicht fertig konfigurierte Pakete",
+      "apt": "Defekte Paketabhängigkeiten",
+      "logcheck-database": "Debians Liste normaler Meldungen",
+      "links": "Defekte systemd-Links",
+      "display-manager": "Anmeldemanager ohne Link"
+    },
+    "reason": {
+      "owner": "Paket: {package}.",
+      "package_damaged": "Das Paket {package} ist beschädigt: {count, plural, one {# Datei fehlt oder weicht} other {# Dateien fehlen oder weichen}} vom Originalpaket ab (zum Beispiel {example}).",
+      "package_damaged_unavailable": "Das Paket {package} ist beschädigt ({count, plural, one {# Datei} other {# Dateien}}, zum Beispiel {example}), aber die installierte Version ist nicht mehr in Ihren Paketquellen und kann nicht neu installiert werden.",
+      "unit_state": "Die Unit hat den Zustand „{state}“ (Ergebnis: {result}, Exit-Code: {status}).",
+      "active_now": "Sie läuft gerade.",
+      "unit_not_loaded": "Die Unit existiert auf diesem System nicht mehr.",
+      "exec_missing": "Das Programm, das die Unit startet, {path}, existiert nicht.",
+      "restarts": "Seit dem Start wurde sie {count, plural, one {# Mal} other {# Mal}} neu gestartet.",
+      "repeats": "Sie protokolliert Fehler in {boots} verschiedenen Starts.",
+      "required_by": "Andere Units hängen von ihr ab ({units}); deshalb wird das Deaktivieren nicht angeboten.",
+      "path_unowned": "{path} existiert nicht und gehört zu keinem Paket.",
+      "phase": "Der erste Fehler tritt {seconds} s nach Systemstart auf, in der Phase: {phase}.",
+      "logcheck_ordinary": "Debian logcheck führt diese Meldung als normal auf.",
+      "logcheck_missing": "Ohne Debians Liste lässt sich nicht erkennen, welche Meldungen normal sind. Das Paket logcheck-database (nur Daten, keine Dienste) ist in Ihren Paketquellen.",
+      "dpkg_audit": "Einige Pakete sind halb installiert oder halb konfiguriert: {packages}.",
+      "apt_broken": "apt meldet defekte Abhängigkeiten: {detail}",
+      "broken_links": "{count, plural, one {# Link in /etc/systemd/system zeigt ins Leere} other {# Links in /etc/systemd/system zeigen ins Leere}} (zum Beispiel {example}) und tun daher nichts.",
+      "autostart_flatpak_missing": "Der Autostart-Eintrag {file} startet das Flatpak {app}, das nicht mehr installiert ist, und schlägt daher bei der Anmeldung fehl.",
+      "autostart_program_missing": "Der Autostart-Eintrag {file} startet {program}, das auf diesem Computer nicht existiert, und schlägt daher bei der Anmeldung fehl.",
+      "dm_link_missing": "/etc/systemd/system/display-manager.service fehlt: Das ist der Link, über den das System den Anmeldemanager startet. Ohne ihn endet der grafische Start in einer Textkonsole. Der installierte Anmeldemanager ist {unit}.",
+      "dm_link_ambiguous": "/etc/systemd/system/display-manager.service fehlt und mehrere Anmeldemanager sind installiert ({units}): Es lässt sich nicht sagen, welcher starten soll."
+    },
+    "phase": {
+      "kernel": "Kernel-Start",
+      "initrd": "Boot-Image",
+      "userspace": "Systemdienste"
+    },
+    "fix": {
+      "reinstall": "{target} neu installieren",
+      "restart": "{target} neu starten",
+      "disable": "{target} nicht mehr beim Start ausführen",
+      "configure": "Paketkonfiguration abschließen",
+      "fix-broken": "Defekte Abhängigkeiten reparieren",
+      "install": "{target} installieren",
+      "remove-links": "Defekte Links entfernen ({target})",
+      "enable": "{target} aktivieren",
+      "remove-autostart": "{target} entfernen"
+    },
+    "step": {
+      "package-reinstall": "Das Paket {unit} wird mit apt neu installiert (benötigt die Paketquellen). Im Verlauf nicht rückgängig zu machen.",
+      "package-install": "Das Paket {unit} wird mit apt installiert.",
+      "restart": "{unit} wird neu gestartet.",
+      "disable": "{unit} startet nicht mehr beim Systemstart. Sie können es im Verlauf wieder aktivieren.",
+      "dpkg-configure": "„dpkg --configure -a“ wird ausgeführt.",
+      "apt-fix-broken": "„apt-get -f install“ wird ausgeführt.",
+      "enable": "{unit} wird aktiviert, damit es mit dem System startet.",
+      "remove-link": "Der defekte Link {unit} wird gelöscht. Das lässt sich nicht rückgängig machen, aber er zeigte ins Leere.",
+      "remove-autostart": "{unit} wird aus ~/.config/autostart gelöscht. Das Programm existiert nicht mehr, es gibt also nichts wiederherzustellen."
+    },
+    "change": "Was sich ändert",
+    "confirmTitle": "Diese Reparatur anwenden?",
+    "confirmBody": "Folgendes wird getan:",
+    "done": "Reparatur angewendet",
+    "failed": "Die Reparatur konnte nicht angewendet werden",
+    "noRepair": "Keine Reparatur verfügbar: Es wurde nichts gemessen, das sich von hier aus beheben lässt.",
+    "context": "Unmittelbar davor protokolliert",
+    "logs": "Protokolle",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "healthy": {
+      "title": "Das System funktioniert einwandfrei",
+      "text": "Es gibt keine fehlgeschlagenen Dienste (System oder Benutzer), defekten systemd-Links, halb installierten Pakete oder defekten Abhängigkeiten."
+    },
+    "quiet": {
+      "title": "Protokollmeldungen ohne gemessene Auswirkung: {count}",
+      "text": "Sie erscheinen im Protokoll, aber dahinter steckt keine fehlgeschlagene Unit und kein beschädigtes Paket. Sie werden gezählt, nicht angezeigt."
+    }
+  }
+}

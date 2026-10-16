@@ -1,0 +1,540 @@
+{
+  "app": {
+    "name": "System Service"
+  },
+  "groups": {
+    "manage": "Gestão",
+    "performance": "Desempenho",
+    "activity": "Atividade"
+  },
+  "tabs": {
+    "overview": "Resumo",
+    "services": "Serviços",
+    "timers": "Temporizadores",
+    "logs": "Registos",
+    "optimization": "Otimização",
+    "boot": "Análise de arranque",
+    "history": "Histórico",
+    "diagnosis": "Diagnóstico"
+  },
+  "sidebar": {
+    "language": "Idioma",
+    "switchToLight": "Mudar para o tema claro",
+    "switchToDark": "Mudar para o tema escuro",
+    "aboutTooltip": "Sobre o Soplos System Service (F1)"
+  },
+  "about": {
+    "version": "Versão {version}",
+    "tagline": "Gestor de serviços systemd para o Soplos Linux",
+    "copyright": "Copyright © 2026 Sergi Perich",
+    "license": "Licenciado sob a GNU General Public License v3.0 ou posterior"
+  },
+  "common": {
+    "close": "Fechar",
+    "cancel": "Cancelar",
+    "clear": "Limpar"
+  },
+  "overview": {
+    "attention": "Requerem atenção",
+    "allGood": "Tudo em ordem: nenhum serviço falhou",
+    "active": "Ativos",
+    "inactive": "Inativos",
+    "failed": "Falhados",
+    "enabledAtBoot": "Ativados no arranque",
+    "boot": "Arranque",
+    "slowest": "Serviços mais lentos no arranque",
+    "loading": "A ler o sistema…",
+    "error": "Não foi possível ler o sistema",
+    "bootUnavailable": "Tempo de arranque indisponível: o systemd-analyze não devolveu dados",
+    "parts": {
+      "firmware": "Firmware",
+      "loader": "Carregador",
+      "kernel": "Kernel",
+      "initrd": "Initrd",
+      "userspace": "Espaço de utilizador"
+    },
+    "healthLabel": "Saúde",
+    "healthNote": "100 = nenhum serviço falhou",
+    "timersTitle": "Temporizadores",
+    "nextRuns": "Próximas execuções",
+    "timersNone": "Sem temporizadores",
+    "runsOften": "Executa-se {interval}: acorda o sistema a toda a hora",
+    "topMemory": "Mais memória",
+    "noMemory": "Sem dados de memória",
+    "journalTitle": "Erros do sistema · 24 h",
+    "journalNone": "Sem erros nas últimas 24 horas",
+    "system": "Sistema",
+    "distro": "Distribuição",
+    "kernel": "Kernel",
+    "session": "Sessão",
+    "uptime": "Ligado há",
+    "cpu": "CPU",
+    "threads": "{count} threads",
+    "cpuUsage": "Uso de CPU",
+    "memory": "Memória",
+    "swap": "Swap",
+    "activityTitle": "Atividade recente",
+    "noActivity": "Ainda não fez alterações",
+    "bootStats": "Média {avg} · melhor {best} · últimos {count}"
+  },
+  "shell": {
+    "reload": "Recarregar",
+    "notes": "Notas"
+  },
+  "services": {
+    "filters": {
+      "all": "Todos",
+      "active": "Ativos",
+      "failed": "Falhados",
+      "inactive": "Inativos"
+    },
+    "search": "Pesquisar serviços…",
+    "shown": "{shown} de {total}",
+    "cols": {
+      "service": "Serviço",
+      "state": "Estado",
+      "boot": "Arranque",
+      "ram": "RAM"
+    },
+    "empty": "Nenhum serviço corresponde",
+    "loading": "A ler o sistema…",
+    "error": "Não foi possível ler os serviços",
+    "detailsError": "Não foi possível ler os detalhes",
+    "pick": "Escolha um serviço para ver os detalhes",
+    "since": "Ativo desde",
+    "pid": "PID",
+    "memory": "Memória",
+    "package": "Pacote",
+    "file": "Ficheiro",
+    "requires": "Requer",
+    "wantedBy": "Pretendido por",
+    "status": "Estado",
+    "states": {
+      "active": "Ativo",
+      "inactive": "Inativo",
+      "failed": "Falhado",
+      "activating": "A iniciar",
+      "deactivating": "A parar",
+      "reloading": "A recarregar",
+      "maintenance": "Manutenção"
+    },
+    "boots": {
+      "enabled": "Ativado",
+      "disabled": "Desativado",
+      "static": "Estático",
+      "masked": "Mascarado",
+      "indirect": "Indireto",
+      "generated": "Gerado",
+      "alias": "Alias",
+      "transient": "Transitório"
+    },
+    "actions": {
+      "start": "Iniciar",
+      "stop": "Parar",
+      "restart": "Reiniciar",
+      "enable": "Ativar no arranque",
+      "disable": "Desativar no arranque",
+      "enable-now": "Ativar e iniciar",
+      "disable-now": "Parar e desativar",
+      "package-reinstall": "Reinstalar o pacote",
+      "package-install": "Instalar o pacote",
+      "dpkg-configure": "Concluir a configuração dos pacotes",
+      "apt-fix-broken": "Reparar dependências quebradas",
+      "remove-link": "Remover ligação quebrada",
+      "remove-autostart": "Eliminar serviço órfão"
+    },
+    "confirmTitle": "Confirmar",
+    "confirm": {
+      "stop": "Parar {unit}? Fica parado até o iniciar de novo.",
+      "restart": "Reiniciar {unit}? Ficará indisponível por instantes.",
+      "disable": "Desativar {unit}? Deixa de iniciar com o sistema, mas continua a funcionar até o parar.",
+      "remove-autostart": "Eliminar {unit}? O programa já não existe: a entrada de ~/.config/autostart é apagada e o serviço desaparece. Não se pode desfazer."
+    },
+    "done": {
+      "start": "{unit} iniciado",
+      "stop": "{unit} parado",
+      "restart": "{unit} reiniciado",
+      "enable": "{unit} iniciará no arranque",
+      "disable": "{unit} não iniciará no arranque",
+      "enable-now": "{unit} ativado e iniciado",
+      "disable-now": "{unit} parado e desativado",
+      "remove-autostart": "{unit} eliminado"
+    },
+    "failedTo": "Não foi possível: {action} {unit}",
+    "cancelled": "Cancelado",
+    "protected": "Protegido",
+    "protectedHint": "O sistema precisa deste serviço: não pode ser parado, reiniciado nem desativado",
+    "stat": {
+      "total": "Serviços totais",
+      "protected": "Protegidos"
+    },
+    "scope": {
+      "all": "Todos",
+      "system": "Sistema",
+      "user": "Utilizador"
+    },
+    "userTag": "utilizador"
+  },
+  "timers": {
+    "cols": {
+      "timer": "Temporizador",
+      "unit": "Inicia",
+      "next": "Próxima execução",
+      "last": "Última",
+      "freq": "Frequência"
+    },
+    "search": "Pesquisar temporizadores…",
+    "shown": "{shown} de {total}",
+    "empty": "Nenhum temporizador corresponde",
+    "loading": "A ler o sistema…",
+    "error": "Não foi possível ler os temporizadores",
+    "never": "nunca",
+    "every": "a cada {interval}",
+    "daily": "diária",
+    "weekly": "semanal",
+    "monthly": "mensal",
+    "afterBoot": "após o arranque",
+    "frequentHint": "Executa-se muito frequentemente: acorda o sistema a toda a hora",
+    "confirmDisable": "Desativar {unit}? A sua tarefa deixa de ser executada agora e não volta a executar-se sozinha."
+  },
+  "notes": {
+    "whatTitle": "O que é",
+    "stepsTitle": "Como se usa",
+    "knowTitle": "Convém saber",
+    "services": {
+      "what": "Um serviço é um programa que o sistema mantém em execução em segundo plano: rede, impressão, som, Bluetooth… Aqui vê todos os serviços deste computador, quais estão ativos e quais falharam.",
+      "s1": "Procure um serviço pelo nome ou descrição, ou filtre por estado: Ativos, Falhados ou Inativos.",
+      "s2": "Clique num para ver os detalhes à direita: desde quando funciona, quanta memória usa, de que pacote vem e o seu estado completo.",
+      "s3": "Use os botões da linha ou do detalhe para o iniciar, parar ou reiniciar agora, e o interruptor para decidir se arranca com o sistema. Será pedida a palavra-passe.",
+      "know": "Parar um serviço só dura até reiniciar o computador; é o interruptor de arranque que o altera de forma permanente. Os serviços marcados como Protegido são essenciais e não podem ser parados nem desativados."
+    },
+    "timers": {
+      "what": "Um temporizador é uma tarefa agendada: diz ao sistema para executar um serviço a certa hora ou de tempos a tempos (atualizações, limpeza de registos, cópias…). Aqui vê quando cada um foi executado pela última vez e quando o será.",
+      "s1": "Ordene por qualquer coluna clicando no cabeçalho; por defeito aparecem primeiro os que se executam mais cedo.",
+      "s2": "A coluna Frequência diz de quanto em quanto tempo se repete; os que se executam muito frequentemente aparecem a laranja.",
+      "s3": "O interruptor ativa ou desativa o temporizador de imediato. Será pedida a palavra-passe.",
+      "know": "Um temporizador apenas inicia o serviço; não o apaga. Um temporizador que se executa de poucos em poucos minutos mantém o sistema acordado e gasta mais bateria."
+    },
+    "logs": {
+      "what": "O registo é o diário de um serviço: tudo o que escreve enquanto funciona, com a hora e a gravidade. É o que se lê quando um serviço se porta mal.",
+      "s1": "Deixe a primeira caixa vazia para ver todo o sistema, ou escreva o nome de um serviço (ou escolha-o), ou prima «Registos →» no detalhe de um serviço.",
+      "s2": "Escolha a gravidade das mensagens (Erro mostra só problemas; Info quase tudo) e o período.",
+      "s3": "Use a caixa de texto para pesquisar nas mensagens, e Exportar para guardar o que vê num ficheiro.",
+      "know": "As mensagens são lidas do journal do sistema. Se não estiver nos grupos adm ou systemd-journal pode não ver tudo. «Seguir em direto» atualiza de poucos em poucos segundos."
+    },
+    "optimization": {
+      "what": "A análise examina o hardware e a configuração deste computador e encontra serviços que funcionam mas não têm nada com que trabalhar aqui (por exemplo, o serviço de impressão se não há impressora).",
+      "s1": "Leia cada resultado: diz o que a análise encontrou neste computador e quanta memória e tempo de arranque devolveria.",
+      "s2": "Marque os que quiser (os seguros vêm marcados) e prima Aplicar. Uma só palavra-passe serve para todo o lote.",
+      "s3": "Cada serviço é parado de imediato e desativado, para não voltar após reiniciar.",
+      "know": "Os resultados vêm do que existe neste computador agora mesmo. Se mais tarde ligar uma impressora ou um adaptador, volte a ativar o serviço em Serviços. Nos marcados como Rever, confirme antes que não os usa. Os candidatos são diferentes dos resultados verificados: a análise só mostra que mais nada no sistema depende deles, não que sejam inúteis."
+    },
+    "boot": {
+      "what": "A análise do arranque mostra quanto demorou o último início, como esse tempo se repartiu (firmware, kernel, arranque do sistema) e que unidades o atrasaram.",
+      "s1": "As primeiras cifras são as fases do arranque: quanto maior é uma parte, mais pesa. As cores vão do verde (pequena) ao vermelho (metade ou mais).",
+      "s2": "Unidades mais lentas mostra o que mais demorou a iniciar. Um tempo longo nem sempre significa que atrasou o arranque: outras unidades arrancavam ao mesmo tempo.",
+      "s3": "A cadeia crítica mostra as unidades que o arranque teve mesmo de esperar, por ordem. Só essas o podem encurtar se forem aceleradas ou desativadas.",
+      "know": "Estas cifras pertencem ao arranque em curso e não mudam até reiniciar. Os temporizadores frequentes não afetam o arranque, mas acordam o sistema vezes sem conta."
+    }
+  },
+  "descriptions": {
+    "overview": "O estado dos serviços systemd num relance",
+    "services": "Controle, ative e inspecione os serviços do sistema",
+    "timers": "As tarefas agendadas do sistema: quando e com que frequência são executadas",
+    "logs": "Consulte os registos do sistema e de cada serviço",
+    "optimization": "Sugestões para desativar o que este computador não precisa",
+    "boot": "Quanto tempo o sistema demora a arrancar e o que o atrasa",
+    "history": "As alterações feitas a partir desta aplicação",
+    "diagnosis": "Agrupa os erros do sistema, explica cada um e repara os que podem ser reparados"
+  },
+  "logs": {
+    "unit": "Todo o sistema, ou um serviço (cups.service)",
+    "text": "Filtrar texto…",
+    "live": "Seguir em direto",
+    "export": "Exportar",
+    "exported": "Registo exportado",
+    "exportFailed": "Não foi possível exportar o registo",
+    "loading": "A ler o journal…",
+    "empty": "Sem entradas com estes filtros",
+    "error": "Não foi possível ler o journal",
+    "levels": {
+      "emerg": "Emerg",
+      "error": "Erro",
+      "warn": "Aviso+",
+      "info": "Info",
+      "debug": "Debug"
+    },
+    "range": {
+      "boot": "Esta sessão",
+      "day": "24 h",
+      "week": "7 d"
+    },
+    "lines": "{count, plural, one {# linha} other {# linhas}}",
+    "errors": "{count, plural, one {# erro} other {# erros}}",
+    "warnings": "{count, plural, one {# aviso} other {# avisos}}"
+  },
+  "optimization": {
+    "found": "Resultados",
+    "ramFreed": "RAM que libertaria",
+    "bootGained": "Arranque mais rápido",
+    "scanning": "A analisar este computador…",
+    "allGood": "Tudo em ordem",
+    "empty": "A análise não encontrou nada que este computador não use.",
+    "checked": "Verificado neste computador",
+    "error": "Não foi possível concluir a análise",
+    "filterAll": "Todos",
+    "ram": "RAM",
+    "boot": "Arranque",
+    "categories": {
+      "hardware": "Hardware ausente",
+      "unused": "Sem uso neste computador",
+      "boot": "Atrasa o arranque",
+      "maintenance": "Manutenção"
+    },
+    "risks": {
+      "safe": "Seguro",
+      "review": "Rever"
+    },
+    "riskHint": {
+      "safe": "A análise mostrou que nada neste computador o usa",
+      "review": "Confirme que não o usa antes de aplicar"
+    },
+    "action": {
+      "disable-now": "Parar e desativar",
+      "enable-now": "Ativar e iniciar"
+    },
+    "effect": {
+      "disable-now": "Para agora e não volta a arrancar. Pode ativá-lo de novo em Serviços.",
+      "enable-now": "Inicia agora e em cada arranque."
+    },
+    "selectedN": "{count, plural, one {# selecionado} other {# selecionados}}",
+    "onePassword": "Uma só palavra-passe para todo o lote",
+    "applySelection": "Aplicar seleção",
+    "apply": "Aplicar",
+    "applying": "A aplicar…",
+    "confirmTitle": "Aplicar a seleção?",
+    "confirmBody": "Agora mesmo será alterado isto:",
+    "done": "{ok} de {total} alterações aplicadas",
+    "items": {
+      "printing": {
+        "title": "Serviço de impressão (CUPS)",
+        "text": "Não há nenhuma impressora configurada nem ligada, por isso o serviço de impressão não tem nada para gerir."
+      },
+      "bluetooth": {
+        "title": "Bluetooth",
+        "text": "Não foi encontrado nenhum adaptador Bluetooth."
+      },
+      "wifi": {
+        "title": "Wi-Fi (wpa_supplicant)",
+        "text": "Não foi encontrado nenhum adaptador Wi-Fi. As redes por cabo com autenticação 802.1X precisam, porém, deste serviço."
+      },
+      "modem": {
+        "title": "Banda larga móvel (ModemManager)",
+        "text": "Não foi encontrado nenhum modem de banda larga móvel. Este serviço pode ainda interferir com placas USB série como o Arduino."
+      },
+      "thunderbolt": {
+        "title": "Gestor Thunderbolt",
+        "text": "Não foi encontrado nenhum controlador Thunderbolt."
+      },
+      "hybrid_gpu": {
+        "title": "Troca de placa gráfica",
+        "text": "Só há uma placa gráfica, por isso não há entre o que alternar."
+      },
+      "battery": {
+        "title": "Otimização de bateria de portátil",
+        "text": "Não foi encontrada nenhuma bateria: é um computador de secretária, as ferramentas de energia de portátil não fazem nada."
+      },
+      "thermald": {
+        "title": "Controlo térmico da Intel",
+        "text": "Este processador não é Intel ({vendor}) e este serviço só funciona com processadores Intel."
+      },
+      "vm_tools_physical": {
+        "title": "Ferramentas de máquina virtual",
+        "text": "Este é um computador físico, não uma máquina virtual, por isso as ferramentas de convidado não fazem nada."
+      },
+      "vm_tools_other": {
+        "title": "Ferramentas de outras máquinas virtuais",
+        "text": "Esta é uma máquina virtual {platform}: as ferramentas de convidado de outras plataformas não fazem nada aqui."
+      },
+      "smart_in_vm": {
+        "title": "Monitorização da saúde dos discos (SMART)",
+        "text": "Esta é uma máquina virtual: os seus discos são virtuais e não têm dados SMART para monitorizar."
+      },
+      "lvm": {
+        "title": "Monitorização de LVM",
+        "text": "Não há nenhum volume LVM em uso neste computador."
+      },
+      "mdraid": {
+        "title": "Monitorização de RAID (mdadm)",
+        "text": "Não foi encontrado nenhum RAID por software."
+      },
+      "nfs": {
+        "title": "Partilha de ficheiros em rede (NFS)",
+        "text": "Não há nenhuma partilha NFS montada ou exportada neste computador."
+      },
+      "snap": {
+        "title": "Serviço de pacotes Snap",
+        "text": "Não há nenhum pacote snap instalado, por isso o serviço não tem nada para executar."
+      },
+      "wait_online": {
+        "title": "Espera pela rede no arranque",
+        "text": "O arranque espera {seconds} s até a rede estar pronta. A rede liga-se na mesma; só algo que precise dela no instante em que arranca poderá ser afetado."
+      },
+      "fstrim": {
+        "title": "TRIM periódico do SSD",
+        "text": "Foi encontrada uma unidade de estado sólido ({device}) e o TRIM periódico não está ativado. Ativá-lo mantém a unidade rápida e duradoura."
+      }
+    },
+    "candidates": "Candidatos",
+    "coverage": "Foram analisados {total} serviços: {system} fazem parte do sistema, {needed} são necessários a algo em execução, {cheap} custam quase nada e {idle} não estão em execução nem ativados.",
+    "sections": {
+      "safe": "Verificado: nada neste computador o usa",
+      "candidates": "Candidatos: mais nada no sistema depende deles"
+    },
+    "noDependents": "Nenhum serviço depende dele",
+    "onDemand": "Inicia a pedido",
+    "package": "Pacote: {name}",
+    "cpuUsed": "CPU usada: {time}",
+    "candidateHint": "Não há prova de que seja desnecessário, só de que nenhuma unidade em execução depende dele. Confirme que não o usa antes de aplicar."
+  },
+  "boot": {
+    "total": "Total",
+    "slowest": "Unidades mais lentas no arranque",
+    "chain": "Cadeia crítica",
+    "chainHint": "O que realmente decidiu quanto demorou o arranque, pela ordem em que aconteceu. O arranque esperou por cada passo antes de continuar.",
+    "frequent": "Temporizadores frequentes",
+    "frequentNone": "Nenhum temporizador se executa com demasiada frequência.",
+    "frequentNote": "Os temporizadores com intervalo curto acordam o sistema e gastam mais bateria.",
+    "unavailable": "Tempo de arranque indisponível: o systemd-analyze não devolveu dados.",
+    "loading": "A ler o arranque…",
+    "error": "Não foi possível ler o arranque",
+    "history": "Últimos arranques",
+    "average": "Média",
+    "best": "Melhor",
+    "worst": "Pior",
+    "thisBoot": "Este arranque",
+    "onlyCurrent": "Só este arranque tem dados: o journal não guarda os anteriores.",
+    "count": "{count, plural, one {# arranque} other {# arranques}}"
+  },
+  "history": {
+    "search": "Pesquisar no histórico…",
+    "shown": "{shown} de {total}",
+    "cols": {
+      "date": "Data",
+      "action": "Ação",
+      "unit": "Unidade",
+      "result": "Resultado"
+    },
+    "today": "hoje",
+    "yesterday": "ontem",
+    "optimization": "Otimização ({count})",
+    "undo": "Desfazer",
+    "undone": "desfeito",
+    "results": {
+      "ok": "correto",
+      "partial": "parcial",
+      "failed": "falhou",
+      "cancelled": "cancelado"
+    },
+    "empty": "Ainda não alterou nada a partir desta aplicação.",
+    "loading": "A ler o histórico…",
+    "error": "Não foi possível ler o histórico",
+    "note": "Cada alteração feita a partir desta aplicação fica registada e pode ser desfeita.",
+    "confirmTitle": "Desfazer esta alteração?",
+    "confirmBody": "Será aplicado o contrário do que foi feito:",
+    "undoDone": "Alteração desfeita",
+    "undoFailed": "Não foi possível desfazer"
+  },
+  "diagnosis": {
+    "range": {
+      "boot": "Esta sessão",
+      "day": "24 h",
+      "week": "7 d"
+    },
+    "summary": "{attention, plural, one {# requer atenção} other {# requerem atenção}} · {repairable, plural, one {# pode ser reparado} other {# podem ser reparados}}",
+    "kinds": {
+      "repairable": "Reparável",
+      "failing": "Falhando agora"
+    },
+    "times": "{count, plural, one {# vez} other {# vezes}}",
+    "thisBoot": "Ocorre nesta inicialização",
+    "earlier": "Só em inicializações anteriores",
+    "scanning": "Analisando o sistema…",
+    "error": "Não foi possível analisar o sistema",
+    "system": {
+      "dpkg": "Pacotes sem configuração concluída",
+      "apt": "Dependências de pacotes quebradas",
+      "logcheck-database": "Lista do Debian de mensagens normais",
+      "links": "Ligações systemd quebradas",
+      "display-manager": "Gestor de sessão sem ligação"
+    },
+    "reason": {
+      "owner": "Pacote: {package}.",
+      "package_damaged": "O pacote {package} está danificado: {count, plural, one {# arquivo falta ou difere} other {# arquivos faltam ou diferem}} do pacote original (por exemplo {example}).",
+      "package_damaged_unavailable": "O pacote {package} está danificado ({count, plural, one {# arquivo} other {# arquivos}}, por exemplo {example}), mas a versão instalada já não está nos seus repositórios, então não pode ser reinstalado.",
+      "unit_state": "A unidade está no estado «{state}» (resultado: {result}, código de saída: {status}).",
+      "active_now": "Neste momento está em execução.",
+      "unit_not_loaded": "A unidade já não existe neste sistema.",
+      "exec_missing": "O programa que a unidade inicia, {path}, não existe.",
+      "restarts": "Reiniciou {count, plural, one {# vez} other {# vezes}} desde que iniciou.",
+      "repeats": "Registra erros em {boots} inicializações diferentes.",
+      "required_by": "Outras unidades dependem dela ({units}); por isso não se oferece desativá-la.",
+      "path_unowned": "{path} não existe e não pertence a nenhum pacote.",
+      "phase": "O primeiro erro surge {seconds} s após a inicialização, na fase: {phase}.",
+      "logcheck_ordinary": "O Debian logcheck lista esta mensagem como normal.",
+      "logcheck_missing": "Sem a lista do Debian não é possível saber quais mensagens são normais. O pacote logcheck-database (só dados, sem serviços) está nos seus repositórios.",
+      "dpkg_audit": "Há pacotes instalados ou configurados pela metade: {packages}.",
+      "apt_broken": "o apt detecta dependências quebradas: {detail}",
+      "broken_links": "{count, plural, one {# ligação em /etc/systemd/system não aponta para nada} other {# ligações em /etc/systemd/system não apontam para nada}} (por exemplo {example}), por isso não fazem nada.",
+      "autostart_flatpak_missing": "A entrada de arranque automático {file} inicia o Flatpak {app}, que já não está instalado, por isso falha ao iniciar sessão.",
+      "autostart_program_missing": "A entrada de arranque automático {file} inicia {program}, que não existe neste computador, por isso falha ao iniciar sessão.",
+      "dm_link_missing": "Falta /etc/systemd/system/display-manager.service: é a ligação com que o sistema inicia o gestor de sessão. Sem ela, o arranque gráfico acaba numa consola de texto. O gestor instalado é {unit}.",
+      "dm_link_ambiguous": "Falta /etc/systemd/system/display-manager.service e há vários gestores de sessão instalados ({units}): não se pode saber qual deve iniciar."
+    },
+    "phase": {
+      "kernel": "início do kernel",
+      "initrd": "imagem de inicialização",
+      "userspace": "serviços do sistema"
+    },
+    "fix": {
+      "reinstall": "Reinstalar {target}",
+      "restart": "Reiniciar {target}",
+      "disable": "Deixar de iniciar {target} com o sistema",
+      "configure": "Concluir a configuração dos pacotes",
+      "fix-broken": "Reparar as dependências quebradas",
+      "install": "Instalar {target}",
+      "remove-links": "Remover as ligações quebradas ({target})",
+      "enable": "Ativar {target}",
+      "remove-autostart": "Eliminar {target}"
+    },
+    "step": {
+      "package-reinstall": "O pacote {unit} é reinstalado com o apt (precisa dos repositórios). Não pode ser desfeito pelo Histórico.",
+      "package-install": "O pacote {unit} é instalado com o apt.",
+      "restart": "{unit} é reiniciada.",
+      "disable": "{unit} deixará de iniciar com o sistema. Você pode reativá-la pelo Histórico.",
+      "dpkg-configure": "É executado «dpkg --configure -a».",
+      "apt-fix-broken": "É executado «apt-get -f install».",
+      "enable": "{unit} é ativada para iniciar com o sistema.",
+      "remove-link": "A ligação quebrada {unit} é apagada. Não se pode desfazer, mas não apontava para nada.",
+      "remove-autostart": "{unit} é eliminado de ~/.config/autostart. O programa já não existe, por isso não há nada para restaurar."
+    },
+    "change": "O que vai mudar",
+    "confirmTitle": "Aplicar este reparo?",
+    "confirmBody": "Será feito o seguinte:",
+    "done": "Reparo aplicado",
+    "failed": "Não foi possível aplicar o reparo",
+    "noRepair": "Sem reparo disponível: nada foi medido que possa ser corrigido a partir daqui.",
+    "context": "Registrado imediatamente antes",
+    "logs": "Registros",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "healthy": {
+      "title": "O sistema funciona corretamente",
+      "text": "Não há serviços com falha (do sistema ou do utilizador), ligações systemd quebradas, pacotes instalados pela metade nem dependências quebradas."
+    },
+    "quiet": {
+      "title": "Mensagens do registro sem efeito medido: {count}",
+      "text": "Aparecem no registro, mas por trás delas não há unidade com falha nem pacote danificado. São contadas, não mostradas."
+    }
+  }
+}

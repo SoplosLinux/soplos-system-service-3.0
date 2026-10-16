@@ -1,0 +1,540 @@
+{
+  "app": {
+    "name": "System Service"
+  },
+  "groups": {
+    "manage": "Gestion",
+    "performance": "Performances",
+    "activity": "Activité"
+  },
+  "tabs": {
+    "overview": "Aperçu",
+    "services": "Services",
+    "timers": "Minuteurs",
+    "logs": "Journaux",
+    "optimization": "Optimisation",
+    "boot": "Analyse du démarrage",
+    "history": "Historique",
+    "diagnosis": "Diagnostic"
+  },
+  "sidebar": {
+    "language": "Langue",
+    "switchToLight": "Passer au thème clair",
+    "switchToDark": "Passer au thème sombre",
+    "aboutTooltip": "À propos de Soplos System Service (F1)"
+  },
+  "about": {
+    "version": "Version {version}",
+    "tagline": "Gestionnaire de services systemd pour Soplos Linux",
+    "copyright": "Copyright © 2026 Sergi Perich",
+    "license": "Distribué sous licence GNU General Public License v3.0 ou ultérieure"
+  },
+  "common": {
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "clear": "Effacer"
+  },
+  "overview": {
+    "attention": "Nécessitent de l'attention",
+    "allGood": "Tout est en ordre : aucun service n'a échoué",
+    "active": "Actifs",
+    "inactive": "Inactifs",
+    "failed": "En échec",
+    "enabledAtBoot": "Activés au démarrage",
+    "boot": "Démarrage",
+    "slowest": "Services les plus lents au démarrage",
+    "loading": "Lecture du système…",
+    "error": "Impossible de lire le système",
+    "bootUnavailable": "Durée de démarrage indisponible : systemd-analyze n'a renvoyé aucune donnée",
+    "parts": {
+      "firmware": "Firmware",
+      "loader": "Chargeur",
+      "kernel": "Noyau",
+      "initrd": "Initrd",
+      "userspace": "Espace utilisateur"
+    },
+    "healthLabel": "Santé",
+    "healthNote": "100 = aucun service n'a échoué",
+    "timersTitle": "Minuteurs",
+    "nextRuns": "Prochaines exécutions",
+    "timersNone": "Aucun minuteur",
+    "runsOften": "S'exécute {interval} : réveille sans cesse le système",
+    "topMemory": "Plus de mémoire",
+    "noMemory": "Aucune donnée mémoire",
+    "journalTitle": "Erreurs système · 24 h",
+    "journalNone": "Aucune erreur ces dernières 24 heures",
+    "system": "Système",
+    "distro": "Distribution",
+    "kernel": "Noyau",
+    "session": "Session",
+    "uptime": "Allumé depuis",
+    "cpu": "CPU",
+    "threads": "{count} threads",
+    "cpuUsage": "Usage CPU",
+    "memory": "Mémoire",
+    "swap": "Swap",
+    "activityTitle": "Activité récente",
+    "noActivity": "Vous n'avez pas encore fait de modifications",
+    "bootStats": "Moyenne {avg} · meilleur {best} · {count} derniers"
+  },
+  "shell": {
+    "reload": "Recharger",
+    "notes": "Notes"
+  },
+  "services": {
+    "filters": {
+      "all": "Tous",
+      "active": "Actifs",
+      "failed": "En échec",
+      "inactive": "Inactifs"
+    },
+    "search": "Rechercher des services…",
+    "shown": "{shown} sur {total}",
+    "cols": {
+      "service": "Service",
+      "state": "État",
+      "boot": "Démarrage",
+      "ram": "RAM"
+    },
+    "empty": "Aucun service ne correspond",
+    "loading": "Lecture du système…",
+    "error": "Impossible de lire les services",
+    "detailsError": "Impossible de lire les détails",
+    "pick": "Choisissez un service pour voir ses détails",
+    "since": "Actif depuis",
+    "pid": "PID",
+    "memory": "Mémoire",
+    "package": "Paquet",
+    "file": "Fichier",
+    "requires": "Requiert",
+    "wantedBy": "Voulu par",
+    "status": "État",
+    "states": {
+      "active": "Actif",
+      "inactive": "Inactif",
+      "failed": "En échec",
+      "activating": "Démarrage",
+      "deactivating": "Arrêt",
+      "reloading": "Rechargement",
+      "maintenance": "Maintenance"
+    },
+    "boots": {
+      "enabled": "Activé",
+      "disabled": "Désactivé",
+      "static": "Statique",
+      "masked": "Masqué",
+      "indirect": "Indirect",
+      "generated": "Généré",
+      "alias": "Alias",
+      "transient": "Transitoire"
+    },
+    "actions": {
+      "start": "Démarrer",
+      "stop": "Arrêter",
+      "restart": "Redémarrer",
+      "enable": "Activer au démarrage",
+      "disable": "Désactiver au démarrage",
+      "enable-now": "Activer et démarrer",
+      "disable-now": "Arrêter et désactiver",
+      "package-reinstall": "Réinstaller le paquet",
+      "package-install": "Installer le paquet",
+      "dpkg-configure": "Terminer la configuration des paquets",
+      "apt-fix-broken": "Réparer les dépendances cassées",
+      "remove-link": "Supprimer le lien cassé",
+      "remove-autostart": "Supprimer le service orphelin"
+    },
+    "confirmTitle": "Confirmer",
+    "confirm": {
+      "stop": "Arrêter {unit} ? Il restera arrêté jusqu'à ce que vous le relanciez.",
+      "restart": "Redémarrer {unit} ? Il sera brièvement indisponible.",
+      "disable": "Désactiver {unit} ? Il ne démarrera plus avec le système, mais continue de tourner jusqu'à son arrêt.",
+      "remove-autostart": "Supprimer {unit} ? Son programme n'existe plus : l'entrée de ~/.config/autostart est effacée et le service disparaît. C'est irréversible."
+    },
+    "done": {
+      "start": "{unit} démarré",
+      "stop": "{unit} arrêté",
+      "restart": "{unit} redémarré",
+      "enable": "{unit} démarrera au démarrage",
+      "disable": "{unit} ne démarrera pas au démarrage",
+      "enable-now": "{unit} activé et démarré",
+      "disable-now": "{unit} arrêté et désactivé",
+      "remove-autostart": "{unit} supprimé"
+    },
+    "failedTo": "Impossible : {action} {unit}",
+    "cancelled": "Annulé",
+    "protected": "Protégé",
+    "protectedHint": "Le système a besoin de ce service : il ne peut être ni arrêté, ni redémarré, ni désactivé",
+    "stat": {
+      "total": "Services au total",
+      "protected": "Protégés"
+    },
+    "scope": {
+      "all": "Tous",
+      "system": "Système",
+      "user": "Utilisateur"
+    },
+    "userTag": "utilisateur"
+  },
+  "timers": {
+    "cols": {
+      "timer": "Minuteur",
+      "unit": "Lance",
+      "next": "Prochaine exécution",
+      "last": "Dernière",
+      "freq": "Fréquence"
+    },
+    "search": "Rechercher des minuteurs…",
+    "shown": "{shown} sur {total}",
+    "empty": "Aucun minuteur ne correspond",
+    "loading": "Lecture du système…",
+    "error": "Impossible de lire les minuteurs",
+    "never": "jamais",
+    "every": "toutes les {interval}",
+    "daily": "quotidien",
+    "weekly": "hebdomadaire",
+    "monthly": "mensuel",
+    "afterBoot": "après le démarrage",
+    "frequentHint": "S'exécute très souvent : réveille sans cesse le système",
+    "confirmDisable": "Désactiver {unit} ? Sa tâche cesse de s'exécuter maintenant et ne se relancera plus automatiquement."
+  },
+  "notes": {
+    "whatTitle": "De quoi il s'agit",
+    "stepsTitle": "Comment l'utiliser",
+    "knowTitle": "Bon à savoir",
+    "services": {
+      "what": "Un service est un programme que le système fait tourner en arrière-plan : réseau, impression, son, Bluetooth… Vous voyez ici tous les services de cet ordinateur, ceux qui tournent et ceux qui ont échoué.",
+      "s1": "Cherchez un service par nom ou description, ou filtrez par état : Actifs, En échec ou Inactifs.",
+      "s2": "Cliquez sur l'un d'eux pour voir ses détails à droite : depuis quand il tourne, la mémoire qu'il utilise, son paquet d'origine et son état complet.",
+      "s3": "Utilisez les boutons de la ligne ou du détail pour le démarrer, l'arrêter ou le redémarrer maintenant, et l'interrupteur pour décider s'il démarre avec le système. Votre mot de passe sera demandé.",
+      "know": "Arrêter un service ne dure que jusqu'au redémarrage de l'ordinateur ; c'est l'interrupteur de démarrage qui le change durablement. Les services marqués Protégé sont indispensables et ne peuvent être ni arrêtés ni désactivés."
+    },
+    "timers": {
+      "what": "Un minuteur est une tâche planifiée : il indique au système d'exécuter un service à une heure donnée ou à intervalles réguliers (mises à jour, nettoyage des journaux, sauvegardes…). Vous voyez ici quand chacun s'est exécuté pour la dernière fois et quand il le fera.",
+      "s1": "Triez selon n'importe quelle colonne en cliquant sur son en-tête ; par défaut, ceux qui s'exécutent le plus tôt viennent en premier.",
+      "s2": "La colonne Fréquence indique la répétition ; ceux qui s'exécutent très souvent sont marqués en orange.",
+      "s3": "L'interrupteur active ou désactive le minuteur immédiatement. Votre mot de passe sera demandé.",
+      "know": "Un minuteur ne fait que lancer le service ; il ne le supprime pas. Un minuteur qui s'exécute toutes les quelques minutes garde le système éveillé et consomme plus de batterie."
+    },
+    "logs": {
+      "what": "Le journal est le carnet d'un service : tout ce qu'il écrit pendant son fonctionnement, avec l'heure et la gravité. C'est ce qu'on lit quand un service se comporte mal.",
+      "s1": "Laissez la première zone vide pour voir tout le système, ou saisissez un nom de service (ou choisissez-en un), ou appuyez sur « Journaux → » dans le détail d'un service.",
+      "s2": "Choisissez la gravité des messages (Erreur n'affiche que les problèmes ; Info presque tout) et la période.",
+      "s3": "Utilisez la zone de texte pour chercher dans les messages, et Exporter pour enregistrer ce que vous voyez dans un fichier.",
+      "know": "Les messages sont lus dans le journal du système. Si vous n'êtes pas dans les groupes adm ou systemd-journal, vous ne verrez peut-être pas tout. « Suivre en direct » se rafraîchit toutes les quelques secondes."
+    },
+    "optimization": {
+      "what": "L'analyse examine le matériel et la configuration de cet ordinateur et trouve des services qui tournent sans rien avoir à faire ici (par exemple, le service d'impression s'il n'y a pas d'imprimante).",
+      "s1": "Lisez chaque constat : il dit ce que l'analyse a trouvé sur cet ordinateur et la mémoire et le temps de démarrage qu'il rendrait.",
+      "s2": "Cochez ceux que vous voulez (les sûrs sont cochés) et appuyez sur Appliquer. Un seul mot de passe pour tout le lot.",
+      "s3": "Chaque service est arrêté aussitôt et désactivé, pour qu'il ne revienne pas après un redémarrage.",
+      "know": "Les constats viennent de ce qui existe sur cet ordinateur en ce moment. Si vous branchez plus tard une imprimante ou un adaptateur, réactivez le service depuis Services. Pour ceux marqués À vérifier, assurez-vous de ne pas les utiliser. Les candidats diffèrent des constats vérifiés : l'analyse montre seulement que rien d'autre dans le système n'en dépend, pas qu'ils soient inutiles."
+    },
+    "boot": {
+      "what": "L'analyse du démarrage montre combien de temps a duré le dernier démarrage, comment ce temps s'est réparti (firmware, noyau, démarrage du système) et quelles unités l'ont ralenti.",
+      "s1": "Les premiers chiffres sont les phases du démarrage : plus une partie est grande, plus elle pèse. Les couleurs vont du vert (petite) au rouge (la moitié ou plus).",
+      "s2": "Unités les plus lentes liste ce qui a mis le plus de temps à démarrer. Un temps long ne signifie pas toujours qu'il a retardé le démarrage : d'autres unités démarraient en même temps.",
+      "s3": "La chaîne critique montre les unités que le démarrage a vraiment dû attendre, dans l'ordre. Seules celles-ci peuvent le raccourcir si on les accélère ou les désactive.",
+      "know": "Ces chiffres sont ceux du démarrage en cours et ne changent pas avant un redémarrage. Les minuteurs fréquents n'affectent pas le démarrage, mais réveillent sans cesse le système."
+    }
+  },
+  "descriptions": {
+    "overview": "L'état des services systemd en un coup d'œil",
+    "services": "Contrôlez, activez et inspectez les services du système",
+    "timers": "Les tâches planifiées du système : quand et à quelle fréquence",
+    "logs": "Consultez les journaux du système et de chaque service",
+    "optimization": "Suggestions pour désactiver ce dont cet ordinateur n'a pas besoin",
+    "boot": "La durée du démarrage du système et ce qui le ralentit",
+    "history": "Les modifications faites depuis cette application",
+    "diagnosis": "Regroupe les erreurs du système, explique chacune et répare celles qui peuvent l'être"
+  },
+  "logs": {
+    "unit": "Tout le système, ou un service (cups.service)",
+    "text": "Filtrer le texte…",
+    "live": "Suivre en direct",
+    "export": "Exporter",
+    "exported": "Journal exporté",
+    "exportFailed": "Impossible d'exporter le journal",
+    "loading": "Lecture du journal…",
+    "empty": "Aucune entrée avec ces filtres",
+    "error": "Impossible de lire le journal",
+    "levels": {
+      "emerg": "Urgence",
+      "error": "Erreur",
+      "warn": "Alerte+",
+      "info": "Info",
+      "debug": "Debug"
+    },
+    "range": {
+      "boot": "Cette session",
+      "day": "24 h",
+      "week": "7 j"
+    },
+    "lines": "{count, plural, one {# ligne} other {# lignes}}",
+    "errors": "{count, plural, one {# erreur} other {# erreurs}}",
+    "warnings": "{count, plural, one {# avertissement} other {# avertissements}}"
+  },
+  "optimization": {
+    "found": "Constats",
+    "ramFreed": "RAM libérée",
+    "bootGained": "Démarrage plus rapide",
+    "scanning": "Analyse de cet ordinateur…",
+    "allGood": "Tout est en ordre",
+    "empty": "L'analyse n'a rien trouvé dont cet ordinateur n'ait pas besoin.",
+    "checked": "Vérifié sur cet ordinateur",
+    "error": "L'analyse n'a pas pu être terminée",
+    "filterAll": "Tous",
+    "ram": "RAM",
+    "boot": "Démarrage",
+    "categories": {
+      "hardware": "Matériel absent",
+      "unused": "Inutilisé ici",
+      "boot": "Ralentit le démarrage",
+      "maintenance": "Maintenance"
+    },
+    "risks": {
+      "safe": "Sûr",
+      "review": "À vérifier"
+    },
+    "riskHint": {
+      "safe": "L'analyse a montré que rien sur cet ordinateur ne l'utilise",
+      "review": "Vérifiez que vous ne l'utilisez pas avant d'appliquer"
+    },
+    "action": {
+      "disable-now": "Arrêter et désactiver",
+      "enable-now": "Activer et démarrer"
+    },
+    "effect": {
+      "disable-now": "Il s'arrête maintenant et ne redémarrera pas. Vous pouvez le réactiver depuis Services.",
+      "enable-now": "Il démarre maintenant et à chaque démarrage."
+    },
+    "selectedN": "{count, plural, one {# sélectionné} other {# sélectionnés}}",
+    "onePassword": "Un seul mot de passe pour tout le lot",
+    "applySelection": "Appliquer la sélection",
+    "apply": "Appliquer",
+    "applying": "Application…",
+    "confirmTitle": "Appliquer la sélection ?",
+    "confirmBody": "Voici ce qui sera modifié maintenant :",
+    "done": "{ok} modifications sur {total} appliquées",
+    "items": {
+      "printing": {
+        "title": "Service d'impression (CUPS)",
+        "text": "Aucune imprimante n'est configurée ni branchée : le service d'impression n'a rien à gérer."
+      },
+      "bluetooth": {
+        "title": "Bluetooth",
+        "text": "Aucun adaptateur Bluetooth n'a été trouvé."
+      },
+      "wifi": {
+        "title": "Wi-Fi (wpa_supplicant)",
+        "text": "Aucun adaptateur Wi-Fi n'a été trouvé. Les réseaux filaires avec authentification 802.1X ont en revanche besoin de ce service."
+      },
+      "modem": {
+        "title": "Haut débit mobile (ModemManager)",
+        "text": "Aucun modem haut débit mobile n'a été trouvé. Ce service peut aussi gêner les cartes USB série comme Arduino."
+      },
+      "thunderbolt": {
+        "title": "Gestionnaire Thunderbolt",
+        "text": "Aucun contrôleur Thunderbolt n'a été trouvé."
+      },
+      "hybrid_gpu": {
+        "title": "Bascule graphique",
+        "text": "Il n'y a qu'une seule carte graphique : il n'y a rien à basculer."
+      },
+      "battery": {
+        "title": "Optimisation de batterie de portable",
+        "text": "Aucune batterie n'a été trouvée : c'est un ordinateur fixe, les outils d'énergie de portable ne servent à rien."
+      },
+      "thermald": {
+        "title": "Gestion thermique Intel",
+        "text": "Ce processeur n'est pas un Intel ({vendor}) et ce service ne fonctionne qu'avec des processeurs Intel."
+      },
+      "vm_tools_physical": {
+        "title": "Outils de machine virtuelle",
+        "text": "Ceci est un ordinateur physique, pas une machine virtuelle : ses outils invités ne servent à rien."
+      },
+      "vm_tools_other": {
+        "title": "Outils d'autres machines virtuelles",
+        "text": "Ceci est une machine virtuelle {platform} : les outils invités d'autres plateformes ne servent à rien ici."
+      },
+      "smart_in_vm": {
+        "title": "Surveillance de santé des disques (SMART)",
+        "text": "Ceci est une machine virtuelle : ses disques sont virtuels et n'ont pas de données SMART à surveiller."
+      },
+      "lvm": {
+        "title": "Surveillance LVM",
+        "text": "Aucun volume LVM n'est utilisé sur cet ordinateur."
+      },
+      "mdraid": {
+        "title": "Surveillance RAID (mdadm)",
+        "text": "Aucune grappe RAID logicielle n'a été trouvée."
+      },
+      "nfs": {
+        "title": "Partage de fichiers réseau (NFS)",
+        "text": "Aucun partage NFS n'est monté ou exporté sur cet ordinateur."
+      },
+      "snap": {
+        "title": "Service de paquets Snap",
+        "text": "Aucun paquet snap n'est installé : le service n'a rien à exécuter."
+      },
+      "wait_online": {
+        "title": "Attente du réseau au démarrage",
+        "text": "Le démarrage attend {seconds} s que le réseau soit prêt. Le réseau se connecte quand même ; seul ce qui en a besoin dès son lancement pourrait être affecté."
+      },
+      "fstrim": {
+        "title": "TRIM périodique du SSD",
+        "text": "Un disque SSD ({device}) a été trouvé et le TRIM périodique n'est pas activé. L'activer garde le disque rapide et durable."
+      }
+    },
+    "candidates": "Candidats",
+    "coverage": "{total} services ont été analysés : {system} font partie du système, {needed} sont nécessaires à quelque chose en cours d'exécution, {cheap} ne coûtent presque rien et {idle} ne tournent pas et ne sont pas activés.",
+    "sections": {
+      "safe": "Vérifié : rien sur cet ordinateur ne l'utilise",
+      "candidates": "Candidats : rien d'autre dans le système n'en dépend"
+    },
+    "noDependents": "Aucun service n'en dépend",
+    "onDemand": "Démarre à la demande",
+    "package": "Paquet : {name}",
+    "cpuUsed": "CPU utilisé : {time}",
+    "candidateHint": "Rien ne prouve qu'il soit inutile, seulement qu'aucune unité en cours d'exécution n'en dépend. Vérifiez que vous ne l'utilisez pas avant d'appliquer."
+  },
+  "boot": {
+    "total": "Total",
+    "slowest": "Unités les plus lentes au démarrage",
+    "chain": "Chaîne critique",
+    "chainHint": "Ce qui a réellement déterminé la durée du démarrage, dans l'ordre où cela s'est produit. Le démarrage a attendu chaque étape avant de continuer.",
+    "frequent": "Minuteurs fréquents",
+    "frequentNone": "Aucun minuteur ne s'exécute trop souvent.",
+    "frequentNote": "Les minuteurs à court intervalle réveillent le système et consomment plus de batterie.",
+    "unavailable": "Durée de démarrage indisponible : systemd-analyze n'a renvoyé aucune donnée.",
+    "loading": "Lecture du démarrage…",
+    "error": "Impossible de lire le démarrage",
+    "history": "Derniers démarrages",
+    "average": "Moyenne",
+    "best": "Meilleur",
+    "worst": "Pire",
+    "thisBoot": "Ce démarrage",
+    "onlyCurrent": "Seul ce démarrage a des données : le journal ne garde pas les précédents.",
+    "count": "{count, plural, one {# démarrage} other {# démarrages}}"
+  },
+  "history": {
+    "search": "Rechercher dans l'historique…",
+    "shown": "{shown} sur {total}",
+    "cols": {
+      "date": "Date",
+      "action": "Action",
+      "unit": "Unité",
+      "result": "Résultat"
+    },
+    "today": "aujourd'hui",
+    "yesterday": "hier",
+    "optimization": "Optimisation ({count})",
+    "undo": "Annuler",
+    "undone": "annulé",
+    "results": {
+      "ok": "réussi",
+      "partial": "partiel",
+      "failed": "échec",
+      "cancelled": "annulé"
+    },
+    "empty": "Vous n'avez encore rien modifié depuis cette application.",
+    "loading": "Lecture de l'historique…",
+    "error": "Impossible de lire l'historique",
+    "note": "Chaque modification faite depuis cette application est enregistrée et peut être annulée.",
+    "confirmTitle": "Annuler cette modification ?",
+    "confirmBody": "L'inverse de ce qui a été fait sera appliqué :",
+    "undoDone": "Modification annulée",
+    "undoFailed": "Impossible d'annuler"
+  },
+  "diagnosis": {
+    "range": {
+      "boot": "Cette session",
+      "day": "24 h",
+      "week": "7 j"
+    },
+    "summary": "{attention, plural, one {# demande de l'attention} other {# demandent de l'attention}} · {repairable, plural, one {# peut être réparé} other {# peuvent être réparés}}",
+    "kinds": {
+      "repairable": "Réparable",
+      "failing": "En échec"
+    },
+    "times": "{count, plural, one {# fois} other {# fois}}",
+    "thisBoot": "Se produit dans ce démarrage",
+    "earlier": "Seulement dans des démarrages précédents",
+    "scanning": "Analyse du système…",
+    "error": "Impossible d'analyser le système",
+    "system": {
+      "dpkg": "Paquets non configurés jusqu'au bout",
+      "apt": "Dépendances de paquets cassées",
+      "logcheck-database": "Liste Debian des messages normaux",
+      "links": "Liens systemd cassés",
+      "display-manager": "Gestionnaire de session sans lien"
+    },
+    "reason": {
+      "owner": "Paquet : {package}.",
+      "package_damaged": "Le paquet {package} est endommagé : {count, plural, one {# fichier manque ou diffère} other {# fichiers manquent ou diffèrent}} du paquet d'origine (par exemple {example}).",
+      "package_damaged_unavailable": "Le paquet {package} est endommagé ({count, plural, one {# fichier} other {# fichiers}}, par exemple {example}), mais la version installée n'est plus dans vos dépôts : il ne peut pas être réinstallé.",
+      "unit_state": "L'unité est dans l'état « {state} » (résultat : {result}, code de sortie : {status}).",
+      "active_now": "Elle est en marche en ce moment.",
+      "unit_not_loaded": "L'unité n'existe plus sur ce système.",
+      "exec_missing": "Le programme que lance l'unité, {path}, n'existe pas.",
+      "restarts": "Elle a redémarré {count, plural, one {# fois} other {# fois}} depuis son lancement.",
+      "repeats": "Elle enregistre des erreurs dans {boots} démarrages différents.",
+      "required_by": "D'autres unités en dépendent ({units}) ; la désactivation n'est donc pas proposée.",
+      "path_unowned": "{path} n'existe pas et n'appartient à aucun paquet.",
+      "phase": "La première erreur arrive {seconds} s après le démarrage, dans la phase : {phase}.",
+      "logcheck_ordinary": "Debian logcheck liste ce message comme normal.",
+      "logcheck_missing": "Sans la liste de Debian, impossible de savoir quels messages sont normaux. Le paquet logcheck-database (données seulement, aucun service) est dans vos dépôts.",
+      "dpkg_audit": "Des paquets sont à moitié installés ou configurés : {packages}.",
+      "apt_broken": "apt signale des dépendances cassées : {detail}",
+      "broken_links": "{count, plural, one {# lien de /etc/systemd/system ne mène nulle part} other {# liens de /etc/systemd/system ne mènent nulle part}} (par exemple {example}), donc ils ne font rien.",
+      "autostart_flatpak_missing": "L'entrée de démarrage automatique {file} lance le Flatpak {app}, qui n'est plus installé, donc elle échoue à l'ouverture de session.",
+      "autostart_program_missing": "L'entrée de démarrage automatique {file} lance {program}, qui n'existe pas sur cet ordinateur, donc elle échoue à l'ouverture de session.",
+      "dm_link_missing": "/etc/systemd/system/display-manager.service est absent : c'est le lien par lequel le système démarre le gestionnaire de session. Sans lui, le démarrage graphique finit sur une console texte. Le gestionnaire installé est {unit}.",
+      "dm_link_ambiguous": "/etc/systemd/system/display-manager.service est absent et plusieurs gestionnaires de session sont installés ({units}) : impossible de savoir lequel doit démarrer."
+    },
+    "phase": {
+      "kernel": "démarrage du noyau",
+      "initrd": "image de démarrage",
+      "userspace": "services du système"
+    },
+    "fix": {
+      "reinstall": "Réinstaller {target}",
+      "restart": "Redémarrer {target}",
+      "disable": "Ne plus démarrer {target} avec le système",
+      "configure": "Terminer la configuration des paquets",
+      "fix-broken": "Réparer les dépendances cassées",
+      "install": "Installer {target}",
+      "remove-links": "Supprimer les liens cassés ({target})",
+      "enable": "Activer {target}",
+      "remove-autostart": "Supprimer {target}"
+    },
+    "step": {
+      "package-reinstall": "Le paquet {unit} est réinstallé avec apt (dépôts nécessaires). Impossible à annuler depuis l'Historique.",
+      "package-install": "Le paquet {unit} est installé avec apt.",
+      "restart": "{unit} est redémarré.",
+      "disable": "{unit} ne démarrera plus avec le système. Vous pouvez le réactiver depuis l'Historique.",
+      "dpkg-configure": "« dpkg --configure -a » est exécuté.",
+      "apt-fix-broken": "« apt-get -f install » est exécuté.",
+      "enable": "{unit} est activé pour démarrer avec le système.",
+      "remove-link": "Le lien cassé {unit} est supprimé. C'est irréversible, mais il ne menait nulle part.",
+      "remove-autostart": "{unit} est supprimé de ~/.config/autostart. Son programme n'existe plus, il n'y a donc rien à restaurer."
+    },
+    "change": "Ce qui va changer",
+    "confirmTitle": "Appliquer cette réparation ?",
+    "confirmBody": "Voici ce qui sera fait :",
+    "done": "Réparation appliquée",
+    "failed": "La réparation n'a pas pu être appliquée",
+    "noRepair": "Aucune réparation disponible : rien de réparable d'ici n'a été mesuré.",
+    "context": "Enregistré juste avant",
+    "logs": "Journaux",
+    "copy": "Copier",
+    "copied": "Copié",
+    "healthy": {
+      "title": "Le système fonctionne correctement",
+      "text": "Aucun service en échec (système ou utilisateur), aucun lien systemd cassé, aucun paquet à moitié installé ni dépendance cassée."
+    },
+    "quiet": {
+      "title": "Messages du journal sans effet mesuré : {count}",
+      "text": "Ils apparaissent dans le journal, mais aucune unité en échec ni paquet endommagé ne se trouve derrière. Ils sont comptés, pas affichés."
+    }
+  }
+}

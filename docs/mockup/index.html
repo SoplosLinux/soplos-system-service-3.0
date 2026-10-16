@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soplos System Service 3.0 — Mockup</title>
+<style>
+:root{
+  color-scheme:dark;
+  --dark:37 37 39; --panel:30 30 32; --surface:44 44 46; --surface2:53 53 56; --border:61 61 64;
+  --text:192 192 192; --bright:255 255 255; --muted:136 136 136;
+  --primary:#ff7d2e; --primary-h:#e66a1f; --secondary:#fec431;
+  --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; --info:#60a5fa;
+}
+:root.light{
+  color-scheme:light;
+  --dark:245 245 245; --panel:255 255 255; --surface:255 255 255; --surface2:232 232 232; --border:208 208 208;
+  --text:71 85 105; --bright:44 62 80; --muted:107 114 128;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;font-size:12.5px;line-height:1.4;
+  background:rgb(var(--dark));color:rgb(var(--text));height:100vh;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:flex;height:100vh}
+
+/* sidebar */
+aside{width:214px;flex:none;background:rgb(var(--panel));border-right:1px solid rgb(var(--border));
+  padding:10px 8px;display:flex;flex-direction:column;gap:1px}
+.brand{display:flex;align-items:center;gap:8px;padding:4px 8px 8px;font-size:15px;font-weight:700;color:rgb(var(--bright))}
+.brand img{width:24px;height:24px;object-fit:contain}
+.grp{padding:10px 8px 3px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--muted))}
+nav{flex:1;display:flex;flex-direction:column;gap:1px;overflow:auto}
+.nav{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;text-align:left;color:rgb(var(--muted));width:100%}
+.nav:hover{background:rgb(var(--surface2))}
+.nav.on{background:rgba(255,125,46,.15);color:var(--primary);font-weight:600}
+.nav span.l{flex:1}
+.nav .bd{font-size:10.5px;font-weight:500;color:rgb(var(--muted))}
+.nav .bd.w{color:var(--warn)} .nav .bd.b{color:var(--bad)}
+.side-foot{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.side-foot select{width:100%;background:rgb(var(--surface2));border:1px solid rgb(var(--border));border-radius:4px;color:rgb(var(--bright));padding:4px 6px;font-size:11px}
+.side-foot .row{display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid rgb(var(--border));font-size:10px;color:rgb(var(--muted))}
+
+/* main */
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+.hero{position:relative;margin:16px 16px 0;border:1px solid rgb(var(--border));border-radius:4px;min-height:100px;padding:16px;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;overflow:hidden;
+  background:linear-gradient(rgba(20,20,22,.25),rgba(20,20,22,.82)),url(../../public/assets/hero/system-service-background.jpg) center/cover}
+.hero h1{font-size:.95rem;font-weight:600;color:#fff}
+.hero p{font-size:.75rem;color:rgba(255,255,255,.85);margin-top:2px}
+.hero .acts{position:absolute;bottom:12px;right:12px;display:flex;gap:6px}
+.hb{display:flex;align-items:center;padding:6px;border-radius:4px;border:1px solid rgba(255,125,46,.3);background:rgba(255,125,46,.2);color:var(--primary);backdrop-filter:blur(4px)}
+.hb:hover{background:rgba(255,125,46,.3)}
+.content{flex:1;overflow:auto;padding:16px;scrollbar-width:thin;scrollbar-color:var(--primary) transparent}
+.view{display:none;flex-direction:column;gap:14px}.view.on{display:flex}
+
+/* primitives */
+.card{background:rgb(var(--surface));border:1px solid rgb(var(--border));border-radius:12px}
+.pad{padding:14px}
+.h{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:rgb(var(--muted));margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.h .r{margin-left:auto;text-transform:none;letter-spacing:0}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+.g21{grid-template-columns:2fr 1fr} .g12{grid-template-columns:1fr 1.6fr}
+.stat{padding:12px 14px;display:flex;gap:12px;align-items:center}
+.ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,125,46,.15);color:var(--primary)}
+.ico.ok{background:rgba(34,197,94,.15);color:var(--ok)} .ico.bad{background:rgba(239,68,68,.15);color:var(--bad)} .ico.warn{background:rgba(245,158,11,.15);color:var(--warn)}
+.stat b{display:block;font-size:20px;color:rgb(var(--bright));line-height:1.1}
+.stat small{color:rgb(var(--muted));font-size:11px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:6px;border:1px solid rgb(var(--border));background:rgb(var(--surface2));color:rgb(var(--bright))}
+.btn:hover{border-color:var(--primary)}
+.btn.p{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}.btn.p:hover{background:var(--primary-h)}
+.btn.d{color:var(--bad)} .btn[disabled]{opacity:.4;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:99px;font-size:10.5px;font-weight:600}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.ok{color:var(--ok);background:rgba(34,197,94,.13)} .pill.bad{color:var(--bad);background:rgba(239,68,68,.13)}
+.pill.mut{color:rgb(var(--muted));background:rgba(136,136,136,.15)} .pill.warn{color:var(--warn);background:rgba(245,158,11,.13)}
+.tag{font-size:10px;font-weight:600;padding:1px 6px;border-radius:4px;border:1px solid currentColor}
+.tag.safe{color:var(--ok)}.tag.review{color:var(--warn)}.tag.prot{color:var(--info)}
+.bar{height:6px;border-radius:4px;background:rgb(var(--surface2));overflow:hidden}.bar i{display:block;height:100%;background:var(--primary);border-radius:4px}
+.muted{color:rgb(var(--muted))} .br{color:rgb(var(--bright))}
+.mono{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:11.5px}
+
+/* toolbar + table */
+.tb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search{flex:1;min-width:180px;display:flex;align-items:center;gap:6px;background:rgb(var(--surface2));border:1px solid rgb(var(--border));border-radius:6px;padding:5px 9px;color:rgb(var(--muted))}
+.search input{flex:1;background:none;border:0;outline:0;color:rgb(var(--bright));font:inherit}
+.seg{display:flex;border:1px solid rgb(var(--border));border-radius:6px;overflow:hidden}
+.seg button{padding:5px 10px;color:rgb(var(--muted));border-right:1px solid rgb(var(--border))}.seg button:last-child{border:0}
+.seg button.on{background:rgba(255,125,46,.15);color:var(--primary);font-weight:600}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:rgb(var(--muted));font-weight:500;padding:7px 10px;border-bottom:1px solid rgb(var(--border));position:sticky;top:0;background:rgb(var(--surface))}
+td{padding:8px 10px;border-bottom:1px solid rgb(var(--border));vertical-align:middle}
+tr.sel td{background:rgba(255,125,46,.08)} tbody tr{cursor:pointer} tbody tr:hover td{background:rgb(var(--surface2))}
+.sv{display:flex;align-items:center;gap:10px}
+.sv .n{color:rgb(var(--bright));font-weight:600}.sv .d{font-size:11px;color:rgb(var(--muted))}
+.sv .ic{width:28px;height:28px;border-radius:8px;background:rgb(var(--surface2));display:grid;place-items:center;color:rgb(var(--muted))}
+.rowact{display:flex;gap:2px;justify-content:flex-end}
+.ib{width:26px;height:26px;display:grid;place-items:center;border-radius:6px;color:rgb(var(--muted))}.ib:hover{background:rgb(var(--surface2));color:rgb(var(--bright))}
+.ib.go:hover{color:var(--ok)}.ib.st:hover{color:var(--bad)}
+.sw{width:30px;height:17px;border-radius:99px;background:rgb(var(--surface2));border:1px solid rgb(var(--border));position:relative;display:inline-block}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:rgb(var(--muted));transition:.15s}
+.sw.on{background:rgba(255,125,46,.3);border-color:var(--primary)}.sw.on::after{left:15px;background:var(--primary)}
+
+/* split detail */
+.split{display:grid;grid-template-columns:1fr 340px;gap:12px;min-height:0}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:12px}.kv dt{color:rgb(var(--muted))}.kv dd{color:rgb(var(--bright));margin:0;word-break:break-all}
+.term{background:#161618;border:1px solid rgb(var(--border));border-radius:8px;padding:10px 12px;max-height:320px;overflow:auto;line-height:1.55}
+:root.light .term{background:#1e1e20;color:#ccc}
+.lv-e{color:var(--bad)}.lv-w{color:var(--warn)}.lv-i{color:#9ca3af}.lv-t{color:#6b7280}
+.sticky{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:rgb(var(--panel));border:1px solid var(--primary);box-shadow:0 -6px 20px rgba(0,0,0,.3)}
+.opt{display:flex;gap:12px;padding:11px 14px;border-bottom:1px solid rgb(var(--border));align-items:flex-start}.opt:last-child{border:0}
+.opt .t{color:rgb(var(--bright));font-weight:600}.opt p{font-size:11.5px;color:rgb(var(--muted));margin-top:2px}
+.opt input{margin-top:3px;accent-color:var(--primary)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.chip{font-size:10.5px;padding:1px 7px;border-radius:4px;background:rgb(var(--surface2));color:rgb(var(--muted))}
+.blame{display:flex;align-items:center;gap:10px;padding:5px 0}.blame .nm{width:210px;flex:none;color:rgb(var(--bright));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.blame .bar{flex:1}.blame .t{width:56px;text-align:right}
+.ring{--p:82;width:104px;height:104px;border-radius:50%;background:conic-gradient(var(--primary) calc(var(--p)*1%),rgb(var(--surface2)) 0);display:grid;place-items:center;flex:none}
+.ring div{width:82px;height:82px;border-radius:50%;background:rgb(var(--surface));display:grid;place-items:center;text-align:center}
+.ring b{font-size:24px;color:rgb(var(--bright));line-height:1}.ring small{font-size:10px;color:rgb(var(--muted))}
+.spark{display:flex;align-items:flex-end;gap:5px;height:70px}.spark i{flex:1;background:var(--primary);border-radius:3px 3px 0 0;opacity:.85}
+.note{font-size:11px;color:rgb(var(--muted));padding:8px 10px;border-left:3px solid var(--primary);background:rgba(255,125,46,.06);border-radius:0 6px 6px 0}
+.prog{height:3px;margin:8px 16px 0;border-radius:3px;background:rgb(var(--surface2));overflow:hidden;position:relative}
+.prog i{position:absolute;top:0;height:100%;background:var(--primary);border-radius:3px;animation:slide 1.2s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes slide{0%{left:-35%;width:35%}50%{width:50%}100%{left:100%;width:35%}}
+.badge-demo{position:fixed;right:12px;bottom:10px;font-size:10px;color:rgb(var(--muted));background:rgb(var(--panel));border:1px solid rgb(var(--border));padding:3px 8px;border-radius:6px;z-index:9}
+@media(max-width:1100px){.split{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}.g21,.g12,.g3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></symbol>
+  <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+  <symbol id="i-re" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+  <symbol id="i-bt" viewBox="0 0 24 24"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></symbol>
+  <symbol id="i-hist" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></symbol>
+</svg>
+
+<div class="app">
+<aside>
+  <div class="brand"><img src="../../public/assets/icons/org.soplos.systemservice.png" alt=""><span>System Service</span></div>
+  <nav>
+    <button class="nav on" data-v="overview"><svg><use href="#i-dash"/></svg><span class="l">Resumen</span></button>
+    <p class="grp">Gestión</p>
+    <button class="nav" data-v="services"><svg><use href="#i-cog"/></svg><span class="l">Servicios</span><span class="bd b">2 fallidos</span></button>
+    <button class="nav" data-v="timers"><svg><use href="#i-time"/></svg><span class="l">Temporizadores</span><span class="bd">14</span></button>
+    <button class="nav" data-v="logs"><svg><use href="#i-log"/></svg><span class="l">Registros</span></button>
+    <p class="grp">Rendimiento</p>
+    <button class="nav" data-v="optim"><svg><use href="#i-zap"/></svg><span class="l">Optimización</span><span class="bd w">7 sugerencias</span></button>
+    <button class="nav" data-v="boot"><svg><use href="#i-time"/></svg><span class="l">Análisis de arranque</span><span class="bd">9,8 s</span></button>
+    <p class="grp">Actividad</p>
+    <button class="nav" data-v="hist"><svg><use href="#i-hist"/></svg><span class="l">Historial</span><span class="bd">12</span></button>
+  </nav>
+  <div class="side-foot">
+    <div style="display:flex;gap:6px;align-items:center"><svg class="muted"><use href="#i-globe"/></svg>
+      <select><option>Español</option><option>English</option><option>Français</option><option>Deutsch</option><option>Italiano</option><option>Português</option><option>Română</option><option>Русский</option></select></div>
+    <div class="row"><button class="ib" id="theme" title="Cambiar tema"><svg><use href="#i-sun"/></svg></button><span>Xfce · X11 · 3.0.0-beta</span></div>
+  </div>
+</aside>
+
+<main>
+  <div class="hero">
+    <div><h1 id="ttl">Resumen</h1><p id="dsc">Estado de los servicios de systemd de un vistazo</p></div>
+    <div class="acts">
+      <button class="hb" title="F5"><svg><use href="#i-re"/></svg></button>
+    </div>
+  </div>
+
+  <div class="prog" id="prog"><i></i></div>
+  <div class="content">
+
+  <!-- ========== RESUMEN ========== -->
+  <section class="view on" id="v-overview">
+    <div class="grid g4">
+      <div class="card stat"><div class="ico ok"><svg><use href="#i-play"/></svg></div><div><b>142</b><small>Servicios activos</small></div></div>
+      <div class="card stat"><div class="ico bad"><svg><use href="#i-warn"/></svg></div><div><b>2</b><small>Servicios fallidos</small></div></div>
+      <div class="card stat"><div class="ico"><svg><use href="#i-time"/></svg></div><div><b>9,8 s</b><small>Último arranque</small></div></div>
+      <div class="card stat"><div class="ico warn"><svg><use href="#i-zap"/></svg></div><div><b>~310 MB</b><small>RAM recuperable</small></div></div>
+    </div>
+    <div class="grid g21">
+      <div class="card pad">
+        <div class="h"><svg><use href="#i-warn"/></svg>Requieren atención<span class="r"><button class="btn" data-go="services">Ver todos</button></span></div>
+        <table><tbody>
+          <tr><td><div class="sv"><div class="ic"><svg><use href="#i-print"/></svg></div><div><div class="n">cups-browsed.service</div><div class="d">Fallo desde hace 2 h · exit-code 1</div></div></div></td><td><span class="pill bad">failed</span></td><td><div class="rowact"><button class="ib go" title="Reiniciar"><svg><use href="#i-re"/></svg></button><button class="ib" title="Ver registros"><svg><use href="#i-log"/></svg></button></div></td></tr>
+          <tr><td><div class="sv"><div class="ic"><svg><use href="#i-net"/></svg></div><div><div class="n">NetworkManager-wait-online.service</div><div class="d">Retrasa el arranque 4,1 s</div></div></div></td><td><span class="pill warn">lento</span></td><td><div class="rowact"><button class="ib" title="Ver en optimización"><svg><use href="#i-zap"/></svg></button></div></td></tr>
+          <tr><td><div class="sv"><div class="ic"><svg><use href="#i-bt"/></svg></div><div><div class="n">bluetooth.service</div><div class="d">Activo sin adaptador Bluetooth detectado</div></div></div></td><td><span class="pill warn">innecesario</span></td><td><div class="rowact"><button class="ib" title="Ver en optimización"><svg><use href="#i-zap"/></svg></button></div></td></tr>
+        </tbody></table>
+      </div>
+      <div class="card pad" style="display:flex;gap:16px;align-items:center">
+        <div class="ring" style="--p:82"><div><span><b>82</b><br><small>de 100</small></span></div></div>
+        <div><div class="h" style="margin:0 0 6px">Salud de servicios</div>
+          <p class="muted" style="font-size:11.5px">2 fallidos y 7 optimizaciones pendientes bajan la puntuación.</p></div>
+      </div>
+    </div>
+    <div class="grid g3">
+      <div class="card pad"><div class="h">Servicios por estado</div>
+        <div class="blame"><span class="nm">Activos</span><div class="bar"><i style="width:68%;background:var(--ok)"></i></div><span class="t muted">142</span></div>
+        <div class="blame"><span class="nm">Inactivos</span><div class="bar"><i style="width:28%;background:#6b7280"></i></div><span class="t muted">58</span></div>
+        <div class="blame"><span class="nm">Fallidos</span><div class="bar"><i style="width:3%;background:var(--bad)"></i></div><span class="t muted">2</span></div>
+        <div class="blame"><span class="nm">Habilitados al arranque</span><div class="bar"><i style="width:54%"></i></div><span class="t muted">113</span></div>
+      </div>
+      <div class="card pad"><div class="h">Arranque (últimos 7)</div>
+        <div class="spark"><i style="height:62%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:90%"></i><i style="height:66%"></i><i style="height:61%"></i><i style="height:55%"></i></div>
+        <p class="muted" style="margin-top:8px;font-size:11px">Media 10,4 s · mejor 9,1 s</p>
+      </div>
+      <div class="card pad"><div class="h">Actividad reciente<span class="r"><button class="btn" data-go="hist" style="padding:1px 8px">Historial</button></span></div>
+        <div class="blame"><span class="ico ok" style="width:24px;height:24px"><svg><use href="#i-play"/></svg></span><span class="br">Reiniciado <b>cups.service</b></span><span class="muted" style="margin-left:auto">hace 2 h</span></div>
+        <div class="blame"><span class="ico bad" style="width:24px;height:24px"><svg><use href="#i-stop"/></svg></span><span class="br">Deshabilitado <b>pulseaudio</b></span><span class="muted" style="margin-left:auto">ayer</span></div>
+        <div class="blame"><span class="ico warn" style="width:24px;height:24px"><svg><use href="#i-zap"/></svg></span><span class="br">3 optimizaciones aplicadas</span><span class="muted" style="margin-left:auto">hace 3 d</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICIOS ========== -->
+  <section class="view" id="v-services">
+    <div class="grid g4">
+      <div class="card stat"><div class="ico"><svg><use href="#i-cog"/></svg></div><div><b>203</b><small>Servicios totales</small></div></div>
+      <div class="card stat"><div class="ico ok"><svg><use href="#i-play"/></svg></div><div><b>142</b><small>Activos</small></div></div>
+      <div class="card stat"><div class="ico bad"><svg><use href="#i-warn"/></svg></div><div><b>2</b><small>Fallidos</small></div></div>
+      <div class="card stat"><div class="ico warn"><svg><use href="#i-shield"/></svg></div><div><b>38</b><small>Protegidos</small></div></div>
+    </div>
+    <div class="tb">
+      <div class="search"><svg><use href="#i-search"/></svg><input placeholder="Buscar servicio o descripción…  (Ctrl+F)"></div>
+      <div class="seg"><button class="on">Todos</button><button>Activos</button><button>Fallidos</button><button>Inactivos</button></div>
+      <div class="seg"><button class="on">Sistema</button><button>Usuario</button></div>
+    </div>
+    <div class="split">
+      <div class="card" style="overflow:auto;max-height:430px">
+        <table>
+          <thead><tr><th>Servicio</th><th>Estado</th><th>Arranque</th><th>RAM</th><th></th></tr></thead>
+          <tbody>
+            <tr class="sel"><td><div class="sv"><div class="ic"><svg><use href="#i-print"/></svg></div><div><div class="n">cups.service</div><div class="d">CUPS Scheduler</div></div></div></td><td><span class="pill ok">activo</span></td><td><span class="sw on"></span></td><td class="muted">14 MB</td><td><div class="rowact"><button class="ib st"><svg><use href="#i-stop"/></svg></button><button class="ib"><svg><use href="#i-re"/></svg></button></div></td></tr>
+            <tr><td><div class="sv"><div class="ic"><svg><use href="#i-print"/></svg></div><div><div class="n">cups-browsed.service</div><div class="d">Make remote CUPS printers available locally</div></div></div></td><td><span class="pill bad">fallido</span></td><td><span class="sw on"></span></td><td class="muted">—</td><td><div class="rowact"><button class="ib go"><svg><use href="#i-play"/></svg></button><button class="ib"><svg><use href="#i-re"/></svg></button></div></td></tr>
+            <tr><td><div class="sv"><div class="ic"><svg><use href="#i-net"/></svg></div><div><div class="n">NetworkManager.service</div><div class="d">Network Manager <span class="tag prot" style="margin-left:4px">Protegido</span></div></div></div></td><td><span class="pill ok">activo</span></td><td><span class="sw on"></span></td><td class="muted">38 MB</td><td><div class="rowact"><button class="ib" disabled><svg><use href="#i-stop"/></svg></button><button class="ib"><svg><use href="#i-re"/></svg></button></div></td></tr>
+            <tr><td><div class="sv"><div class="ic"><svg><use href="#i-bt"/></svg></div><div><div class="n">bluetooth.service</div><div class="d">Bluetooth service</div></div></div></td><td><span class="pill ok">activo</span></td><td><span class="sw on"></span></td><td class="muted">6 MB</td><td><div class="rowact"><button class="ib st"><svg><use href="#i-stop"/></svg></button><button class="ib"><svg><use href="#i-re"/></svg></button></div></td></tr>
+            <tr><td><div class="sv"><div class="ic"><svg><use href="#i-vol"/></svg></div><div><div class="n">pipewire.service</div><div class="d">PipeWire Multimedia Service (usuario)</div></div></div></td><td><span class="pill ok">activo</span></td><td><span class="sw on"></span></td><td class="muted">22 MB</td><td><div class="rowact"><button class="ib st"><svg><use href="#i-stop"/></svg></button><button class="ib"><svg><use href="#i-re"/></svg></button></div></td></tr>
+            <tr><td><div class="sv"><div class="ic"><svg><use href="#i-cog"/></svg></div><div><div class="n">avahi-daemon.service</div><div class="d">Avahi mDNS/DNS-SD Stack</div></div></div></td><td><span class="pill mut">inactivo</span></td><td><span class="sw"></span></td><td class="muted">—</td><td><div class="rowact"><button class="ib go"><svg><use href="#i-play"/></svg></button><button class="ib"><svg><use href="#i-re"/></svg></button></div></td></tr>
+            <tr><td><div class="sv"><div class="ic"><svg><use href="#i-cog"/></svg></div><div><div class="n">ssh.service</div><div class="d">OpenBSD Secure Shell server</div></div></div></td><td><span class="pill mut">inactivo</span></td><td><span class="sw"></span></td><td class="muted">—</td><td><div class="rowact"><button class="ib go"><svg><use href="#i-play"/></svg></button><button class="ib"><svg><use href="#i-re"/></svg></button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card pad">
+        <div class="h">Detalle</div>
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><div class="ico"><svg><use href="#i-print"/></svg></div><div><div class="br" style="font-weight:600;font-size:14px">cups.service</div><span class="pill ok">activo (running)</span></div></div>
+        <dl class="kv">
+          <dt>Descripción</dt><dd>CUPS Scheduler</dd>
+          <dt>Paquete</dt><dd>cups-daemon</dd>
+          <dt>Arranque</dt><dd>habilitado</dd>
+          <dt>Activo desde</dt><dd>hoy 08:12 (hace 9 h)</dd>
+          <dt>PID / RAM</dt><dd>1284 · 14 MB</dd>
+          <dt>Depende de</dt><dd>cups.socket, sysinit.target</dd>
+          <dt>Archivo</dt><dd class="mono">/lib/systemd/system/cups.service</dd>
+        </dl>
+        <div class="tb" style="margin:14px 0 10px"><button class="btn st d"><svg><use href="#i-stop"/></svg>Detener</button><button class="btn"><svg><use href="#i-re"/></svg>Reiniciar</button><button class="btn">Deshabilitar</button></div>
+        <div class="h">Últimos registros</div>
+        <div class="term mono" style="max-height:130px"><span class="lv-t">08:12:04</span> <span class="lv-i">Started CUPS Scheduler.</span><br><span class="lv-t">08:12:05</span> <span class="lv-i">Listening on /run/cups/cups.sock</span><br><span class="lv-t">10:40:17</span> <span class="lv-w">Unable to open listen socket…</span></div>
+        <button class="btn" style="margin-top:8px;width:100%;justify-content:center" data-go="logs"><svg><use href="#i-log"/></svg>Abrir en Registros</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TEMPORIZADORES ========== -->
+  <section class="view" id="v-timers">
+    <div class="card">
+      <table><thead><tr><th>Temporizador</th><th>Lanza</th><th>Próxima ejecución</th><th>Última</th><th>Frecuencia</th><th></th></tr></thead><tbody>
+        <tr><td><div class="sv"><div class="ic"><svg><use href="#i-time"/></svg></div><div class="n">fstrim.timer</div></div></td><td class="muted">fstrim.service</td><td>lun 00:00 <span class="muted">(en 3 d)</span></td><td class="muted">hace 4 d</td><td>semanal</td><td><span class="sw on"></span></td></tr>
+        <tr><td><div class="sv"><div class="ic"><svg><use href="#i-time"/></svg></div><div class="n">apt-daily.timer</div></div></td><td class="muted">apt-daily.service</td><td>hoy 18:44 <span class="muted">(en 2 h)</span></td><td class="muted">hace 9 h</td><td><span class="pill warn">12 h</span></td><td><span class="sw on"></span></td></tr>
+        <tr><td><div class="sv"><div class="ic"><svg><use href="#i-time"/></svg></div><div class="n">logrotate.timer</div></div></td><td class="muted">logrotate.service</td><td>mañana 00:00</td><td class="muted">hace 18 h</td><td>diaria</td><td><span class="sw on"></span></td></tr>
+        <tr><td><div class="sv"><div class="ic"><svg><use href="#i-time"/></svg></div><div class="n">systemd-tmpfiles-clean.timer</div></div></td><td class="muted">systemd-tmpfiles-clean.service</td><td>mañana 08:27</td><td class="muted">hace 15 h</td><td>diaria</td><td><span class="sw on"></span></td></tr>
+      </tbody></table>
+    </div>
+    <p class="note">Vista nueva respecto a la 1.0: los temporizadores se ven por separado (próxima y última ejecución) y se marcan los que se disparan con demasiada frecuencia.</p>
+  </section>
+
+  <!-- ========== REGISTROS ========== -->
+  <section class="view" id="v-logs">
+    <div class="tb">
+      <div class="search" style="max-width:300px"><svg><use href="#i-cog"/></svg><input value="cups.service"></div>
+      <div class="seg"><button>Emerg</button><button>Error</button><button class="on">Aviso+</button><button>Info</button><button>Debug</button></div>
+      <div class="seg"><button>Esta sesión</button><button class="on">24 h</button><button>7 d</button></div>
+      <div class="search"><svg><use href="#i-search"/></svg><input placeholder="Filtrar texto…"></div>
+      <label class="muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked style="accent-color:var(--primary)">Seguir en vivo</label>
+      <button class="btn"><svg><use href="#i-down"/></svg>Exportar</button>
+    </div>
+    <div class="card pad">
+      <div class="term mono" style="max-height:none;height:360px">
+<span class="lv-t">oct 14 08:12:04</span> <span class="lv-i">cups.service: Started CUPS Scheduler.</span><br>
+<span class="lv-t">oct 14 08:12:05</span> <span class="lv-i">cupsd[1284]: Listening on /run/cups/cups.sock</span><br>
+<span class="lv-t">oct 14 10:40:17</span> <span class="lv-w">cupsd[1284]: Unable to open listen socket for address [::1]:631</span><br>
+<span class="lv-t">oct 14 10:40:18</span> <span class="lv-e">cups-browsed.service: Main process exited, code=exited, status=1/FAILURE</span><br>
+<span class="lv-t">oct 14 10:40:18</span> <span class="lv-e">cups-browsed.service: Failed with result 'exit-code'.</span><br>
+<span class="lv-t">oct 14 10:40:19</span> <span class="lv-w">cups-browsed.service: Scheduled restart job, restart counter is at 1.</span><br>
+<span class="lv-t">oct 14 17:52:41</span> <span class="lv-i">cups.service: Reloading…</span>
+      </div>
+      <p class="muted" style="margin-top:8px;font-size:11px">7 líneas · 1 error · 2 avisos</p>
+    </div>
+  </section>
+
+  <!-- ========== OPTIMIZACIÓN ========== -->
+  <section class="view" id="v-optim">
+    <div class="grid g3">
+      <div class="card stat"><div class="ico warn"><svg><use href="#i-zap"/></svg></div><div><b>7</b><small>Sugerencias</small></div></div>
+      <div class="card stat"><div class="ico"><svg><use href="#i-down"/></svg></div><div><b>~310 MB</b><small>RAM liberable</small></div></div>
+      <div class="card stat"><div class="ico ok"><svg><use href="#i-time"/></svg></div><div><b>−5,2 s</b><small>Arranque estimado</small></div></div>
+    </div>
+    <div class="tb"><div class="seg"><button class="on">Todas</button><button>Hardware ausente</button><button>Pila redundante</button><button>Huérfanos</button><button>Mantenimiento</button></div>
+      <div class="seg" style="margin-left:auto"><button>RAM</button><button>Arranque</button><button>Energía</button><button>Disco</button></div></div>
+    <div class="card">
+      <div class="opt"><input type="checkbox" checked><div style="flex:1"><div class="t">NetworkManager-wait-online.service <span class="tag review">Revisar</span></div><p>Bloquea el arranque hasta tener red. Si algún servicio de inicio depende de la red, podría fallar.</p><div class="chips"><span class="chip">Bloquea el arranque</span><span class="chip">Arranque −4,1 s</span></div></div><span class="muted">Deshabilitar</span></div>
+      <div class="opt"><input type="checkbox" checked><div style="flex:1"><div class="t">bluetooth.service <span class="tag safe">Seguro</span></div><p>No hay adaptador Bluetooth (<span class="mono">/sys/class/bluetooth</span> vacío).</p><div class="chips"><span class="chip">Hardware ausente</span><span class="chip">RAM −6 MB</span></div></div><span class="muted">Deshabilitar</span></div>
+      <div class="opt"><input type="checkbox" checked><div style="flex:1"><div class="t">pulseaudio.service <span class="tag safe">Seguro</span></div><p>PipeWire está activo; PulseAudio es redundante.</p><div class="chips"><span class="chip">Pila redundante</span><span class="chip">RAM −18 MB</span></div></div><span class="muted">Deshabilitar</span></div>
+      <div class="opt"><input type="checkbox"><div style="flex:1"><div class="t">fstrim.timer <span class="tag safe">Seguro</span></div><p>Se detectó un SSD NVMe y el TRIM periódico no está habilitado.</p><div class="chips"><span class="chip">Mantenimiento</span><span class="chip">Disco</span></div></div><span class="muted">Habilitar</span></div>
+      <div class="opt"><input type="checkbox"><div style="flex:1"><div class="t">Enlace huérfano: <span class="mono">multi-user.target.wants/teamviewerd.service</span> <span class="tag safe">Seguro</span></div><p>Apunta a una unidad inexistente (paquete desinstalado).</p><div class="chips"><span class="chip">Paquete huérfano</span><span class="chip">Limpieza</span></div></div><span class="muted">Eliminar enlace</span></div>
+    </div>
+    <div class="sticky"><b class="br">3 seleccionadas</b><span class="muted">· ~24 MB RAM · −4,1 s arranque</span><span class="muted" style="margin-left:auto">Una sola contraseña para todo el lote</span><button class="btn p">Aplicar selección</button></div>
+  </section>
+
+  <!-- ========== ARRANQUE ========== -->
+  <section class="view" id="v-boot">
+    <div class="grid g3">
+      <div class="card stat"><div class="ico"><svg><use href="#i-time"/></svg></div><div><b>9,8 s</b><small>Total</small></div></div>
+      <div class="card stat"><div class="ico"><svg><use href="#i-cog"/></svg></div><div><b>2,1 s</b><small>Kernel</small></div></div>
+      <div class="card stat"><div class="ico"><svg><use href="#i-zap"/></svg></div><div><b>7,7 s</b><small>Espacio de usuario</small></div></div>
+    </div>
+    <div class="grid g21">
+      <div class="card pad"><div class="h">Servicios más lentos al arrancar</div>
+        <div class="blame"><span class="nm">NetworkManager-wait-online</span><div class="bar"><i style="width:100%;background:var(--bad)"></i></div><span class="t br">4,1 s</span></div>
+        <div class="blame"><span class="nm">apt-daily-upgrade</span><div class="bar"><i style="width:63%;background:var(--warn)"></i></div><span class="t br">2,6 s</span></div>
+        <div class="blame"><span class="nm">plymouth-quit-wait</span><div class="bar"><i style="width:44%;background:var(--warn)"></i></div><span class="t br">1,8 s</span></div>
+        <div class="blame"><span class="nm">cups</span><div class="bar"><i style="width:22%"></i></div><span class="t br">0,9 s</span></div>
+        <div class="blame"><span class="nm">dev-nvme0n1p2.device</span><div class="bar"><i style="width:15%"></i></div><span class="t br">0,6 s</span></div>
+      </div>
+      <div class="card pad"><div class="h">Temporizadores frecuentes</div>
+        <div class="blame"><span class="br">apt-daily.timer</span><span class="pill warn" style="margin-left:auto">cada 12 h</span></div>
+        <div class="blame"><span class="br">sysstat-collect.timer</span><span class="pill warn" style="margin-left:auto">cada 10 min</span></div>
+        <p class="note" style="margin-top:10px">Los temporizadores con intervalo corto despiertan el sistema y gastan batería.</p></div>
+    </div>
+  </section>
+
+  <!-- ========== HISTORIAL ========== -->
+  <section class="view" id="v-hist">
+    <div class="card"><table><thead><tr><th>Fecha</th><th>Acción</th><th>Unidad</th><th>Resultado</th><th></th></tr></thead><tbody>
+      <tr><td class="muted">hoy 15:40</td><td>Reinicio</td><td class="br">cups.service</td><td><span class="pill ok">correcto</span></td><td><button class="btn" style="padding:1px 8px">Deshacer</button></td></tr>
+      <tr><td class="muted">ayer 21:03</td><td>Deshabilitar</td><td class="br">pulseaudio.service</td><td><span class="pill ok">correcto</span></td><td><button class="btn" style="padding:1px 8px">Deshacer</button></td></tr>
+      <tr><td class="muted">11 oct 09:18</td><td>Optimización (3)</td><td class="br">bluetooth, wpa_supplicant, …</td><td><span class="pill ok">correcto</span></td><td><button class="btn" style="padding:1px 8px">Deshacer</button></td></tr>
+      <tr><td class="muted">09 oct 19:51</td><td>Detener</td><td class="br">ssh.service</td><td><span class="pill bad">cancelado</span></td><td></td></tr>
+    </tbody></table></div>
+    <p class="note">Cada cambio queda registrado con un recibo y se puede deshacer, algo que la 1.0 no tenía.</p>
+  </section>
+
+  </div>
+</main>
+</div>
+<div class="badge-demo">Mockup · sin funcionalidad real</div>
+
+<script>
+const meta={
+  overview:["Resumen","Estado de los servicios de systemd de un vistazo"],
+  services:["Servicios","Controla, habilita e inspecciona los servicios del sistema"],
+  timers:["Temporizadores","Tareas programadas de systemd y su próxima ejecución"],
+  logs:["Registros","Salida de journalctl filtrada por servicio, prioridad y fecha"],
+  optim:["Optimización","Servicios que puedes desactivar o activar para ganar RAM y tiempo de arranque"],
+  boot:["Análisis de arranque","Qué tarda más cuando enciende el equipo"],
+  hist:["Historial","Recibo de cada cambio realizado, con opción de deshacer"]
+};
+function go(v){
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  document.querySelectorAll('.nav').forEach(e=>e.classList.toggle('on',e.dataset.v===v));
+  document.getElementById('ttl').textContent=meta[v][0];
+  document.getElementById('dsc').textContent=meta[v][1];
+  document.querySelector('.content').scrollTo(0,0);
+  const p=document.getElementById('prog');p.style.visibility='visible';setTimeout(()=>p.style.visibility='hidden',700);
+}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>go(b.dataset.v));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+document.querySelectorAll('.sw').forEach(s=>s.onclick=e=>{e.stopPropagation();s.classList.toggle('on')});
+document.querySelectorAll('tbody tr').forEach(r=>r.onclick=()=>{r.parentElement.querySelectorAll('tr').forEach(x=>x.classList.remove('sel'));r.classList.add('sel')});
+document.getElementById('prog').style.visibility='hidden';
+document.getElementById('theme').onclick=()=>document.documentElement.classList.toggle('light');
+</script>
+</body>
+</html>

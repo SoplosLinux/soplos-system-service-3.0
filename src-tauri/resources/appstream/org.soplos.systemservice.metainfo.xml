@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.soplos.systemservice</id>
+  <pkgname>soplos-system-service</pkgname>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <project_group>org.soploslinux</project_group>
+
+  <name>Soplos System Service</name>
+  <summary>Systemd service manager for Soplos Linux</summary>
+
+  <description>
+    <p>
+      Soplos System Service shows what the systemd services of the computer are
+      doing and lets you control them: start, stop, restart, enable and disable
+      services and timers, read the system and per-service logs, see how long the
+      system takes to boot and what slows it down, and get suggestions about what
+      this computer does not need. Every change is recorded in a history and can
+      be undone. A diagnosis page tells what is broken, based on what systemd and
+      the package system report, and repairs it with apt, dpkg or systemctl after
+      showing what will change.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">org.soplos.systemservice.desktop</launchable>
+
+  <screenshots>
+    <screenshot type="default">
+      <image>screenshot01.png</image>
+      <caption>Overview: the state of the services at a glance</caption>
+    </screenshot>
+    <screenshot>
+      <image>screenshot02.png</image>
+      <caption>Services: control, enable and inspect each one</caption>
+    </screenshot>
+    <screenshot>
+      <image>screenshot03.png</image>
+      <caption>Diagnosis: what is broken and what can be repaired</caption>
+    </screenshot>
+    <screenshot>
+      <image>screenshot04.png</image>
+      <caption>History of every change, with undo</caption>
+    </screenshot>
+  </screenshots>
+
+  <provides>
+    <binary>soplos-system-service</binary>
+  </provides>
+
+  <url type="homepage">https://soplos.org</url>
+
+  <developer id="org.soploslinux">
+    <name>Soplos Linux</name>
+  </developer>
+
+  <releases>
+    <release version="3.0.0-2-beta" date="2026-10-16">
+      <description>
+        <p>Orphaned services can now be found and removed.</p>
+        <ul>
+          <li>A service made from an autostart entry whose program is gone (for example an uninstalled Flatpak) is found and can be deleted, from Diagnosis and from the Services page</li>
+          <li>Links of systemd that point to nothing are found and deleted</li>
+          <li>A graphical system without its display manager link is found and repaired</li>
+          <li>Diagnosis also looks at the user's failed services</li>
+          <li>Diagnosis no longer reports a package as damaged because its translations were removed</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.0.0-1-beta" date="2026-10-15">
+      <description>
+        <p>Applying a selection on the Optimization page works again.</p>
+        <ul>
+          <li>Services that come with a socket or a path (such as the print service) can be turned off together with it</li>
+          <li>The sockets of units the system needs are protected like the units themselves</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.0.0-beta" date="2026-10-15">
+      <description>
+        <p>The Diagnosis page was rebuilt from scratch: it starts from what systemd and the package system report, not from the text of the log.</p>
+        <ul>
+          <li>Diagnosis says the system is working when no service has failed and no package is half-installed or has broken dependencies</li>
+          <li>Errors in the log with nothing wrong behind them are only counted, in a folded block</li>
+          <li>What is broken is explained with data measured on the computer: unit state, whether the program it starts exists, and whether the package that owns it is damaged</li>
+          <li>Repairs use Debian's own tools: reinstall a package, finish configuring packages, fix broken dependencies, restart or disable a unit</li>
+          <li>Messages Debian's logcheck lists as normal are recognized when logcheck-database is installed</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+
+  <content_rating type="oars-1.1" />
+</component>

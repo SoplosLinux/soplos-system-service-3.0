@@ -1,0 +1,540 @@
+{
+  "app": {
+    "name": "System Service"
+  },
+  "groups": {
+    "manage": "Gestionare",
+    "performance": "Performanță",
+    "activity": "Activitate"
+  },
+  "tabs": {
+    "overview": "Prezentare generală",
+    "services": "Servicii",
+    "timers": "Temporizatoare",
+    "logs": "Jurnale",
+    "optimization": "Optimizare",
+    "boot": "Analiza pornirii",
+    "history": "Istoric",
+    "diagnosis": "Diagnostic"
+  },
+  "sidebar": {
+    "language": "Limbă",
+    "switchToLight": "Treci la tema luminoasă",
+    "switchToDark": "Treci la tema întunecată",
+    "aboutTooltip": "Despre Soplos System Service (F1)"
+  },
+  "about": {
+    "version": "Versiunea {version}",
+    "tagline": "Manager de servicii systemd pentru Soplos Linux",
+    "copyright": "Copyright © 2026 Sergi Perich",
+    "license": "Licențiat sub GNU General Public License v3.0 sau ulterioară"
+  },
+  "common": {
+    "close": "Închide",
+    "cancel": "Anulează",
+    "clear": "Șterge"
+  },
+  "overview": {
+    "attention": "Necesită atenție",
+    "allGood": "Totul e în regulă: niciun serviciu nu a eșuat",
+    "active": "Active",
+    "inactive": "Inactive",
+    "failed": "Eșuate",
+    "enabledAtBoot": "Activate la pornire",
+    "boot": "Pornire",
+    "slowest": "Cele mai lente servicii la pornire",
+    "loading": "Se citește sistemul…",
+    "error": "Sistemul nu a putut fi citit",
+    "bootUnavailable": "Timpul de pornire nu este disponibil: systemd-analyze nu a returnat date",
+    "parts": {
+      "firmware": "Firmware",
+      "loader": "Încărcător",
+      "kernel": "Kernel",
+      "initrd": "Initrd",
+      "userspace": "Spațiu utilizator"
+    },
+    "healthLabel": "Sănătate",
+    "healthNote": "100 = niciun serviciu nu a eșuat",
+    "timersTitle": "Temporizatoare",
+    "nextRuns": "Următoarele rulări",
+    "timersNone": "Niciun temporizator",
+    "runsOften": "Rulează {interval}: trezește sistemul în continuu",
+    "topMemory": "Cea mai multă memorie",
+    "noMemory": "Fără date de memorie",
+    "journalTitle": "Erori de sistem · 24 h",
+    "journalNone": "Nicio eroare în ultimele 24 de ore",
+    "system": "Sistem",
+    "distro": "Distribuție",
+    "kernel": "Kernel",
+    "session": "Sesiune",
+    "uptime": "Timp de funcționare",
+    "cpu": "CPU",
+    "threads": "{count} fire",
+    "cpuUsage": "Utilizare CPU",
+    "memory": "Memorie",
+    "swap": "Swap",
+    "activityTitle": "Activitate recentă",
+    "noActivity": "Încă nu ai făcut modificări",
+    "bootStats": "Medie {avg} · cea mai bună {best} · ultimele {count}"
+  },
+  "shell": {
+    "reload": "Reîncarcă",
+    "notes": "Note"
+  },
+  "services": {
+    "filters": {
+      "all": "Toate",
+      "active": "Active",
+      "failed": "Eșuate",
+      "inactive": "Inactive"
+    },
+    "search": "Caută servicii…",
+    "shown": "{shown} din {total}",
+    "cols": {
+      "service": "Serviciu",
+      "state": "Stare",
+      "boot": "Pornire",
+      "ram": "RAM"
+    },
+    "empty": "Niciun serviciu nu se potrivește",
+    "loading": "Se citește sistemul…",
+    "error": "Serviciile nu au putut fi citite",
+    "detailsError": "Detaliile nu au putut fi citite",
+    "pick": "Alege un serviciu pentru a vedea detaliile",
+    "since": "Activ din",
+    "pid": "PID",
+    "memory": "Memorie",
+    "package": "Pachet",
+    "file": "Fișier",
+    "requires": "Necesită",
+    "wantedBy": "Dorit de",
+    "status": "Stare",
+    "states": {
+      "active": "Activ",
+      "inactive": "Inactiv",
+      "failed": "Eșuat",
+      "activating": "Pornește",
+      "deactivating": "Se oprește",
+      "reloading": "Se reîncarcă",
+      "maintenance": "Mentenanță"
+    },
+    "boots": {
+      "enabled": "Activat",
+      "disabled": "Dezactivat",
+      "static": "Static",
+      "masked": "Mascat",
+      "indirect": "Indirect",
+      "generated": "Generat",
+      "alias": "Alias",
+      "transient": "Tranzitoriu"
+    },
+    "actions": {
+      "start": "Pornește",
+      "stop": "Oprește",
+      "restart": "Repornește",
+      "enable": "Activează la pornire",
+      "disable": "Dezactivează la pornire",
+      "enable-now": "Activează și pornește",
+      "disable-now": "Oprește și dezactivează",
+      "package-reinstall": "Reinstalează pachetul",
+      "package-install": "Instalează pachetul",
+      "dpkg-configure": "Termină configurarea pachetelor",
+      "apt-fix-broken": "Repară dependențele defecte",
+      "remove-link": "Elimină legătura defectă",
+      "remove-autostart": "Șterge serviciul orfan"
+    },
+    "confirmTitle": "Confirmă",
+    "confirm": {
+      "stop": "Oprești {unit}? Rămâne oprit până îl pornești din nou.",
+      "restart": "Repornești {unit}? Va fi indisponibil pentru scurt timp.",
+      "disable": "Dezactivezi {unit}? Nu va mai porni cu sistemul, dar rulează până îl oprești.",
+      "remove-autostart": "Ștergi {unit}? Programul lui nu mai există: intrarea din ~/.config/autostart este ștearsă și serviciul dispare. Nu se poate anula."
+    },
+    "done": {
+      "start": "{unit} pornit",
+      "stop": "{unit} oprit",
+      "restart": "{unit} repornit",
+      "enable": "{unit} va porni la pornirea sistemului",
+      "disable": "{unit} nu va porni la pornirea sistemului",
+      "enable-now": "{unit} activat și pornit",
+      "disable-now": "{unit} oprit și dezactivat",
+      "remove-autostart": "{unit} șters"
+    },
+    "failedTo": "Nu s-a putut: {action} {unit}",
+    "cancelled": "Anulat",
+    "protected": "Protejat",
+    "protectedHint": "Sistemul are nevoie de acest serviciu: nu poate fi oprit, repornit sau dezactivat",
+    "stat": {
+      "total": "Servicii în total",
+      "protected": "Protejate"
+    },
+    "scope": {
+      "all": "Toate",
+      "system": "Sistem",
+      "user": "Utilizator"
+    },
+    "userTag": "utilizator"
+  },
+  "timers": {
+    "cols": {
+      "timer": "Temporizator",
+      "unit": "Lansează",
+      "next": "Următoarea rulare",
+      "last": "Ultima",
+      "freq": "Frecvență"
+    },
+    "search": "Caută temporizatoare…",
+    "shown": "{shown} din {total}",
+    "empty": "Niciun temporizator nu se potrivește",
+    "loading": "Se citește sistemul…",
+    "error": "Temporizatoarele nu au putut fi citite",
+    "never": "niciodată",
+    "every": "la fiecare {interval}",
+    "daily": "zilnic",
+    "weekly": "săptămânal",
+    "monthly": "lunar",
+    "afterBoot": "după pornire",
+    "frequentHint": "Rulează foarte des: trezește sistemul în continuu",
+    "confirmDisable": "Dezactivezi {unit}? Sarcina lui nu va mai rula de acum și nu va mai porni singură."
+  },
+  "notes": {
+    "whatTitle": "Ce este",
+    "stepsTitle": "Cum se folosește",
+    "knowTitle": "Bine de știut",
+    "services": {
+      "what": "Un serviciu este un program pe care sistemul îl ține pornit în fundal: rețea, imprimare, sunet, Bluetooth… Aici vezi toate serviciile acestui calculator, care rulează și care au eșuat.",
+      "s1": "Caută un serviciu după nume sau descriere, sau filtrează după stare: Active, Eșuate sau Inactive.",
+      "s2": "Apasă pe unul ca să vezi detaliile în dreapta: de când rulează, cât de multă memorie folosește, din ce pachet provine și starea lui completă.",
+      "s3": "Folosește butoanele din rând sau din detaliu ca să-l pornești, oprești sau repornești acum, și comutatorul ca să decizi dacă pornește odată cu sistemul. Ți se va cere parola.",
+      "know": "Oprirea unui serviciu ține doar până repornești calculatorul; comutatorul de pornire îl schimbă permanent. Serviciile marcate Protejat sunt esențiale și nu pot fi oprite sau dezactivate."
+    },
+    "timers": {
+      "what": "Un temporizator este o sarcină programată: spune sistemului să ruleze un serviciu la o anumită oră sau la intervale (actualizări, curățarea jurnalelor, copii de siguranță…). Aici vezi când a rulat fiecare ultima dată și când va rula.",
+      "s1": "Sortează după orice coloană apăsând pe antet; implicit apar primele cele care rulează mai curând.",
+      "s2": "Coloana Frecvență spune cât de des se repetă; cele care rulează foarte des sunt marcate cu portocaliu.",
+      "s3": "Comutatorul pornește sau oprește temporizatorul imediat. Ți se va cere parola.",
+      "know": "Un temporizator doar lansează serviciul; nu îl șterge. Un temporizator care rulează la câteva minute ține sistemul treaz și consumă mai multă baterie."
+    },
+    "logs": {
+      "what": "Jurnalul este caietul unui serviciu: tot ce scrie cât timp funcționează, cu ora și gravitatea. Este ce citești când un serviciu se poartă prost.",
+      "s1": "Lasă prima casetă goală ca să vezi tot sistemul, sau scrie numele unui serviciu (sau alege-l), sau apasă «Jurnale →» în detaliul unui serviciu.",
+      "s2": "Alege cât de grave trebuie să fie mesajele (Eroare arată doar probleme; Info aproape tot) și perioada.",
+      "s3": "Folosește caseta de text ca să cauți în mesaje și Exportă ca să salvezi ce vezi într-un fișier.",
+      "know": "Mesajele sunt citite din journal-ul sistemului. Dacă nu ești în grupurile adm sau systemd-journal s-ar putea să nu vezi totul. «Urmărește live» se reîmprospătează la câteva secunde."
+    },
+    "optimization": {
+      "what": "Analiza examinează hardware-ul și configurația acestui calculator și găsește servicii care rulează, dar nu au nimic de făcut aici (de exemplu, serviciul de imprimare dacă nu există imprimantă).",
+      "s1": "Citește fiecare constatare: spune ce a găsit analiza pe acest calculator și câtă memorie și timp de pornire ar recupera.",
+      "s2": "Bifează ce vrei (cele sigure vin bifate) și apasă Aplică. O singură parolă pentru tot lotul.",
+      "s3": "Fiecare serviciu este oprit pe loc și dezactivat, ca să nu revină după repornire.",
+      "know": "Constatările vin din ce există acum pe acest calculator. Dacă mai târziu conectezi o imprimantă sau un adaptor, reactivează serviciul din Servicii. La cele marcate De verificat, asigură-te întâi că nu le folosești. Candidații diferă de constatările verificate: analiza arată doar că nimic altceva din sistem nu depinde de ei, nu că ar fi inutili."
+    },
+    "boot": {
+      "what": "Analiza pornirii arată cât a durat ultima pornire, cum s-a împărțit acel timp (firmware, kernel, pornirea sistemului) și ce unități au încetinit-o.",
+      "s1": "Primele cifre sunt fazele pornirii: cu cât o parte e mai mare, cu atât cântărește mai mult. Culorile merg de la verde (mică) la roșu (jumătate sau mai mult).",
+      "s2": "Cele mai lente unități arată ce a durat cel mai mult să pornească. Un timp lung nu înseamnă mereu că a întârziat pornirea: alte unități porneau în același timp.",
+      "s3": "Lanțul critic arată unitățile pe care pornirea a trebuit într-adevăr să le aștepte, în ordine. Doar acestea o pot scurta dacă sunt accelerate sau dezactivate.",
+      "know": "Aceste cifre aparțin pornirii curente și nu se schimbă până repornești. Temporizatoarele frecvente nu afectează pornirea, dar trezesc sistemul mereu."
+    }
+  },
+  "descriptions": {
+    "overview": "Starea serviciilor systemd dintr-o privire",
+    "services": "Controlează, activează și inspectează serviciile sistemului",
+    "timers": "Sarcinile programate ale sistemului: când și cât de des rulează",
+    "logs": "Consultă jurnalele sistemului și ale fiecărui serviciu",
+    "optimization": "Sugestii pentru dezactivarea a ceea ce acest calculator nu are nevoie",
+    "boot": "Cât durează pornirea sistemului și ce o încetinește",
+    "history": "Modificările făcute din această aplicație",
+    "diagnosis": "Grupează erorile sistemului, le explică și le repară pe cele reparabile"
+  },
+  "logs": {
+    "unit": "Tot sistemul sau un serviciu (cups.service)",
+    "text": "Filtrează textul…",
+    "live": "Urmărește live",
+    "export": "Exportă",
+    "exported": "Jurnal exportat",
+    "exportFailed": "Jurnalul nu a putut fi exportat",
+    "loading": "Se citește journal-ul…",
+    "empty": "Nicio intrare cu aceste filtre",
+    "error": "Journal-ul nu a putut fi citit",
+    "levels": {
+      "emerg": "Urgență",
+      "error": "Eroare",
+      "warn": "Avertisment+",
+      "info": "Info",
+      "debug": "Debug"
+    },
+    "range": {
+      "boot": "Această sesiune",
+      "day": "24 h",
+      "week": "7 z"
+    },
+    "lines": "{count, plural, one {# linie} few {# linii} other {# de linii}}",
+    "errors": "{count, plural, one {# eroare} few {# erori} other {# de erori}}",
+    "warnings": "{count, plural, one {# avertisment} few {# avertismente} other {# de avertismente}}"
+  },
+  "optimization": {
+    "found": "Constatări",
+    "ramFreed": "RAM pe care ai elibera-o",
+    "bootGained": "Pornire mai rapidă",
+    "scanning": "Se analizează acest calculator…",
+    "allGood": "Totul e în regulă",
+    "empty": "Analiza nu a găsit nimic de care acest calculator să nu aibă nevoie.",
+    "checked": "Verificat pe acest calculator",
+    "error": "Analiza nu a putut fi finalizată",
+    "filterAll": "Toate",
+    "ram": "RAM",
+    "boot": "Pornire",
+    "categories": {
+      "hardware": "Hardware absent",
+      "unused": "Nefolosit aici",
+      "boot": "Încetinește pornirea",
+      "maintenance": "Mentenanță"
+    },
+    "risks": {
+      "safe": "Sigur",
+      "review": "De verificat"
+    },
+    "riskHint": {
+      "safe": "Analiza a arătat că nimic de pe acest calculator nu-l folosește",
+      "review": "Verifică să nu-l folosești înainte de a aplica"
+    },
+    "action": {
+      "disable-now": "Oprește și dezactivează",
+      "enable-now": "Activează și pornește"
+    },
+    "effect": {
+      "disable-now": "Se oprește acum și nu va mai porni. Îl poți reactiva din Servicii.",
+      "enable-now": "Pornește acum și la fiecare pornire."
+    },
+    "selectedN": "{count, plural, one {# selectat} few {# selectate} other {# de selectate}}",
+    "onePassword": "O singură parolă pentru tot lotul",
+    "applySelection": "Aplică selecția",
+    "apply": "Aplică",
+    "applying": "Se aplică…",
+    "confirmTitle": "Aplici selecția?",
+    "confirmBody": "Chiar acum se va schimba aceasta:",
+    "done": "{ok} din {total} modificări aplicate",
+    "items": {
+      "printing": {
+        "title": "Serviciul de imprimare (CUPS)",
+        "text": "Nu este configurată sau conectată nicio imprimantă, deci serviciul de imprimare nu are ce gestiona."
+      },
+      "bluetooth": {
+        "title": "Bluetooth",
+        "text": "Nu a fost găsit niciun adaptor Bluetooth."
+      },
+      "wifi": {
+        "title": "Wi-Fi (wpa_supplicant)",
+        "text": "Nu a fost găsit niciun adaptor Wi-Fi. Rețelele cablate cu autentificare 802.1X au totuși nevoie de acest serviciu."
+      },
+      "modem": {
+        "title": "Bandă largă mobilă (ModemManager)",
+        "text": "Nu a fost găsit niciun modem de bandă largă mobilă. Acest serviciu poate interfera și cu plăcile USB serial, precum Arduino."
+      },
+      "thunderbolt": {
+        "title": "Manager Thunderbolt",
+        "text": "Nu a fost găsit niciun controler Thunderbolt."
+      },
+      "hybrid_gpu": {
+        "title": "Comutare grafică",
+        "text": "Există o singură placă grafică, deci nu are între ce să comute."
+      },
+      "battery": {
+        "title": "Optimizarea bateriei de laptop",
+        "text": "Nu a fost găsită nicio baterie: este un calculator de birou, uneltele de energie pentru laptop nu fac nimic."
+      },
+      "thermald": {
+        "title": "Control termic Intel",
+        "text": "Acest procesor nu este Intel ({vendor}), iar serviciul funcționează doar cu procesoare Intel."
+      },
+      "vm_tools_physical": {
+        "title": "Unelte pentru mașini virtuale",
+        "text": "Acesta este un calculator fizic, nu o mașină virtuală, deci uneltele de oaspete nu fac nimic."
+      },
+      "vm_tools_other": {
+        "title": "Unelte ale altor mașini virtuale",
+        "text": "Aceasta este o mașină virtuală {platform}: uneltele de oaspete ale altor platforme nu fac nimic aici."
+      },
+      "smart_in_vm": {
+        "title": "Monitorizarea sănătății discurilor (SMART)",
+        "text": "Aceasta este o mașină virtuală: discurile ei sunt virtuale și nu au date SMART de monitorizat."
+      },
+      "lvm": {
+        "title": "Monitorizare LVM",
+        "text": "Nu este folosit niciun volum LVM pe acest calculator."
+      },
+      "mdraid": {
+        "title": "Monitorizare RAID (mdadm)",
+        "text": "Nu a fost găsit niciun RAID software."
+      },
+      "nfs": {
+        "title": "Partajare de fișiere în rețea (NFS)",
+        "text": "Nu este montată sau exportată nicio partajare NFS pe acest calculator."
+      },
+      "snap": {
+        "title": "Serviciul de pachete Snap",
+        "text": "Nu este instalat niciun pachet snap, deci serviciul nu are ce rula."
+      },
+      "wait_online": {
+        "title": "Așteptarea rețelei la pornire",
+        "text": "Pornirea așteaptă {seconds} s până când rețeaua e gata. Rețeaua se conectează oricum; doar ceva care o cere chiar la pornire ar putea fi afectat."
+      },
+      "fstrim": {
+        "title": "TRIM periodic pentru SSD",
+        "text": "A fost găsită o unitate SSD ({device}), iar TRIM-ul periodic nu este activat. Activarea lui păstrează unitatea rapidă și durabilă."
+      }
+    },
+    "candidates": "Candidați",
+    "coverage": "Au fost analizate {total} servicii: {system} fac parte din sistem, {needed} sunt necesare pentru ceva care rulează, {cheap} costă aproape nimic și {idle} nici nu rulează, nici nu sunt activate.",
+    "sections": {
+      "safe": "Verificat: nimic de pe acest calculator nu-l folosește",
+      "candidates": "Candidați: nimic altceva din sistem nu depinde de ei"
+    },
+    "noDependents": "Niciun serviciu nu depinde de el",
+    "onDemand": "Pornește la cerere",
+    "package": "Pachet: {name}",
+    "cpuUsed": "CPU folosit: {time}",
+    "candidateHint": "Nu există dovada că este inutil, doar că nicio unitate care rulează nu depinde de el. Verifică să nu-l folosești înainte de a aplica."
+  },
+  "boot": {
+    "total": "Total",
+    "slowest": "Cele mai lente unități la pornire",
+    "chain": "Lanțul critic",
+    "chainHint": "Ce a decis de fapt cât a durat pornirea, în ordinea în care s-a întâmplat. Pornirea a așteptat fiecare pas înainte de a continua.",
+    "frequent": "Temporizatoare frecvente",
+    "frequentNone": "Niciun temporizator nu rulează prea des.",
+    "frequentNote": "Temporizatoarele cu interval scurt trezesc sistemul și consumă mai multă baterie.",
+    "unavailable": "Timpul de pornire nu este disponibil: systemd-analyze nu a returnat date.",
+    "loading": "Se citește pornirea…",
+    "error": "Pornirea nu a putut fi citită",
+    "history": "Ultimele porniri",
+    "average": "Medie",
+    "best": "Cea mai bună",
+    "worst": "Cea mai slabă",
+    "thisBoot": "Această pornire",
+    "onlyCurrent": "Doar această pornire are date: journal-ul nu le păstrează pe cele anterioare.",
+    "count": "{count, plural, one {# pornire} few {# porniri} other {# de porniri}}"
+  },
+  "history": {
+    "search": "Caută în istoric…",
+    "shown": "{shown} din {total}",
+    "cols": {
+      "date": "Data",
+      "action": "Acțiune",
+      "unit": "Unitate",
+      "result": "Rezultat"
+    },
+    "today": "astăzi",
+    "yesterday": "ieri",
+    "optimization": "Optimizare ({count})",
+    "undo": "Anulează",
+    "undone": "anulat",
+    "results": {
+      "ok": "reușit",
+      "partial": "parțial",
+      "failed": "eșuat",
+      "cancelled": "anulat"
+    },
+    "empty": "Încă nu ai schimbat nimic din această aplicație.",
+    "loading": "Se citește istoricul…",
+    "error": "Istoricul nu a putut fi citit",
+    "note": "Fiecare modificare făcută din această aplicație este înregistrată și poate fi anulată.",
+    "confirmTitle": "Anulezi această modificare?",
+    "confirmBody": "Se va aplica opusul a ceea ce s-a făcut:",
+    "undoDone": "Modificare anulată",
+    "undoFailed": "Nu s-a putut anula"
+  },
+  "diagnosis": {
+    "range": {
+      "boot": "Această sesiune",
+      "day": "24 h",
+      "week": "7 z"
+    },
+    "summary": "{attention, plural, one {# necesită atenție} few {# necesită atenție} other {# necesită atenție}} · {repairable, plural, one {# se poate repara} few {# se pot repara} other {# se pot repara}}",
+    "kinds": {
+      "repairable": "Reparabil",
+      "failing": "Eșuează acum"
+    },
+    "times": "{count, plural, one {# dată} few {# ori} other {# de ori}}",
+    "thisBoot": "Apare la această pornire",
+    "earlier": "Doar la porniri anterioare",
+    "scanning": "Se analizează sistemul…",
+    "error": "Sistemul nu a putut fi analizat",
+    "system": {
+      "dpkg": "Pachete configurate pe jumătate",
+      "apt": "Dependențe de pachete defecte",
+      "logcheck-database": "Lista Debian a mesajelor normale",
+      "links": "Legături systemd defecte",
+      "display-manager": "Manager de sesiune fără legătură"
+    },
+    "reason": {
+      "owner": "Pachet: {package}.",
+      "package_damaged": "Pachetul {package} este deteriorat: {count, plural, one {# fișier lipsește sau diferă} few {# fișiere lipsesc sau diferă} other {# de fișiere lipsesc sau diferă}} față de pachetul original (de exemplu {example}).",
+      "package_damaged_unavailable": "Pachetul {package} este deteriorat ({count, plural, one {# fișier} few {# fișiere} other {# de fișiere}}, de exemplu {example}), dar versiunea instalată nu mai este în depozitele tale, deci nu poate fi reinstalat.",
+      "unit_state": "Unitatea este în starea „{state}” (rezultat: {result}, cod de ieșire: {status}).",
+      "active_now": "În acest moment rulează.",
+      "unit_not_loaded": "Unitatea nu mai există pe acest sistem.",
+      "exec_missing": "Programul pe care îl pornește unitatea, {path}, nu există.",
+      "restarts": "S-a repornit {count, plural, one {# dată} few {# ori} other {# de ori}} de la pornire.",
+      "repeats": "Înregistrează erori în {boots} porniri diferite.",
+      "required_by": "Alte unități depind de ea ({units}); de aceea nu se oferă dezactivarea.",
+      "path_unowned": "{path} nu există și nu aparține niciunui pachet.",
+      "phase": "Prima eroare apare la {seconds} s după pornire, în faza: {phase}.",
+      "logcheck_ordinary": "Debian logcheck listează acest mesaj ca normal.",
+      "logcheck_missing": "Fără lista Debian nu se poate ști ce mesaje sunt normale. Pachetul logcheck-database (doar date, fără servicii) este în depozitele tale.",
+      "dpkg_audit": "Unele pachete sunt instalate sau configurate pe jumătate: {packages}.",
+      "apt_broken": "apt detectează dependențe defecte: {detail}",
+      "broken_links": "{count, plural, one {# legătură din /etc/systemd/system nu duce nicăieri} few {# legături din /etc/systemd/system nu duc nicăieri} other {# de legături din /etc/systemd/system nu duc nicăieri}} (de exemplu {example}), deci nu fac nimic.",
+      "autostart_flatpak_missing": "Intrarea de pornire automată {file} pornește Flatpak-ul {app}, care nu mai este instalat, deci eșuează la autentificare.",
+      "autostart_program_missing": "Intrarea de pornire automată {file} pornește {program}, care nu există pe acest calculator, deci eșuează la autentificare.",
+      "dm_link_missing": "Lipsește /etc/systemd/system/display-manager.service: este legătura prin care sistemul pornește managerul de sesiune. Fără ea, pornirea grafică se oprește într-o consolă text. Managerul instalat este {unit}.",
+      "dm_link_ambiguous": "Lipsește /etc/systemd/system/display-manager.service și sunt instalate mai multe manageri de sesiune ({units}): nu se poate ști care trebuie să pornească."
+    },
+    "phase": {
+      "kernel": "pornirea nucleului",
+      "initrd": "imaginea de pornire",
+      "userspace": "serviciile sistemului"
+    },
+    "fix": {
+      "reinstall": "Reinstalează {target}",
+      "restart": "Repornește {target}",
+      "disable": "{target} să nu mai pornească cu sistemul",
+      "configure": "Termină configurarea pachetelor",
+      "fix-broken": "Repară dependențele defecte",
+      "install": "Instalează {target}",
+      "remove-links": "Elimină legăturile defecte ({target})",
+      "enable": "Activează {target}",
+      "remove-autostart": "Șterge {target}"
+    },
+    "step": {
+      "package-reinstall": "Pachetul {unit} este reinstalat cu apt (sunt necesare depozitele). Nu poate fi anulat din Istoric.",
+      "package-install": "Pachetul {unit} este instalat cu apt.",
+      "restart": "{unit} este repornită.",
+      "disable": "{unit} nu va mai porni cu sistemul. O poți reactiva din Istoric.",
+      "dpkg-configure": "Se rulează „dpkg --configure -a”.",
+      "apt-fix-broken": "Se rulează „apt-get -f install”.",
+      "enable": "{unit} este activată ca să pornească odată cu sistemul.",
+      "remove-link": "Legătura defectă {unit} este ștearsă. Nu se poate anula, dar nu ducea nicăieri.",
+      "remove-autostart": "{unit} este șters din ~/.config/autostart. Programul lui nu mai există, deci nu e nimic de restaurat."
+    },
+    "change": "Ce se va schimba",
+    "confirmTitle": "Aplici această reparație?",
+    "confirmBody": "Se va face următoarele:",
+    "done": "Reparație aplicată",
+    "failed": "Reparația nu a putut fi aplicată",
+    "noRepair": "Nicio reparație disponibilă: nu s-a măsurat nimic ce se poate remedia de aici.",
+    "context": "Înregistrat chiar înainte",
+    "logs": "Jurnale",
+    "copy": "Copiază",
+    "copied": "Copiat",
+    "healthy": {
+      "title": "Sistemul funcționează corect",
+      "text": "Nu există servicii eșuate (de sistem sau de utilizator), legături systemd defecte, pachete instalate pe jumătate sau dependențe defecte."
+    },
+    "quiet": {
+      "title": "Mesaje din jurnal fără efect măsurat: {count}",
+      "text": "Apar în jurnal, dar în spatele lor nu se află nicio unitate eșuată sau pachet deteriorat. Sunt numărate, nu afișate."
+    }
+  }
+}
