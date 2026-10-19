@@ -1,5 +1,12 @@
 # Soplos System Service 3.0
 
+![Version](https://img.shields.io/badge/version-3.0.0--3--beta-blue)
+![License](https://img.shields.io/badge/license-GPL--3.0--or--later-green)
+![Platform](https://img.shields.io/badge/platform-Linux-lightgrey)
+![Tauri](https://img.shields.io/badge/Tauri-2-orange)
+![Rust](https://img.shields.io/badge/Rust-1.80+-orange)
+![Svelte](https://img.shields.io/badge/Svelte-4-red)
+
 Systemd service manager for Soplos Linux.
 
 Shows what the systemd services of the computer are doing and lets you control them without the command line: start, stop, restart, enable and disable services and timers, read the logs, see what slows the boot down, and find out what is broken and repair it. Every change is recorded and can be undone.
@@ -35,11 +42,28 @@ When something has no repair, it says so.
 
 ## Architecture
 
-Version 3.0 is a ground-up rewrite of Soplos System Service. The original application was written in Python 3 with GTK3. This version uses Tauri 2: a Rust backend and a Svelte 4 + Tailwind CSS frontend, rendered through the system's WebKitGTK.
+Version 3.0 is a ground-up rewrite of Soplos System Service. The original application was written in Python 3 with GTK3. This version uses **Tauri 2**: a Rust backend and a Svelte 4 + Tailwind CSS frontend, rendered through the system's WebKitGTK.
 
-- **Backend** (`src-tauri/`): reading is done without privileges. Everything that needs root goes through one polkit-gated helper (`src-tauri/src/commands/privileged.rs`) that receives named steps, never scripts, validates each one on the user's side, and validates it again as root before running it with a fixed command line, never through a shell. Several steps travel in one `pkexec` call, so one password covers a whole repair. The action is declared in `resources/polkit/org.soplos.systemservice.policy`.
-- **Frontend** (`src/`): the pages, shared components and the 8-language dictionaries under `src/i18n/`.
-- **History**: `~/.local/share/soplos-system-service/history.json`.
+```
+soplos-system-service-3.0/
+├── src/                        # Svelte 4 frontend
+│   ├── i18n/                   # 8-language dictionaries (en, es, fr, de, pt, it, ro, ru)
+│   └── lib/                    # Shared components and pages
+├── src-tauri/                  # Tauri 2 / Rust backend
+│   ├── src/
+│   │   └── commands/
+│   │       └── privileged.rs   # Polkit-gated helper (validates before running as root)
+│   └── resources/
+│       ├── appstream/          # AppStream metainfo (org.soplos.systemservice.metainfo.xml)
+│       ├── debian/             # Desktop entry, DEP-5 copyright, manpage
+│       ├── polkit/             # Polkit action (org.soplos.systemservice.policy)
+│       └── screenshots/        # Application screenshots
+└── package.sh                  # Build and package script
+```
+
+**Security model**: reading is done without privileges. Everything that needs root goes through one polkit-gated helper (`privileged.rs`) that receives named steps, never scripts, validates each one on the user's side, and validates it again as root before running it with a fixed command line, never through a shell. Several steps travel in one `pkexec` call, so one password covers a whole repair.
+
+**History**: `~/.local/share/soplos-system-service/history.json`.
 
 ## Installation
 
@@ -47,7 +71,7 @@ Version 3.0 is a ground-up rewrite of Soplos System Service. The original applic
 sudo apt install soplos-system-service
 ```
 
-Open Soplos System Service from the applications menu. Press F1 for the About dialog.
+Open Soplos System Service from the applications menu. Press **F1** for the About dialog.
 
 ## Keyboard shortcuts
 
@@ -59,10 +83,35 @@ Open Soplos System Service from the applications menu. Press F1 for the About di
 | Ctrl+Tab / Ctrl+Shift+Tab | Next or previous page |
 | Ctrl+Q | Quit |
 
+## Manual page
+
+```bash
+man soplos-system-service
+```
+
+## Building from source
+
+Requirements: Rust 1.80+, Node.js 18+, `cargo-tauri` (Tauri CLI), WebKitGTK 4.1, `pkexec`.
+
+```bash
+git clone https://github.com/SoplosLinux/soplos-system-service-3.0.git
+cd soplos-system-service-3.0
+npm install
+npm run tauri build
+```
+
+The `.deb` package is generated in `src-tauri/target/release/bundle/deb/`.
+
+To build and package with the helper script:
+
+```bash
+bash package.sh
+```
+
 ## Languages
 
 The interface is available in English, Spanish, German, French, Italian, Portuguese, Romanian and Russian. It starts in the system language and falls back to English.
 
 ## License
 
-GPL-3.0-or-later. See `LICENSE`.
+GPL-3.0-or-later. Copyright © 2026 Sergi Perich. See `LICENSE`.

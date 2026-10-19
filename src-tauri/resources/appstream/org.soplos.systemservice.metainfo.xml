@@ -7,7 +7,22 @@
   <project_group>org.soploslinux</project_group>
 
   <name>Soplos System Service</name>
+  <name xml:lang="es">Soplos System Service</name>
+  <name xml:lang="fr">Soplos System Service</name>
+  <name xml:lang="de">Soplos System Service</name>
+  <name xml:lang="pt">Soplos System Service</name>
+  <name xml:lang="it">Soplos System Service</name>
+  <name xml:lang="ro">Soplos System Service</name>
+  <name xml:lang="ru">Soplos System Service</name>
+
   <summary>Systemd service manager for Soplos Linux</summary>
+  <summary xml:lang="es">Gestor de servicios systemd para Soplos Linux</summary>
+  <summary xml:lang="fr">Gestionnaire de services systemd pour Soplos Linux</summary>
+  <summary xml:lang="de">Systemd-Dienstverwaltung für Soplos Linux</summary>
+  <summary xml:lang="pt">Gestor de serviços systemd para Soplos Linux</summary>
+  <summary xml:lang="it">Gestore dei servizi systemd per Soplos Linux</summary>
+  <summary xml:lang="ro">Manager de servicii systemd pentru Soplos Linux</summary>
+  <summary xml:lang="ru">Менеджер служб systemd для Soplos Linux</summary>
 
   <description>
     <p>
@@ -20,26 +35,118 @@
       the package system report, and repairs it with apt, dpkg or systemctl after
       showing what will change.
     </p>
+    <p xml:lang="es">
+      Soplos System Service muestra el estado de los servicios systemd del equipo
+      y permite controlarlos: iniciar, detener, reiniciar, habilitar y deshabilitar
+      servicios y temporizadores, leer el registro del sistema y de cada servicio,
+      ver cuánto tarda el arranque y qué lo ralentiza, y obtener sugerencias sobre
+      lo que este equipo no necesita. Cada cambio queda registrado en el historial
+      y puede deshacerse. Una página de diagnóstico indica qué está roto, basándose
+      en lo que informan systemd y el sistema de paquetes, y lo repara con apt,
+      dpkg o systemctl mostrando primero qué cambiará.
+    </p>
+    <p xml:lang="fr">
+      Soplos System Service affiche l'état des services systemd de l'ordinateur et
+      permet de les contrôler : démarrer, arrêter, redémarrer, activer et désactiver
+      les services et minuteries, lire les journaux du système et par service, voir
+      la durée du démarrage et ce qui le ralentit, et obtenir des suggestions sur ce
+      dont cet ordinateur n'a pas besoin. Chaque modification est enregistrée dans
+      un historique et peut être annulée. Une page de diagnostic indique ce qui est
+      cassé et le répare avec apt, dpkg ou systemctl après avoir montré ce qui changera.
+    </p>
+    <p xml:lang="de">
+      Soplos System Service zeigt den Zustand der systemd-Dienste des Computers und
+      erlaubt deren Steuerung: Starten, Stoppen, Neustarten, Aktivieren und Deaktivieren
+      von Diensten und Timern, Lesen der System- und Dienstprotokolle, Anzeigen der
+      Bootdauer und was sie verlangsamt, sowie Vorschläge, was dieser Computer nicht
+      benötigt. Jede Änderung wird im Verlauf gespeichert und kann rückgängig gemacht
+      werden. Eine Diagnoseseite zeigt, was defekt ist, und repariert es mit apt,
+      dpkg oder systemctl.
+    </p>
+    <p xml:lang="pt">
+      Soplos System Service mostra o estado dos serviços systemd do computador e
+      permite controlá-los: iniciar, parar, reiniciar, ativar e desativar serviços
+      e temporizadores, ler os registos do sistema e por serviço, ver quanto tempo
+      demora o arranque e o que o atrasa, e obter sugestões sobre o que este computador
+      não precisa. Cada alteração fica registada no histórico e pode ser desfeita.
+      Uma página de diagnóstico indica o que está avariado e repara-o com apt,
+      dpkg ou systemctl mostrando primeiro o que vai mudar.
+    </p>
+    <p xml:lang="it">
+      Soplos System Service mostra lo stato dei servizi systemd del computer e
+      consente di controllarli: avviare, fermare, riavviare, abilitare e disabilitare
+      servizi e timer, leggere i log di sistema e per servizio, vedere quanto impiega
+      l'avvio e cosa lo rallenta, e ottenere suggerimenti su ciò di cui questo computer
+      non ha bisogno. Ogni modifica viene registrata nella cronologia e può essere
+      annullata. Una pagina di diagnosi indica cosa è rotto e lo ripara con apt,
+      dpkg o systemctl mostrando prima cosa cambierà.
+    </p>
+    <p xml:lang="ro">
+      Soplos System Service arată starea serviciilor systemd ale computerului și
+      permite controlul lor: pornire, oprire, repornire, activare și dezactivare
+      a serviciilor și timerelor, citirea jurnalelor de sistem și per serviciu,
+      vizualizarea duratei de pornire și a cauzelor întârzierii, și sugestii despre
+      ce nu are nevoie acest computer. Fiecare modificare este înregistrată în
+      istoric și poate fi anulată. O pagină de diagnostic arată ce este defect și
+      îl repară cu apt, dpkg sau systemctl după ce arată ce se va schimba.
+    </p>
+    <p xml:lang="ru">
+      Soplos System Service показывает состояние служб systemd компьютера и позволяет
+      управлять ими: запускать, останавливать, перезапускать, включать и отключать
+      службы и таймеры, читать системные журналы и журналы отдельных служб, видеть
+      время загрузки и что её замедляет, а также получать рекомендации о том, что
+      этому компьютеру не нужно. Каждое изменение записывается в историю и может
+      быть отменено. Страница диагностики показывает, что сломано, и исправляет
+      это с помощью apt, dpkg или systemctl, предварительно показывая, что изменится.
+    </p>
   </description>
 
   <launchable type="desktop-id">org.soplos.systemservice.desktop</launchable>
 
   <screenshots>
     <screenshot type="default">
-      <image>screenshot01.png</image>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-system-service-3.0/main/src-tauri/resources/screenshots/screenshot01.png</image>
       <caption>Overview: the state of the services at a glance</caption>
+      <caption xml:lang="es">Vista general: el estado de los servicios de un vistazo</caption>
+      <caption xml:lang="fr">Vue d'ensemble : l'état des services en un coup d'œil</caption>
+      <caption xml:lang="de">Übersicht: der Zustand der Dienste auf einen Blick</caption>
+      <caption xml:lang="pt">Visão geral: o estado dos serviços de relance</caption>
+      <caption xml:lang="it">Panoramica: lo stato dei servizi a colpo d'occhio</caption>
+      <caption xml:lang="ro">Prezentare generală: starea serviciilor dintr-o privire</caption>
+      <caption xml:lang="ru">Обзор: состояние служб с первого взгляда</caption>
     </screenshot>
     <screenshot>
-      <image>screenshot02.png</image>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-system-service-3.0/main/src-tauri/resources/screenshots/screenshot02.png</image>
       <caption>Services: control, enable and inspect each one</caption>
+      <caption xml:lang="es">Servicios: controlar, habilitar e inspeccionar cada uno</caption>
+      <caption xml:lang="fr">Services : contrôler, activer et inspecter chacun</caption>
+      <caption xml:lang="de">Dienste: jeden einzelnen steuern, aktivieren und prüfen</caption>
+      <caption xml:lang="pt">Serviços: controlar, ativar e inspecionar cada um</caption>
+      <caption xml:lang="it">Servizi: controllare, abilitare e ispezionare ognuno</caption>
+      <caption xml:lang="ro">Servicii: controlează, activează și inspectează fiecare</caption>
+      <caption xml:lang="ru">Службы: управление, включение и проверка каждой</caption>
     </screenshot>
     <screenshot>
-      <image>screenshot03.png</image>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-system-service-3.0/main/src-tauri/resources/screenshots/screenshot03.png</image>
       <caption>Diagnosis: what is broken and what can be repaired</caption>
+      <caption xml:lang="es">Diagnóstico: qué está roto y qué se puede reparar</caption>
+      <caption xml:lang="fr">Diagnostic : ce qui est cassé et ce qui peut être réparé</caption>
+      <caption xml:lang="de">Diagnose: was defekt ist und was repariert werden kann</caption>
+      <caption xml:lang="pt">Diagnóstico: o que está avariado e o que pode ser reparado</caption>
+      <caption xml:lang="it">Diagnosi: cosa è rotto e cosa può essere riparato</caption>
+      <caption xml:lang="ro">Diagnostic: ce este defect și ce poate fi reparat</caption>
+      <caption xml:lang="ru">Диагностика: что сломано и что можно починить</caption>
     </screenshot>
     <screenshot>
-      <image>screenshot04.png</image>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-system-service-3.0/main/src-tauri/resources/screenshots/screenshot04.png</image>
       <caption>History of every change, with undo</caption>
+      <caption xml:lang="es">Historial de cada cambio, con deshacer</caption>
+      <caption xml:lang="fr">Historique de chaque modification, avec annulation</caption>
+      <caption xml:lang="de">Verlauf jeder Änderung, mit Rückgängig</caption>
+      <caption xml:lang="pt">Histórico de cada alteração, com desfazer</caption>
+      <caption xml:lang="it">Cronologia di ogni modifica, con annulla</caption>
+      <caption xml:lang="ro">Istoricul fiecărei modificări, cu anulare</caption>
+      <caption xml:lang="ru">История каждого изменения с возможностью отмены</caption>
     </screenshot>
   </screenshots>
 
@@ -54,6 +161,17 @@
   </developer>
 
   <releases>
+    <release version="3.0.0-3-beta" date="2026-10-19">
+      <description>
+        <p>Packaging and documentation standardisation.</p>
+        <ul>
+          <li>Unix manual page added (soplos-system-service(1))</li>
+          <li>Screenshots packaged in /usr/share/doc/soplos-system-service/</li>
+          <li>Desktop entry and AppStream metainfo translated to 8 languages</li>
+          <li>README updated with architecture, shortcuts and build instructions</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.0.0-2-beta" date="2026-10-16">
       <description>
         <p>Orphaned services can now be found and removed.</p>

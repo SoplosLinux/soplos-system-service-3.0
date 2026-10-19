@@ -2,6 +2,20 @@
 
 All notable changes to Soplos System Service are documented in this file.
 
+## [3.0.0-3-beta] - 2026-10-19
+
+### Added
+
+- Unix manual page `soplos-system-service(1)`, installed to `/usr/share/man/man1/`.
+- Screenshots packaged to `/usr/share/doc/soplos-system-service/`.
+- Desktop entry translated to 8 languages (en, es, fr, de, pt, it, ro, ru): `GenericName`, `Comment` and `Keywords`.
+- AppStream metainfo translated to 8 languages: `name`, `summary`, `description` and screenshot captions.
+
+### Changed
+
+- README updated with badges, architecture tree, security model, keyboard shortcuts table, `man` usage and build instructions.
+- CHANGELOG updated with this entry.
+
 ## [3.0.0-2-beta] - 2026-10-16
 
 ### Added
