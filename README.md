@@ -1,6 +1,6 @@
 # Soplos System Service 3.0
 
-![Version](https://img.shields.io/badge/version-3.0.0--3--beta-blue)
+![Version](https://img.shields.io/badge/version-3.0.0--4--beta-blue)
 ![License](https://img.shields.io/badge/license-GPL--3.0--or--later-green)
 ![Platform](https://img.shields.io/badge/platform-Linux-lightgrey)
 ![Tauri](https://img.shields.io/badge/Tauri-2-orange)
@@ -16,7 +16,9 @@ Shows what the systemd services of the computer are doing and lets you control t
 | | |
 |---|---|
 | ![Overview](src-tauri/resources/screenshots/screenshot01.png) Overview: the state of the services at a glance | ![Services](src-tauri/resources/screenshots/screenshot02.png) Services: control, enable and inspect each one |
-| ![Diagnosis](src-tauri/resources/screenshots/screenshot03.png) Diagnosis: what is broken and what can be repaired | ![History](src-tauri/resources/screenshots/screenshot04.png) History of every change, with undo |
+| ![Timers](src-tauri/resources/screenshots/screenshot03.png) Timers: the scheduled tasks, when they run and how often | ![Logs](src-tauri/resources/screenshots/screenshot04.png) Logs: the journal of the whole system or of one service |
+| ![Diagnosis](src-tauri/resources/screenshots/screenshot05.png) Diagnosis: what is broken and what can be repaired | ![Optimization](src-tauri/resources/screenshots/screenshot06.png) Optimization: suggestions to turn off what this computer does not need |
+| ![Boot analysis](src-tauri/resources/screenshots/screenshot07.png) Boot analysis: how long the system takes to boot and what slows it down | ![History](src-tauri/resources/screenshots/screenshot08.png) History of every change, with undo |
 
 ## Pages
 

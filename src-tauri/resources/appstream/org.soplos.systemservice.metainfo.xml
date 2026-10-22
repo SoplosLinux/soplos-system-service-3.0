@@ -4,7 +4,7 @@
   <pkgname>soplos-system-service</pkgname>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
-  <project_group>org.soploslinux</project_group>
+  <project_group>org.soplos</project_group>
 
   <name>Soplos System Service</name>
   <name xml:lang="es">Soplos System Service</name>
@@ -101,6 +101,62 @@
     </p>
   </description>
 
+  <categories>
+    <category>System</category>
+    <category>Settings</category>
+  </categories>
+
+  <keywords>
+    <keyword>systemd</keyword>
+    <keyword>services</keyword>
+    <keyword>timers</keyword>
+    <keyword>journal</keyword>
+    <keyword>boot</keyword>
+    <keyword>diagnosis</keyword>
+    <keyword xml:lang="es">systemd</keyword>
+    <keyword xml:lang="es">servicios</keyword>
+    <keyword xml:lang="es">temporizadores</keyword>
+    <keyword xml:lang="es">registro</keyword>
+    <keyword xml:lang="es">arranque</keyword>
+    <keyword xml:lang="es">diagnóstico</keyword>
+    <keyword xml:lang="fr">systemd</keyword>
+    <keyword xml:lang="fr">services</keyword>
+    <keyword xml:lang="fr">minuteries</keyword>
+    <keyword xml:lang="fr">journal</keyword>
+    <keyword xml:lang="fr">démarrage</keyword>
+    <keyword xml:lang="fr">diagnostic</keyword>
+    <keyword xml:lang="de">systemd</keyword>
+    <keyword xml:lang="de">Dienste</keyword>
+    <keyword xml:lang="de">Timer</keyword>
+    <keyword xml:lang="de">Journal</keyword>
+    <keyword xml:lang="de">Boot</keyword>
+    <keyword xml:lang="de">Diagnose</keyword>
+    <keyword xml:lang="pt">systemd</keyword>
+    <keyword xml:lang="pt">serviços</keyword>
+    <keyword xml:lang="pt">temporizadores</keyword>
+    <keyword xml:lang="pt">registo</keyword>
+    <keyword xml:lang="pt">arranque</keyword>
+    <keyword xml:lang="pt">diagnóstico</keyword>
+    <keyword xml:lang="it">systemd</keyword>
+    <keyword xml:lang="it">servizi</keyword>
+    <keyword xml:lang="it">timer</keyword>
+    <keyword xml:lang="it">journal</keyword>
+    <keyword xml:lang="it">avvio</keyword>
+    <keyword xml:lang="it">diagnosi</keyword>
+    <keyword xml:lang="ro">systemd</keyword>
+    <keyword xml:lang="ro">servicii</keyword>
+    <keyword xml:lang="ro">timere</keyword>
+    <keyword xml:lang="ro">jurnal</keyword>
+    <keyword xml:lang="ro">pornire</keyword>
+    <keyword xml:lang="ro">diagnostic</keyword>
+    <keyword xml:lang="ru">systemd</keyword>
+    <keyword xml:lang="ru">службы</keyword>
+    <keyword xml:lang="ru">таймеры</keyword>
+    <keyword xml:lang="ru">журнал</keyword>
+    <keyword xml:lang="ru">загрузка</keyword>
+    <keyword xml:lang="ru">диагностика</keyword>
+  </keywords>
+
   <launchable type="desktop-id">org.soplos.systemservice.desktop</launchable>
 
   <screenshots>
@@ -128,6 +184,28 @@
     </screenshot>
     <screenshot>
       <image>https://raw.githubusercontent.com/SoplosLinux/soplos-system-service-3.0/main/src-tauri/resources/screenshots/screenshot03.png</image>
+      <caption>Timers: the scheduled tasks, when they run and how often</caption>
+      <caption xml:lang="es">Temporizadores: las tareas programadas, cuándo se ejecutan y con qué frecuencia</caption>
+      <caption xml:lang="fr">Minuteurs : les tâches planifiées, quand et à quelle fréquence</caption>
+      <caption xml:lang="de">Timer: die geplanten Aufgaben, wann und wie oft sie laufen</caption>
+      <caption xml:lang="pt">Temporizadores: as tarefas agendadas, quando e com que frequência são executadas</caption>
+      <caption xml:lang="it">Timer: le attività pianificate, quando e con quale frequenza vengono eseguite</caption>
+      <caption xml:lang="ro">Temporizatoare: sarcinile programate, când și cât de des rulează</caption>
+      <caption xml:lang="ru">Таймеры: запланированные задачи, когда и как часто они выполняются</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-system-service-3.0/main/src-tauri/resources/screenshots/screenshot04.png</image>
+      <caption>Logs: the journal of the whole system or of one service, with search and export</caption>
+      <caption xml:lang="es">Registros: el diario de todo el sistema o de un servicio, con búsqueda y exportación</caption>
+      <caption xml:lang="fr">Journaux : le journal de tout le système ou d'un service, avec recherche et export</caption>
+      <caption xml:lang="de">Protokolle: das Journal des ganzen Systems oder eines Dienstes, mit Suche und Export</caption>
+      <caption xml:lang="pt">Registos: o diário de todo o sistema ou de um serviço, com pesquisa e exportação</caption>
+      <caption xml:lang="it">Registri: il journal di tutto il sistema o di un servizio, con ricerca ed esportazione</caption>
+      <caption xml:lang="ro">Jurnale: jurnalul întregului sistem sau al unui serviciu, cu căutare și export</caption>
+      <caption xml:lang="ru">Журналы: журнал всей системы или одной службы, с поиском и экспортом</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-system-service-3.0/main/src-tauri/resources/screenshots/screenshot05.png</image>
       <caption>Diagnosis: what is broken and what can be repaired</caption>
       <caption xml:lang="es">Diagnóstico: qué está roto y qué se puede reparar</caption>
       <caption xml:lang="fr">Diagnostic : ce qui est cassé et ce qui peut être réparé</caption>
@@ -138,7 +216,29 @@
       <caption xml:lang="ru">Диагностика: что сломано и что можно починить</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-system-service-3.0/main/src-tauri/resources/screenshots/screenshot04.png</image>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-system-service-3.0/main/src-tauri/resources/screenshots/screenshot06.png</image>
+      <caption>Optimization: suggestions to turn off what this computer does not need</caption>
+      <caption xml:lang="es">Optimización: sugerencias para desactivar lo que este equipo no necesita</caption>
+      <caption xml:lang="fr">Optimisation : suggestions pour désactiver ce dont cet ordinateur n'a pas besoin</caption>
+      <caption xml:lang="de">Optimierung: Vorschläge, was dieser Computer nicht braucht und abgeschaltet werden kann</caption>
+      <caption xml:lang="pt">Otimização: sugestões para desativar o que este computador não precisa</caption>
+      <caption xml:lang="it">Ottimizzazione: suggerimenti per disattivare ciò che questo computer non usa</caption>
+      <caption xml:lang="ro">Optimizare: sugestii pentru a opri ce nu îi trebuie acestui calculator</caption>
+      <caption xml:lang="ru">Оптимизация: предложения отключить то, что этому компьютеру не нужно</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-system-service-3.0/main/src-tauri/resources/screenshots/screenshot07.png</image>
+      <caption>Boot analysis: how long the system takes to boot and what slows it down</caption>
+      <caption xml:lang="es">Análisis de arranque: cuánto tarda en arrancar el sistema y qué lo retrasa</caption>
+      <caption xml:lang="fr">Analyse du démarrage : la durée du démarrage du système et ce qui le ralentit</caption>
+      <caption xml:lang="de">Startanalyse: wie lange der Systemstart dauert und was ihn bremst</caption>
+      <caption xml:lang="pt">Análise de arranque: quanto tempo o sistema demora a arrancar e o que o atrasa</caption>
+      <caption xml:lang="it">Analisi dell'avvio: quanto impiega il sistema ad avviarsi e cosa lo rallenta</caption>
+      <caption xml:lang="ro">Analiza pornirii: cât durează pornirea sistemului și ce o încetinește</caption>
+      <caption xml:lang="ru">Анализ загрузки: сколько времени грузится система и что её замедляет</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/SoplosLinux/soplos-system-service-3.0/main/src-tauri/resources/screenshots/screenshot08.png</image>
       <caption>History of every change, with undo</caption>
       <caption xml:lang="es">Historial de cada cambio, con deshacer</caption>
       <caption xml:lang="fr">Historique de chaque modification, avec annulation</caption>
@@ -156,11 +256,22 @@
 
   <url type="homepage">https://soplos.org</url>
 
-  <developer id="org.soploslinux">
-    <name>Soplos Linux</name>
+  <developer id="org.soplos">
+    <name>Sergi Perich</name>
   </developer>
 
   <releases>
+    <release version="3.0.0-4-beta" date="2026-10-22">
+      <description>
+        <p>Documentation and packaging fixes.</p>
+        <ul>
+          <li>Four more screenshots (Diagnosis, Optimization, Boot analysis and History); the captions of the Timers and Logs screenshots corrected</li>
+          <li>AppStream categories and keywords in 8 languages; developer and project group identifiers now org.soplos</li>
+          <li>Manual page installed compressed; changelog installed to /usr/share/doc/soplos-system-service/</li>
+          <li>Debian copyright declares Lucide (ISC), used for the interface icons</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.0.0-3-beta" date="2026-10-19">
       <description>
         <p>Packaging and documentation standardisation.</p>

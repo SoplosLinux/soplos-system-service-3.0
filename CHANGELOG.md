@@ -2,6 +2,28 @@
 
 All notable changes to Soplos System Service are documented in this file.
 
+## [3.0.0-4-beta] - 2026-10-22
+
+### Added
+
+- `CHANGELOG.md` is installed as `/usr/share/doc/soplos-system-service/changelog.gz`.
+- AppStream metainfo: categories and keywords in the eight languages, the same ones as the desktop entry.
+- The Debian copyright now declares Lucide (ISC), used for the interface icons.
+- Four more screenshots (`screenshot05` to `screenshot08`: Diagnosis, Optimization, Boot analysis and History) are packaged to `/usr/share/doc/soplos-system-service/screenshots/` and listed in the README and the AppStream metainfo, with captions in the eight languages. All eight pages are now shown.
+
+### Changed
+
+- Manual page installed compressed, as `/usr/share/man/man1/soplos-system-service.1.gz`.
+
+### Fixed
+
+- AppStream metainfo: the developer and project group identifiers were `org.soploslinux`. They are now `org.soplos`, matching the soplos.org domain and the other Soplos apps. The developer name is now Sergi Perich, like the other apps, instead of Soplos Linux.
+- The captions of `screenshot03` and `screenshot04` in the README and the metainfo described Diagnosis and History, but the images show Timers and Logs. Each screenshot now has the caption of the page it shows.
+
+### Removed
+
+- `docs/mockup/`, an unused HTML mockup.
+
 ## [3.0.0-3-beta] - 2026-10-19
 
 ### Added
