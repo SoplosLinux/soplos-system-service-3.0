@@ -261,6 +261,11 @@
   </developer>
 
   <releases>
+    <release version="3.0.0-5-beta" date="2026-10-23">
+      <description>
+        <p>The window follows the light or dark theme of the desktop (Xfce, Plasma and GNOME); the button of the sidebar still lets you choose.</p>
+      </description>
+    </release>
     <release version="3.0.0-4-beta" date="2026-10-22">
       <description>
         <p>Documentation and packaging fixes.</p>
