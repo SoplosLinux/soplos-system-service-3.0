@@ -2941,7 +2941,7 @@ dependencies = [
 
 [[package]]
 name = "soplos-system-service"
-version = "3.0.0-6-beta"
+version = "3.0.0-7-beta"
 dependencies = [
  "regex",
  "serde",

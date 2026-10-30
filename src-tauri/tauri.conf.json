@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "soplos-system-service",
-  "version": "3.0.0-6-beta",
+  "version": "3.0.0-7-beta",
   "identifier": "org.soplos.systemservice",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -14,10 +14,12 @@
       {
         "title": "Soplos System Service",
         "width": 1280,
-        "height": 720,
+        "height": 732,
         "minWidth": 1000,
-        "minHeight": 600,
+        "minHeight": 612,
         "resizable": true,
+        "decorations": false,
+        "transparent": true,
         "dragDropEnabled": false
       }
     ],
