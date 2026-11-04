@@ -1,0 +1,89 @@
+.TH "SOPLOS-SYSTEM-SERVICE" "1" "2026-10-19" "Soplos Linux" "User Commands"
+.SH NAME
+soplos-system-service \- Systemd service manager for Soplos Linux
+.SH SYNOPSIS
+.B soplos-system-service
+[\fIOPTIONS\fR]
+.SH DESCRIPTION
+.B soplos-system-service
+is the official systemd service management application for Soplos Linux.
+Built with Tauri 2, Rust, and Svelte architecture, it provides a graphical
+interface to control and monitor systemd services without the command line:
+.IP \[bu] 2
+.B Overview:
+services running, inactive and failed, boot time, timers, memory use,
+and the errors the system logged in the last 24 hours.
+.IP \[bu]
+.B Services:
+every system and user service, with its state, memory and description.
+Start, stop, restart, enable and disable them, and read what
+.BR systemctl (1)
+status shows. Units the system needs are protected and cannot be stopped
+or disabled from here.
+.IP \[bu]
+.B Timers:
+the scheduled tasks, when they last ran and when they run next.
+.IP \[bu]
+.B Logs:
+the journal of the whole system or of one service, with a search box
+and export to a file.
+.IP \[bu]
+.B Diagnosis:
+what is broken and what can be repaired. Starts from what systemd and
+the package system report, not from the text of log messages.
+Repairs use Debian's own tools: reinstall a package,
+.BR dpkg (1)
+\fB--configure -a\fR, \fBapt-get -f install\fR, restart or disable a unit.
+.IP \[bu]
+.B Optimization:
+suggestions to turn off what this computer does not need, each with
+the reason.
+.IP \[bu]
+.B Boot analysis:
+how long the last boots took, which phase and which services were slowest,
+and the critical chain.
+.IP \[bu]
+.B History:
+every change made from the program, with the result, and an Undo button
+where the change can be reverted.
+.SH OPTIONS
+.TP
+.B \-h, \-\-help
+Show summary of options.
+.SH KEYBOARD SHORTCUTS
+.TP
+.B F1
+About dialog.
+.TP
+.B F5
+Reload the current page.
+.TP
+.B Ctrl+I
+Show or hide the notes of the page.
+.TP
+.B Ctrl+Tab / Ctrl+Shift+Tab
+Next or previous page.
+.TP
+.B Ctrl+Q
+Quit the application.
+.SH FILES
+.TP
+.I /usr/share/polkit-1/actions/org.soplos.systemservice.policy
+Polkit policy defining administrative privileges for service management actions.
+.TP
+.I ~/.local/share/soplos-system-service/history.json
+History of every change made from the program, used by the Undo feature.
+.SH AUTHOR
+Written by Sergi Perich <info@soploslinux.com> for the Soplos Linux project.
+.SH COPYRIGHT
+Copyright \(co 2026 Sergi Perich <info@soploslinux.com>.
+.br
+License: GPL-3.0-or-later <https://www.gnu.org/licenses/gpl-3.0.html>.
+.br
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+.SH SEE ALSO
+.BR systemctl (1),
+.BR journalctl (1),
+.BR soplos-sys-cleaner (1),
+.BR soplos-welcome (1)
