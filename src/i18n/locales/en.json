@@ -147,7 +147,8 @@
       "dpkg-configure": "Finish configuring the packages",
       "apt-fix-broken": "Repair broken dependencies",
       "remove-link": "Remove broken link",
-      "remove-autostart": "Remove orphaned service"
+      "remove-autostart": "Remove orphaned service",
+      "add-journal-group": "Allow reading the boot history"
     },
     "confirmTitle": "Confirm",
     "confirm": {
@@ -420,7 +421,14 @@
     "worst": "Worst",
     "thisBoot": "This boot",
     "onlyCurrent": "Only this boot has data: the journal does not keep the earlier ones.",
-    "count": "{count, plural, one {# boot} other {# boots}}"
+    "count": "{count, plural, one {# boot} other {# boots}}",
+    "access": {
+      "note": "Your user cannot read the system journal, where the earlier boots are. Adding it to the systemd-journal group shows them.",
+      "grant": "Add to the groups",
+      "done": "User added to systemd-journal. Restart the session or the computer to see the boot history.",
+      "failed": "The user could not be added: {reason}",
+      "restart": "Your user is already in systemd-journal. Restart the session or the computer to see the boot history."
+    }
   },
   "history": {
     "search": "Search the history…",

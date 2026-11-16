@@ -37,3 +37,15 @@ export function bootStats(records: BootRecord[]) {
   const totals = records.map((r) => r.totalMs);
   return { average: totals.reduce((a, b) => a + b, 0) / Math.max(1, totals.length), best: Math.min(...totals), worst: Math.max(...totals) };
 }
+
+// Mirrors src-tauri/src/commands/journal_access.rs: whether this session reads
+// the whole system journal, where the earlier boots are.
+export interface JournalAccess {
+  granted: boolean;
+  // Added to the group, but it counts only from the next login.
+  pending: boolean;
+  user: string;
+}
+
+export const journalAccess = writable<JournalAccess | null>(null);
+export const loadJournalAccess = async () => journalAccess.set(await invoke<JournalAccess>("journal_access"));

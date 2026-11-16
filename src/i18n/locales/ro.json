@@ -147,7 +147,8 @@
       "dpkg-configure": "Termină configurarea pachetelor",
       "apt-fix-broken": "Repară dependențele defecte",
       "remove-link": "Elimină legătura defectă",
-      "remove-autostart": "Șterge serviciul orfan"
+      "remove-autostart": "Șterge serviciul orfan",
+      "add-journal-group": "Permite citirea istoricului de pornire"
     },
     "confirmTitle": "Confirmă",
     "confirm": {
@@ -420,7 +421,14 @@
     "worst": "Cea mai slabă",
     "thisBoot": "Această pornire",
     "onlyCurrent": "Doar această pornire are date: journal-ul nu le păstrează pe cele anterioare.",
-    "count": "{count, plural, one {# pornire} few {# porniri} other {# de porniri}}"
+    "count": "{count, plural, one {# pornire} few {# porniri} other {# de porniri}}",
+    "access": {
+      "note": "Utilizatorul tău nu poate citi jurnalul sistemului, unde se află pornirile anterioare. Adăugarea lui în grupul systemd-journal le afișează.",
+      "grant": "Adaugă în grupuri",
+      "done": "Utilizator adăugat în systemd-journal. Repornește sesiunea sau calculatorul pentru a vedea istoricul de pornire.",
+      "failed": "Utilizatorul nu a putut fi adăugat: {reason}",
+      "restart": "Utilizatorul tău este deja în systemd-journal. Repornește sesiunea sau calculatorul pentru a vedea istoricul de pornire."
+    }
   },
   "history": {
     "search": "Caută în istoric…",

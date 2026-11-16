@@ -147,7 +147,8 @@
       "dpkg-configure": "Completare la configurazione dei pacchetti",
       "apt-fix-broken": "Riparare le dipendenze rotte",
       "remove-link": "Rimuovi collegamento rotto",
-      "remove-autostart": "Elimina servizio orfano"
+      "remove-autostart": "Elimina servizio orfano",
+      "add-journal-group": "Consenti la lettura della cronologia di avvio"
     },
     "confirmTitle": "Conferma",
     "confirm": {
@@ -420,7 +421,14 @@
     "worst": "Peggiore",
     "thisBoot": "Questo avvio",
     "onlyCurrent": "Solo questo avvio ha dati: il journal non conserva i precedenti.",
-    "count": "{count, plural, one {# avvio} other {# avvii}}"
+    "count": "{count, plural, one {# avvio} other {# avvii}}",
+    "access": {
+      "note": "Il tuo utente non può leggere il journal di sistema, dove si trovano gli avvii precedenti. Aggiungerlo al gruppo systemd-journal li mostra.",
+      "grant": "Aggiungi ai gruppi",
+      "done": "Utente aggiunto a systemd-journal. Riavvia la sessione o il computer per vedere la cronologia di avvio.",
+      "failed": "Impossibile aggiungere l'utente: {reason}",
+      "restart": "Il tuo utente è già in systemd-journal. Riavvia la sessione o il computer per vedere la cronologia di avvio."
+    }
   },
   "history": {
     "search": "Cerca nella cronologia…",

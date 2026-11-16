@@ -147,7 +147,8 @@
       "dpkg-configure": "Terminer la configuration des paquets",
       "apt-fix-broken": "Réparer les dépendances cassées",
       "remove-link": "Supprimer le lien cassé",
-      "remove-autostart": "Supprimer le service orphelin"
+      "remove-autostart": "Supprimer le service orphelin",
+      "add-journal-group": "Autoriser la lecture de l'historique de démarrage"
     },
     "confirmTitle": "Confirmer",
     "confirm": {
@@ -420,7 +421,14 @@
     "worst": "Pire",
     "thisBoot": "Ce démarrage",
     "onlyCurrent": "Seul ce démarrage a des données : le journal ne garde pas les précédents.",
-    "count": "{count, plural, one {# démarrage} other {# démarrages}}"
+    "count": "{count, plural, one {# démarrage} other {# démarrages}}",
+    "access": {
+      "note": "Votre utilisateur ne peut pas lire le journal du système, où se trouvent les démarrages précédents. L'ajouter au groupe systemd-journal les affiche.",
+      "grant": "Ajouter aux groupes",
+      "done": "Utilisateur ajouté à systemd-journal. Redémarrez la session ou l'ordinateur pour voir l'historique de démarrage.",
+      "failed": "L'utilisateur n'a pas pu être ajouté : {reason}",
+      "restart": "Votre utilisateur est déjà dans systemd-journal. Redémarrez la session ou l'ordinateur pour voir l'historique de démarrage."
+    }
   },
   "history": {
     "search": "Rechercher dans l'historique…",

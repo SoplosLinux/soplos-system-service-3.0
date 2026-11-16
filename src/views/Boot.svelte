@@ -1,12 +1,13 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { _, locale } from "svelte-i18n";
-  import { Clock, Cpu, Power, Settings, HardDrive, Zap } from "lucide-svelte";
-  import { boot, loadBoot, bootHistory, loadBootHistory, bootStats } from "../lib/boot";
+  import { Clock, Cpu, Power, Settings, HardDrive, Zap, UserPlus, RotateCcw } from "lucide-svelte";
+  import { boot, loadBoot, bootHistory, loadBootHistory, bootStats, journalAccess, loadJournalAccess } from "../lib/boot";
+  import { runAction } from "../lib/services";
   import { timers, loadTimers, FREQUENT_SECS } from "../lib/timers";
   import { formatDuration } from "../lib/overview";
   import { formatInterval } from "../lib/format";
-  import { busy, reloadTick } from "../lib/ui";
+  import { busy, reloadTick, toast } from "../lib/ui";
   import Card from "../components/Card.svelte";
   import StatTile from "../components/StatTile.svelte";
 
@@ -16,7 +17,7 @@
   async function load(force: boolean) {
     busy.set(true);
     try {
-      await Promise.all([loadBoot(force), loadBootHistory().catch(() => {}), loadTimers(force).catch(() => {})]);
+      await Promise.all([loadBoot(force), loadBootHistory().catch(() => {}), loadJournalAccess().catch(() => {}), loadTimers(force).catch(() => {})]);
       failedToRead = false;
     } catch (error) {
       console.error("Failed to read the boot", error);
@@ -28,6 +29,29 @@
     }
   }
   onMount(() => load(false));
+
+  // Without the journal group only this session's own entries are readable,
+  // so the earlier boots are missing. One password adds the user; it counts
+  // from the next login.
+  let granting = false;
+  async function grantJournal() {
+    const user = $journalAccess?.user;
+    if (!user || granting) return;
+    granting = true;
+    try {
+      const result = await runAction(user, "add-journal-group", "system", "boot");
+      if (result.ok) {
+        toast($_("boot.access.done"), 8000);
+        await loadJournalAccess().catch(() => {});
+      } else {
+        toast($_("boot.access.failed", { values: { reason: result.message } }), 8000);
+      }
+    } catch (error) {
+      toast(error === "cancelled" ? $_("services.cancelled") : String(error), 6000);
+    } finally {
+      granting = false;
+    }
+  }
 
   // Reload (F5 or the hero button) reads everything again.
   let seenTick = $reloadTick;
@@ -90,8 +114,21 @@
           <span class="text-text-muted">{$_("boot.worst")} <b class="text-warning">{formatDuration(stats.worst)}</b></span>
           <span class="ml-auto text-text-muted">{$_("boot.count", { values: { count: records.length } })}</span>
         </div>
-      {:else}
+      {:else if !$journalAccess || $journalAccess.granted}
         <p class="py-3 text-text-muted">{$_("boot.onlyCurrent")}</p>
+      {/if}
+      {#if $journalAccess && !$journalAccess.granted}
+        {#if $journalAccess.pending}
+          <div class="mt-2 flex items-center gap-2.5 border-l-2 border-warning bg-warning/5 px-2.5 py-2 text-[11.5px] text-text-muted">
+            <RotateCcw size={14} class="shrink-0 text-warning" />
+            <span>{$_("boot.access.restart")}</span>
+          </div>
+        {:else}
+          <div class="mt-2 flex items-center gap-3 border-l-2 border-primary bg-primary/5 px-2.5 py-2">
+            <span class="min-w-0 flex-1 text-[11.5px] text-text-muted">{$_("boot.access.note")}</span>
+            <button class="flex shrink-0 items-center gap-1.5 rounded-md border border-border bg-surface-2 px-2.5 py-1 text-text-bright hover:border-primary disabled:opacity-40" disabled={granting} on:click={grantJournal}><UserPlus size={13} />{$_("boot.access.grant")}</button>
+          </div>
+        {/if}
       {/if}
     </Card>
 

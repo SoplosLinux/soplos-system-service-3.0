@@ -147,7 +147,8 @@
       "dpkg-configure": "Terminar de configurar los paquetes",
       "apt-fix-broken": "Reparar dependencias rotas",
       "remove-link": "Quitar enlace roto",
-      "remove-autostart": "Eliminar servicio huérfano"
+      "remove-autostart": "Eliminar servicio huérfano",
+      "add-journal-group": "Permitir leer el historial de arranque"
     },
     "confirmTitle": "Confirmar",
     "confirm": {
@@ -420,7 +421,14 @@
     "worst": "Peor",
     "thisBoot": "Este arranque",
     "onlyCurrent": "Solo hay datos de este arranque: el journal no guarda los anteriores.",
-    "count": "{count, plural, one {# arranque} other {# arranques}}"
+    "count": "{count, plural, one {# arranque} other {# arranques}}",
+    "access": {
+      "note": "Tu usuario no puede leer el journal del sistema, donde están los arranques anteriores. Añadirlo al grupo systemd-journal los muestra.",
+      "grant": "Añadir a los grupos",
+      "done": "Usuario añadido a systemd-journal. Reinicia la sesión o el equipo para ver el historial de arranque.",
+      "failed": "No se pudo añadir el usuario: {reason}",
+      "restart": "Tu usuario ya está en systemd-journal. Reinicia la sesión o el equipo para ver el historial de arranque."
+    }
   },
   "history": {
     "search": "Buscar en el historial…",

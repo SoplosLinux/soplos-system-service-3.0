@@ -16,6 +16,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use super::history::{self, HistoryStep};
 use super::autostart;
+use super::journal_access as journal;
 use super::services::{is_protected, valid_unit};
 use super::Scope;
 
@@ -42,12 +43,15 @@ pub enum Action {
     // An autostart entry of the user's own folder (`unit` is the file name), deleted: the
     // program it started is gone.
     RemoveAutostart,
+    // The user who asked (`unit` is their login name) added to systemd-journal,
+    // so the history of earlier boots can be read from the journal.
+    AddJournalGroup,
 }
 
 impl Action {
     fn args(self) -> &'static [&'static str] {
         match self {
-            Action::PackageReinstall | Action::PackageInstall | Action::DpkgConfigure | Action::AptFixBroken | Action::RemoveLink | Action::RemoveAutostart => &[],
+            Action::PackageReinstall | Action::PackageInstall | Action::DpkgConfigure | Action::AptFixBroken | Action::RemoveLink | Action::RemoveAutostart | Action::AddJournalGroup => &[],
             Action::Start => &["start"],
             Action::Stop => &["stop"],
             Action::Restart => &["restart"],
@@ -88,7 +92,7 @@ pub fn inverse(action: Action) -> Option<Action> {
         Action::Disable => Action::Enable,
         Action::EnableNow => Action::DisableNow,
         Action::DisableNow => Action::EnableNow,
-        Action::Restart | Action::PackageReinstall | Action::PackageInstall | Action::DpkgConfigure | Action::AptFixBroken | Action::RemoveLink | Action::RemoveAutostart => return None,
+        Action::Restart | Action::PackageReinstall | Action::PackageInstall | Action::DpkgConfigure | Action::AptFixBroken | Action::RemoveLink | Action::RemoveAutostart | Action::AddJournalGroup => return None,
     })
 }
 
@@ -113,6 +117,9 @@ fn validate(step: &Step) -> Result<(), String> {
         }
         Action::RemoveAutostart => {
             return if autostart::valid_entry(&step.unit) { Ok(()) } else { Err(format!("Invalid autostart entry: {}", step.unit)) };
+        }
+        Action::AddJournalGroup => {
+            return if journal::valid_user_name(&step.unit) { Ok(()) } else { Err(format!("Invalid user name: {}", step.unit)) };
         }
         _ => {}
     }
@@ -147,6 +154,17 @@ fn remove_broken_link(path: &str) -> Result<(), String> {
     remove_link_file(path)?;
     let _ = Command::new("systemctl").arg("daemon-reload").output();
     Ok(())
+}
+
+// Root side: only the user who ran pkexec can be added, never a name the
+// request chose, and only to systemd-journal.
+fn add_journal_group(name: &str) -> Result<(), String> {
+    let caller: u32 = std::env::var("PKEXEC_UID").ok().and_then(|v| v.parse().ok()).ok_or("No calling user")?;
+    if journal::user_name(caller).as_deref() != Some(name) {
+        return Err(format!("{name} is not the user who asked"));
+    }
+    let out = Command::new("usermod").env("LC_ALL", "C").args(["-a", "-G", journal::GROUP, "--", name]).output().map_err(|e| e.to_string())?;
+    if out.status.success() { Ok(()) } else { Err(tool_failure(&out)) }
 }
 
 // The last lines apt or dpkg printed on stderr, on one line.
@@ -201,6 +219,9 @@ fn execute(step: &Step) -> Result<(), String> {
     }
     if step.action == Action::RemoveLink {
         return remove_broken_link(&step.unit);
+    }
+    if step.action == Action::AddJournalGroup {
+        return add_journal_group(&step.unit);
     }
     if step.action.is_package() {
         return execute_package(step);
@@ -341,7 +362,7 @@ async fn apply_system(steps: Vec<Step>, source: &str, undoes: Option<u64>) -> Re
 // `systemctl --user`, run right here as the user: no pkexec, no password.
 async fn apply_user(unit: String, action: Action, source: &str, undoes: Option<u64>) -> Result<ActionResult, String> {
     let files = action.is_autostart();
-    if action.is_package() || action == Action::RemoveLink || (files && !autostart::valid_entry(&unit)) || (!files && !valid_unit(&unit)) {
+    if action.is_package() || action == Action::RemoveLink || action == Action::AddJournalGroup || (files && !autostart::valid_entry(&unit)) || (!files && !valid_unit(&unit)) {
         return Err(format!("Invalid unit name: {unit}"));
     }
     let step = Step { unit, action };
@@ -461,6 +482,16 @@ mod tests {
         assert!(inverse(Action::RemoveLink).is_none());
         // The user's own files are never touched as root.
         assert!(execute(&Step { unit: "x.desktop".into(), action: Action::RemoveAutostart }).is_err());
+    }
+
+    #[test]
+    fn checks_the_journal_group_step() {
+        assert!(validate(&Step { unit: "soplos".into(), action: Action::AddJournalGroup }).is_ok());
+        assert!(validate(&Step { unit: "-G".into(), action: Action::AddJournalGroup }).is_err());
+        assert!(validate(&Step { unit: "a b".into(), action: Action::AddJournalGroup }).is_err());
+        assert!(inverse(Action::AddJournalGroup).is_none());
+        // Without pkexec there is no calling user, so nobody is added.
+        assert!(add_journal_group("soplos").is_err());
     }
 
     #[test]

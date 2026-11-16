@@ -51,7 +51,7 @@ export async function loadServices(force = false) {
 
 export const readDetails = (unit: string, scope: Scope = "system") => invoke<ServiceDetails>("service_details", { unit, scope });
 
-export type Action = "start" | "stop" | "restart" | "enable" | "disable" | "enable-now" | "disable-now" | "package-reinstall" | "package-install" | "dpkg-configure" | "apt-fix-broken" | "remove-link" | "remove-autostart";
+export type Action = "start" | "stop" | "restart" | "enable" | "disable" | "enable-now" | "disable-now" | "package-reinstall" | "package-install" | "dpkg-configure" | "apt-fix-broken" | "remove-link" | "remove-autostart" | "add-journal-group";
 export interface ActionResult {
   ok: boolean;
   // systemctl's own reason when it failed.
@@ -61,7 +61,7 @@ export interface ActionResult {
 // Rejects with "cancelled" when the password dialog was dismissed.
 // A system unit asks for the password (pkexec); a user's own does not. `source`
 // says which section made the change, for the history.
-export type Source = "services" | "timers" | "optimization" | "diagnosis";
+export type Source = "services" | "timers" | "optimization" | "diagnosis" | "boot";
 export const runAction = (unit: string, action: Action, scope: Scope = "system", source: Source = "services") =>
   invoke<ActionResult>(scope === "user" ? "run_user_action" : "run_action", { unit, action, source });
 

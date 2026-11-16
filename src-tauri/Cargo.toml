@@ -1,6 +1,6 @@
 [package]
 name = "soplos-system-service"
-version = "3.0.0-8-beta"
+version = "3.0.0"
 description = "Soplos System Service"
 authors = ["Sergi Perich <info@soploslinux.com>"]
 license = "GPL-3.0-or-later"

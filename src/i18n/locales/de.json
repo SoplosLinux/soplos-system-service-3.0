@@ -147,7 +147,8 @@
       "dpkg-configure": "Paketkonfiguration abschließen",
       "apt-fix-broken": "Defekte Abhängigkeiten reparieren",
       "remove-link": "Defekten Link entfernen",
-      "remove-autostart": "Verwaisten Dienst entfernen"
+      "remove-autostart": "Verwaisten Dienst entfernen",
+      "add-journal-group": "Lesen des Startverlaufs erlauben"
     },
     "confirmTitle": "Bestätigen",
     "confirm": {
@@ -420,7 +421,14 @@
     "worst": "Schlechtester",
     "thisBoot": "Dieser Start",
     "onlyCurrent": "Nur dieser Start hat Daten: Das Journal behält die früheren nicht.",
-    "count": "{count, plural, one {# Start} other {# Starts}}"
+    "count": "{count, plural, one {# Start} other {# Starts}}",
+    "access": {
+      "note": "Ihr Benutzer kann das Systemjournal nicht lesen, in dem die früheren Starts stehen. Mit der Gruppe systemd-journal werden sie angezeigt.",
+      "grant": "Zu den Gruppen hinzufügen",
+      "done": "Benutzer zu systemd-journal hinzugefügt. Starten Sie die Sitzung oder den Computer neu, um den Startverlauf zu sehen.",
+      "failed": "Der Benutzer konnte nicht hinzugefügt werden: {reason}",
+      "restart": "Ihr Benutzer ist bereits in systemd-journal. Starten Sie die Sitzung oder den Computer neu, um den Startverlauf zu sehen."
+    }
   },
   "history": {
     "search": "Verlauf durchsuchen…",

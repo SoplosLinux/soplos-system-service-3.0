@@ -1,6 +1,6 @@
 # Soplos System Service 3.0
 
-![Version](https://img.shields.io/badge/version-3.0.0--8--beta-blue)
+![Version](https://img.shields.io/badge/version-3.0.0-blue)
 ![License](https://img.shields.io/badge/license-GPL--3.0--or--later-green)
 ![Platform](https://img.shields.io/badge/platform-Linux-lightgrey)
 ![Tauri](https://img.shields.io/badge/Tauri-2-orange)
@@ -28,7 +28,7 @@ Shows what the systemd services of the computer are doing and lets you control t
 - **Logs**: the journal of the whole system or of one service, with a search box and export to a file.
 - **Diagnosis**: see below.
 - **Optimization**: suggestions to turn off what this computer does not need, each with the reason.
-- **Boot analysis**: how long the last boots took, which phase and which services were slowest, and the critical chain.
+- **Boot analysis**: how long the last boots took, which phase and which services were slowest, and the critical chain. The earlier boots are read from the system journal: when your user is not in the `systemd-journal` group, a button adds it (administrator password), and the history shows after restarting the session.
 - **History**: every change made from the program, with the result, and an Undo button where the change can be reverted.
 
 ## Diagnosis

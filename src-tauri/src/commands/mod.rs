@@ -7,6 +7,7 @@ pub mod diagnosis;
 pub mod environment;
 pub mod history;
 pub mod journal;
+pub mod journal_access;
 pub mod logs;
 pub mod optimization;
 pub mod overview;

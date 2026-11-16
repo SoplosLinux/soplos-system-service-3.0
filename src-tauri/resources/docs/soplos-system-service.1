@@ -1,4 +1,4 @@
-.TH "SOPLOS-SYSTEM-SERVICE" "1" "2026-10-19" "Soplos Linux" "User Commands"
+.TH "SOPLOS-SYSTEM-SERVICE" "1" "2026-11-16" "Soplos Linux" "User Commands"
 .SH NAME
 soplos-system-service \- Systemd service manager for Soplos Linux
 .SH SYNOPSIS
@@ -41,7 +41,9 @@ the reason.
 .IP \[bu]
 .B Boot analysis:
 how long the last boots took, which phase and which services were slowest,
-and the critical chain.
+and the critical chain. The earlier boots are read from the system journal:
+when the user is not in the systemd-journal group, a button adds it, and the
+history shows after restarting the session.
 .IP \[bu]
 .B History:
 every change made from the program, with the result, and an Undo button

@@ -2,6 +2,14 @@
 
 All notable changes to Soplos System Service are documented in this file.
 
+## [3.0.0] - 2026-11-16
+
+First stable release.
+
+### Added
+
+- Boot analysis has a button to add the user to the `systemd-journal` group when the system journal cannot be read, so the history of the earlier boots is shown. It asks for the administrator password once, only adds the user who asked, and warns that the session or the computer must be restarted for it to take effect. Until then, the card says so instead of the button. The change is written in the history.
+
 ## [3.0.0-8-beta] - 2026-11-04
 
 ### Fixed

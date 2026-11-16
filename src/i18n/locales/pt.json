@@ -147,7 +147,8 @@
       "dpkg-configure": "Concluir a configuração dos pacotes",
       "apt-fix-broken": "Reparar dependências quebradas",
       "remove-link": "Remover ligação quebrada",
-      "remove-autostart": "Eliminar serviço órfão"
+      "remove-autostart": "Eliminar serviço órfão",
+      "add-journal-group": "Permitir ler o histórico de arranque"
     },
     "confirmTitle": "Confirmar",
     "confirm": {
@@ -420,7 +421,14 @@
     "worst": "Pior",
     "thisBoot": "Este arranque",
     "onlyCurrent": "Só este arranque tem dados: o journal não guarda os anteriores.",
-    "count": "{count, plural, one {# arranque} other {# arranques}}"
+    "count": "{count, plural, one {# arranque} other {# arranques}}",
+    "access": {
+      "note": "O seu utilizador não pode ler o journal do sistema, onde estão os arranques anteriores. Adicioná-lo ao grupo systemd-journal mostra-os.",
+      "grant": "Adicionar aos grupos",
+      "done": "Utilizador adicionado a systemd-journal. Reinicie a sessão ou o computador para ver o histórico de arranque.",
+      "failed": "Não foi possível adicionar o utilizador: {reason}",
+      "restart": "O seu utilizador já está em systemd-journal. Reinicie a sessão ou o computador para ver o histórico de arranque."
+    }
   },
   "history": {
     "search": "Pesquisar no histórico…",
