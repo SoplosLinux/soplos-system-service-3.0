@@ -1,14 +1,16 @@
 // Whether this session can read the whole system journal. The history of
 // earlier boots comes from entries systemd (PID 1) logs, which a user only sees
-// as a member of systemd-journal, adm or wheel. Joining a group takes effect at
+// as a member of systemd-journal or adm. Joining a group takes effect at
 // the next login: until then the group is in /etc/group but not in the session.
 
 use serde::Serialize;
 
 // The group the button adds the user to: the one made for reading the journal.
 pub const GROUP: &str = "systemd-journal";
-// Every group journalctl lets read the system journal.
-const READERS: [&str; 3] = ["systemd-journal", "adm", "wheel"];
+// The groups Debian lets read the system journal (/usr/lib/tmpfiles.d/systemd.conf).
+// Not wheel: upstream systemd grants it, Debian does not, and the Soplos
+// installer puts every user in wheel.
+const READERS: [&str; 2] = ["systemd-journal", "adm"];
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -83,7 +85,7 @@ pub async fn journal_access() -> Result<JournalAccess, String> {
 mod tests {
     use super::*;
 
-    const GROUPS: &str = "root:x:0:\nadm:x:4:syslog\nsudo:x:27:soplos\nsystemd-journal:x:999:\n";
+    const GROUPS: &str = "root:x:0:\nadm:x:4:syslog\nsudo:x:27:soplos\nwheel:x:998:soplos\nsystemd-journal:x:999:\n";
 
     #[test]
     fn reads_the_groups_that_open_the_journal() {
@@ -97,6 +99,8 @@ mod tests {
     fn tells_granted_from_waiting_for_a_new_login() {
         let groups = reader_groups(GROUPS);
         assert_eq!(decide(1000, &[27, 1000], &groups, "soplos"), (false, false));
+        // wheel, where the Soplos installer puts every user, does not open the journal on Debian.
+        assert_eq!(decide(1000, &[998, 1000], &groups, "soplos"), (false, false));
         assert_eq!(decide(1000, &[999, 1000], &groups, "soplos"), (true, false));
         assert_eq!(decide(0, &[0], &groups, "root"), (true, false));
         let added = reader_groups("systemd-journal:x:999:soplos\n");
