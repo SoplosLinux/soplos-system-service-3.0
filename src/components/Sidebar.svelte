@@ -13,8 +13,9 @@
   export let envInfo: EnvironmentInfo | null = null;
   export let onAbout: () => void;
 
-  // "3.0.0-1-beta" is shown as "3.0.0-beta": the package revision stays out.
-  $: cleanVersion = appVersion.replace(/-\d+-/, "-");
+  // "3.0.0-1" is shown as "3.0.0" and "3.0.0-1-beta" as "3.0.0-beta":
+  // the package revision stays out.
+  $: cleanVersion = appVersion.replace(/-\d+(?=-|$)/, "");
   $: footerLabel = [sessionLabel(envInfo), cleanVersion].filter(Boolean).join(" · ") || "Soplos System Service";
 
   const onLanguageChange = (e: Event) => setLocale((e.currentTarget as HTMLSelectElement).value as SupportedLocale);
