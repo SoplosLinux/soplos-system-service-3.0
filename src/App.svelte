@@ -19,6 +19,7 @@
   import NotesPanel from "./components/NotesPanel.svelte";
   import Toast from "./components/Toast.svelte";
   import AboutDialog from "./components/AboutDialog.svelte";
+  import Hero from "./components/Hero.svelte";
 
   const DEFS: { id: string; icon: ComponentType; group?: string }[] = [
     { id: "overview", icon: LayoutDashboard },
@@ -99,45 +100,34 @@
 
 <svelte:window on:keydown={handleKeydown} />
 
-<div class="h-screen bg-dark {$frameless && !$maximized ? 'window-card' : ''}">
+<div class="relative h-screen bg-dark {$frameless && !$maximized ? 'window-card' : ''}">
+{#if $frameless}
+  <div class="absolute right-2 top-[5px] z-40"><WindowControls /></div>
+{/if}
 <div class="flex h-full overflow-hidden">
   <Sidebar {tabs} {active} onSelect={(id) => (active = id)} {appVersion} {envInfo} onAbout={() => (aboutOpen = true)} />
 
   <main class="flex min-w-0 flex-1 flex-col overflow-hidden">
-    {#if $frameless}
-      <div class="relative h-7 shrink-0" data-tauri-drag-region>
-        <div class="absolute right-2 top-[3px]"><WindowControls /></div>
-      </div>
-    {/if}
-    <div class="shrink-0 p-4 pb-0 {$frameless ? 'pt-0' : ''}" data-tauri-drag-region="deep">
-      <div
-        class="relative flex min-h-[100px] flex-col items-start justify-end overflow-hidden rounded border border-border p-4"
-        style="background: linear-gradient(rgba(20, 20, 22, 0.25), rgba(20, 20, 22, 0.82)), url('/assets/hero/system-service-background.jpg'); background-size: cover; background-position: center;"
-      >
-        <div class="absolute bottom-3 right-3 flex items-center gap-1.5">
-          {#if active in NOTES}
-            <button
-              class="flex items-center gap-1.5 rounded border px-2 py-1.5 text-primary backdrop-blur-sm hover:bg-primary/30 {$showNotes ? 'border-primary bg-primary/30' : 'border-primary/30 bg-primary/20'}"
-              aria-pressed={$showNotes}
-              title="{$_('shell.notes')} (Ctrl+I)"
-              on:click={() => showNotes.update((v) => !v)}
-            >
-              <Eye size={14} />
-              {$_("shell.notes")}
-            </button>
-          {/if}
+    <Hero title={activeTab.label} description={activeTab.description} icon={activeTab.icon}>
+      {#if active in NOTES}
         <button
-          class="rounded border border-primary/30 p-1.5 text-primary backdrop-blur-sm hover:bg-primary/30 {$busy ? 'bg-primary/50' : 'bg-primary/20'}"
-          title="{$_('shell.reload')} (F5)"
-          on:click={reload}
+          class="flex items-center gap-1.5 rounded-md border bg-black/45 px-[9px] py-1 hover:bg-black/60 {$showNotes ? 'border-primary text-primary' : 'border-white/25 text-white'}"
+          aria-pressed={$showNotes}
+          title="{$_('shell.notes')} (Ctrl+I)"
+          on:click={() => showNotes.update((v) => !v)}
         >
-          <RefreshCw size={14} class={$busy ? "animate-spin" : ""} />
+          <Eye size={13} />
+          {$_("shell.notes")}
         </button>
-        </div>
-        <h1 class="text-[0.95rem] font-semibold text-white">{activeTab.label}</h1>
-        <p class="mt-0.5 text-[0.75rem] text-white/85">{activeTab.description}</p>
-      </div>
-    </div>
+      {/if}
+      <button
+        class="rounded-md border border-white/25 bg-black/45 p-1.5 text-white hover:bg-black/60"
+        title="{$_('shell.reload')} (F5)"
+        on:click={reload}
+      >
+        <RefreshCw size={13} class={$busy ? "animate-spin" : ""} />
+      </button>
+    </Hero>
     <div class="grid min-h-0 flex-1 gap-3 p-4 [grid-template-rows:minmax(0,1fr)] {$showNotes && active in NOTES ? '[grid-template-columns:minmax(0,1fr)_290px]' : ''}">
       <div class="content-scroll -mr-4 flex min-h-0 min-w-0 flex-col overflow-y-auto pr-4">
         {#key active}
